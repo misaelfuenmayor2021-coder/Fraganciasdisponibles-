@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrativo · Inventario y Vigencia de Enlaces</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="topbar topbar-admin">
+    <div class="topbar-inner">
+      <div>
+        <h1 class="brand-title">Panel Administrativo de Fragancias</h1>
+        <p class="brand-subtitle">Control de disponibilidad (Sí / No), fotos y enlaces con expiración</p>
+      </div>
+      <div class="topbar-actions">
+        <a href="index.html" class="btn-secundario">Ver vista cliente</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel-vigencia">
+      <h2>1. Vigencia y expiración del enlace para clientes</h2>
+      <p class="texto-ayuda">
+        Al cambiar la clave o vencer las horas configuradas, los enlaces anteriores caducan y el cliente recibe el aviso para pedirte el catálogo actualizado por WhatsApp.
+      </p>
+      <div class="grid-vigencia">
+        <div>
+          <label for="clave-vigente">Clave de vigencia activa</label>
+          <div class="fila-input">
+            <input type="text" id="clave-vigente" class="input-texto" />
+            <button type="button" id="btn-nueva-clave" class="btn-secundario">Generar clave</button>
+          </div>
+        </div>
+        <div>
+          <label for="horas-vigencia">Duración del enlace</label>
+          <div class="fila-input">
+            <select id="horas-vigencia" class="input-select">
+              <option value="12">12 horas</option>
+              <option value="24" selected>24 horas</option>
+              <option value="48">48 horas</option>
+              <option value="72">72 horas</option>
+            </select>
+            <button type="button" id="btn-guardar-vigencia" class="btn-primario">Activar vigencia</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fila-link">
+        <input type="text" id="link-generado" class="input-texto" readonly />
+        <button type="button" id="btn-copiar-link" class="btn-ws-top">Copiar enlace</button>
+      </div>
+      <p id="estado-expiracion-admin" class="estado-expiracion"></p>
+    </section>
+
+    <section class="panel-inventario">
+      <h2>2. Disponibilidad (Sí / No) y fotos por fragancia</h2>
+      <div class="controles-admin">
+        <input
+          type="search"
+          id="admin-buscador"
+          class="input-buscar"
+          placeholder="Buscar entre las 518 fragancias..."
+          autocomplete="off"
+        />
+        <select id="admin-categoria" class="input-select">
+          <option value="Todas">Todas las categorías</option>
+          <option value="Caballeros">Caballeros</option>
+          <option value="Damas">Damas</option>
+          <option value="Unisex">Unisex</option>
+          <option value="Nicho">Nicho</option>
+          <option value="Autor">Autor</option>
+          <option value="Árabe">Árabe</option>
+          <option value="Niños y niñas">Niños y niñas</option>
+        </select>
+        <button type="button" id="btn-marcar-no-todos" class="btn-peligro">Poner todo en "No"</button>
+      </div>
+
+      <p id="resumen-inventario" class="contador-resultados"></p>
+      <div id="lista-admin" class="lista-admin"></div>
+    </section>
+  </main>
+
+  <script src="js/catalogo.js"></script>
+  <script src="js/app-admin.js"></script>
+</body>
+</html>

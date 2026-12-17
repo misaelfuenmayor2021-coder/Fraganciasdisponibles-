@@ -1,0 +1,1 @@
+Carpeta lote-4 para fotos locales opcionales (ej. 001.jpg). También puedes subir fotos desde el teléfono o pegar URL en admin.html.
