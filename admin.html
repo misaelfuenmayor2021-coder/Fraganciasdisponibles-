@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Inventario (Sí / No) | Control de Expiración</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <span class="pill-marca">Administración de Disponibilidad</span>
+      <h1>Panel de Inventario — Selector Sí / No</h1>
+      <p class="subtitulo-admin">
+        Marca <strong>Sí</strong> en las fragancias disponibles y define el tiempo de uso del enlace para que expire automáticamente al vencer.
+      </p>
+      <div class="enlaces-barra">
+        <a class="btn btn-secundario" href="index.html">Ver Vista Cliente</a>
+        <a class="btn btn-calculadora" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" target="_blank" rel="noopener">
+          Ir a la Calculadora
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel-vigencia">
+      <h2>Expiración y vigencia del enlace</h2>
+      <p class="ayuda-texto">
+        Sin conexión a servidor externo, cada enlace incluye su clave y hora de vencimiento. Al expirar o cambiar la clave, el cliente verá el aviso y deberá pedir un catálogo actualizado a su asesor.
+      </p>
+      <div class="fila-vigencia">
+        <label for="clave-vigente">Clave de vigencia:</label>
+        <input id="clave-vigente" type="text" placeholder="Ej: turno-17-12" />
+        <label for="horas-vigencia">Tiempo de uso:</label>
+        <select id="horas-vigencia" aria-label="Tiempo de uso del enlace">
+          <option value="12">12 horas</option>
+          <option value="24" selected>24 horas (1 día)</option>
+          <option value="48">48 horas (2 días)</option>
+          <option value="72">72 horas (3 días)</option>
+        </select>
+        <button id="btn-nueva-clave" type="button" class="btn btn-secundario">Generar nueva clave</button>
+        <button id="btn-guardar-vigencia" type="button" class="btn btn-primario">Activar vigencia</button>
+      </div>
+      <p id="estado-expiracion-admin" class="estado-vigencia-info"></p>
+      <div class="caja-link">
+        <label for="link-generado">Enlace vigente con expiración para enviar al cliente:</label>
+        <div class="fila-link">
+          <input id="link-generado" type="text" readonly />
+          <button id="btn-copiar-link" type="button" class="btn btn-whatsapp">Copiar enlace</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-controles-inventario">
+      <div class="fila-filtros-admin">
+        <input id="admin-buscador" type="search" placeholder="Buscar en los 518 perfumes..." />
+        <select id="admin-categoria" aria-label="Filtrar categoría en admin">
+          <option value="Todas">Todas las categorías</option>
+          <option value="Caballeros">Caballeros</option>
+          <option value="Damas">Damas</option>
+          <option value="Unisex">Unisex</option>
+          <option value="Nicho">Nicho</option>
+          <option value="Autor">Autor</option>
+          <option value="Árabe">Árabe</option>
+          <option value="Niños y niñas">Niños y niñas</option>
+        </select>
+        <button id="btn-marcar-no-todos" type="button" class="btn btn-neutro">Poner todo en No</button>
+      </div>
+      <p id="resumen-inventario" class="contador-resultados"></p>
+      <div id="lista-admin" class="lista-admin"></div>
+    </section>
+  </main>
+
+  <script src="js/catalogo.js"></script>
+  <script src="js/app-admin.js"></script>
+</body>
+</html>
