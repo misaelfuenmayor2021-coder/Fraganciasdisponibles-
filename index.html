@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Fragancias y Esencias — Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --text: #1b2420;
+      --muted: #5a6760;
+      --green: #16a34a;
+      --green-hover: #15803d;
+      --green-soft: #dcfce7;
+      --border: #dce3df;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --shadow: 0 8px 24px rgba(16, 24, 20, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-green:hover {
+      background: var(--green-hover);
+    }
+
+    .btn-green:active {
+      transform: scale(0.98);
+    }
+
+    .btn-green.sm {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .search-input, .select-input, .url-input, .textarea-input {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .pill {
+      background: var(--green-soft);
+      color: var(--green-hover);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .pill.neutral {
+      background: #eef2f0;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .thumb-box {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f0f3f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e5ece8;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .no-img-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px;
+    }
+
+    .lupa-btn {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+    }
+
+    .frag-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .frag-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .si-no-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .choice-btn {
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-btn.active-si {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .choice-btn.active-no {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .foto-upload-label {
+      font-size: 0.78rem;
+      color: var(--green-hover);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .foto-upload-label input[type="file"] {
+      display: none;
+    }
+
+    .share-box {
+      background: #f7fbf8;
+      border: 1px solid #cce7d4;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .url-input {
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.84rem;
+    }
+
+    .expired-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      color: #7f1d1d;
+    }
+
+    .expired-box h2 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 540px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .modal-img-wrap {
+      width: 100%;
+      max-height: 68vh;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 14px;
+    }
+
+    .modal-img-wrap img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .import-area {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .textarea-input {
+      width: 100%;
+      min-height: 85px;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--green);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      z-index: 1200;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1 id="mainTitle">Catálogo de Fragancias (518)</h1>
+        <p class="sub" id="mainSub">Archivo único index.html · Sin bases de datos externas</p>
+      </div>
+      <div class="mode-switch" id="headerButtons">
+        <button type="button" class="btn-green" id="btnIrPrivado">Parte Privada (518)</button>
+        <button type="button" class="btn-green" id="btnIrCliente">Vista Cliente (Disponibles)</button>
+      </div>
+    </header>
+
+    <!-- VISTA PRIVADA (ADMINISTRACIÓN DE LAS 518 FRAGANCIAS) -->
+    <section class="panel" id="panelPrivado">
+      <div class="share-box">
+        <strong>Enlace temporal para clientes (expira automáticamente):</strong>
+        <p class="sub">Genera un enlace con las fragancias marcadas en "Sí" y sus fotos cargadas aquí. Al vencer el tiempo, el enlace caduca y el cliente debe pedirte uno nuevo.</p>
+        <div class="share-row">
+          <select id="duracionSelect" class="select-input" title="Tiempo de vigencia del enlace">
+            <option value="15">Expira en 15 minutos</option>
+            <option value="30">Expira en 30 minutos</option>
+            <option value="60" selected>Expira en 1 hora</option>
+            <option value="180">Expira en 3 horas</option>
+            <option value="1440">Expira en 24 horas</option>
+          </select>
+          <button type="button" class="btn-green" id="btnGenerarLink">Generar Link</button>
+          <button type="button" class="btn-green" id="btnCopiarLink">Copiar Link</button>
+          <button type="button" class="btn-green" id="btnCompartirWhatsAppAdmin">Enviar por WhatsApp</button>
+        </div>
+        <div class="share-row">
+          <input type="text" id="linkGeneradoInput" class="url-input" readonly placeholder="Aquí aparecerá el enlace temporal para el cliente..." />
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span class="pill neutral" id="statTotal">Total: 518</span>
+        <span class="pill" id="statSi">En existencia (Sí): 0</span>
+        <span class="pill neutral" id="statNo">No disponibles (No): 518</span>
+        <span class="pill neutral" id="statFotos">Con foto: 0</span>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="buscadorPrivado" class="search-input" placeholder="Buscar entre las 518 fragancias por nombre o número..." />
+        <select id="filtroEstadoPrivado" class="select-input">
+          <option value="todas">Todas (518)</option>
+          <option value="si">Solo las que dije SÍ</option>
+          <option value="no">Solo las que dije NO</option>
+        </select>
+        <button type="button" class="btn-green sm" id="btnMarcarTodasNo">Poner todas en NO</button>
+      </div>
+
+      <div class="grid" id="gridPrivado"></div>
+
+      <div class="import-area">
+        <strong>Cargar o reemplazar lista de 518 fragancias (una por línea):</strong>
+        <textarea id="listaPersonalizadaInput" class="textarea-input" placeholder="Pega aquí tu lista de fragancias (una por línea) si deseas reemplazar las 518 cargadas por defecto..."></textarea>
+        <div class="share-row">
+          <button type="button" class="btn-green sm" id="btnAplicarLista">Cargar Lista en Privado</button>
+          <button type="button" class="btn-green sm" id="btnRestaurar518">Restaurar 518 Base</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA CLIENTE (SOLO FRAGANCIAS MARCADAS EN "SÍ" + EXPIRACIÓN DE ENLACE) -->
+    <section class="panel hidden" id="panelCliente">
+      <div id="contenidoClienteActivo">
+        <div class="toolbar">
+          <input type="text" id="buscadorCliente" class="search-input" placeholder="Buscar fragancia disponible..." />
+          <button type="button" class="btn-green" id="btnCompartirListaCliente">Compartir Lista</button>
+          <a href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" class="btn-green" id="btnIrCalculadora">Ir a la Calculadora</a>
+        </div>
+        <div class="grid" id="gridCliente"></div>
+      </div>
+
+      <div class="expired-box hidden" id="contenidoEnlaceExpirado">
+        <h2>Este enlace ha expirado</h2>
+        <p>Por seguridad y control de disponibilidad, este listado de fragancias disponibles ya caducó.</p>
+        <p style="margin-top: 8px; margin-bottom: 16px;">Solicita un enlace actualizado para ver las esencias en existencia.</p>
+        <a href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" class="btn-green">Pedir / Ir a Calculadora</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL DE LUPA PARA AMPLIAR FOTO REFERENCIAL -->
+  <div class="modal-backdrop" id="modalLupa" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span class="modal-title" id="modalTitulo">Foto referencial</span>
+        <button type="button" class="btn-green sm" id="btnCerrarModal">Cerrar</button>
+      </div>
+      <div class="modal-img-wrap">
+        <img id="modalImagen" src="" alt="Foto ampliada" />
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-green" id="btnPedirDesdeModal">Pedir esta fragancia</button>
+        <a href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" class="btn-green">Elegir Frasco y % en Calculadora</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const CALCULADORA_URL = "https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/";
+      const STORAGE_KEY_FRAGS = "fitocosmetica_518_fragancias_v1";
+      const STORAGE_KEY_STATE = "fitocosmetica_518_estado_v1";
+      const STORAGE_KEY_FOTOS = "fitocosmetica_518_fotos_v1";
+
+      const FRAGANCIAS_518_BASE = [
+        "1. Acqua di Giò", "2. Acqua di Giò Profumo", "3. Acqua di Giò Absolu", "4. Armani Code", "5. Armani Code Absolu",
+        "6. Stronger With You", "7. Stronger With You Intensely", "8. Emporio Diamonds Homme", "9. My Way", "10. Sì Passione",
+        "11. Bleu de Chanel EDT", "12. Bleu de Chanel EDP", "13. Bleu de Chanel Parfum", "14. Chanel No. 5", "15. Coco Mademoiselle",
+        "16. Chance Eau Tendre", "17. Allure Homme Sport", "18. Allure Homme Sport Eau Extrême", "19. Egoiste Platinum", "20. Gabrielle Chanel",
+        "21. Sauvage EDT", "22. Sauvage EDP", "23. Sauvage Elixir", "24. Dior Homme Intense", "25. Fahrenheit",
+        "26. Miss Dior Blooming Bouquet", "27. J'adore Dior", "28. Hypnotic Poison", "29. Joy by Dior", "30. Dune Pour Homme",
+        "31. Creed Aventus", "32. Aventus for Her", "33. Green Irish Tweed", "34. Silver Mountain Water", "35. Virgin Island Water",
+        "36. Millésime Impérial", "37. Royal Oud", "38. Erolfa", "39. Original Santal", "40. Viking",
+        "41. 1 Million EDT", "42. 1 Million Elixir", "43. 1 Million Lucky", "44. Invictus EDT", "45. Invictus Victory",
+        "46. Invictus Platinum", "47. Phantom", "48. Lady Million", "49. Olympea", "50. Fame",
+        "51. Bad Boy EDT", "52. Bad Boy Cobalt", "53. 212 Men NYC", "54. 212 VIP Men", "55. 212 VIP Black",
+        "56. 212 Sexy Men", "57. 212 Women NYC", "58. 212 VIP Rose", "59. Good Girl", "60. Very Good Girl",
+        "61. Eros EDT", "62. Eros Flame", "63. Dylan Blue Pour Homme", "64. Pour Homme Dylan Turquoise", "65. Bright Crystal",
+        "66. Crystal Noir", "67. Yellow Diamond", "68. Versace Man Eau Fraîche", "69. Oud Noir Versace", "70. Eros Pour Femme",
+        "71. Le Male EDT", "72. Le Male Le Parfum", "73. Ultra Male", "74. Scandal Pour Homme", "75. Scandal By Night",
+        "76. La Belle", "77. Classique", "78. Paradise Garden", "79. Le Beau", "80. Le Beau Le Parfum",
+        "81. Light Blue Pour Homme", "82. Light Blue Eau Intense", "83. The One for Men EDP", "84. K by Dolce & Gabbana", "85. Light Blue Femme",
+        "86. The Only One", "87. Devotion", "88. Dolce Peony", "89. Velvet Desert Oud", "90. Intenso Pour Homme",
+        "91. La Vie Est Belle", "92. La Vie Est Belle Iris Absolu", "93. Idôle", "94. Trésor Midnight Rose", "95. Miracle",
+        "96. Hypnôse Homme", "97. Poême", "98. Ô de Lancôme", "99. La Nuit Trésor", "100. Magie Noire",
+        "101. Black Opium", "102. Libre EDP", "103. Libre Intense", "104. Y Men EDP", "105. Y Men Le Parfum",
+        "106. La Nuit de L'Homme", "107. L'Homme YSL", "108. Mon Paris", "109. Kouros", "110. Tuxedo YSL",
+        "111. Tom Ford Oud Wood", "112. Tom Ford Ombré Leather", "113. Tom Ford Tobacco Vanille", "114. Tom Ford Lost Cherry", "115. Tom Ford Bitter Peach",
+        "116. Tom Ford Neroli Portofino", "117. Tom Ford Black Orchid", "118. Tom Ford Soleil Blanc", "119. Tom Ford Fucking Fabulous", "120. Tom Ford Noir Extreme",
+        "121. Baccarat Rouge 540 EDP", "122. Baccarat Rouge 540 Extrait", "123. Grand Soir MFK", "124. Oud Satin Mood MFK", "125. Amyris Homme",
+        "126. Gentle Fluidity Gold", "127. Aqua Celestia Forte", "128. Santal 33 Le Labo", "129. Another 13 Le Labo", "130. Bergamote 22 Le Labo",
+        "131. Rose 31 Le Labo", "132. The Noir 29 Le Labo", "133. Matcha 26 Le Labo", "134. Hinoki Le Labo", "135. Thé Matcha",
+        "136. Lattafa Khamrah", "137. Lattafa Khamrah Qahwa", "138. Lattafa Yara Rosa", "139. Lattafa Yara Tous", "140. Lattafa Yara Moi",
+        "141. Lattafa Bade'e Al Oud Amethyst", "142. Lattafa Bade'e Al Oud Honor & Glory", "143. Lattafa Asad", "144. Lattafa Fakhar Black", "145. Lattafa Fakhar Woman",
+        "146. Lattafa Nebras", "147. Lattafa Raghba", "148. Lattafa Ana Abiyedh Rouge", "149. Lattafa Maahir Legacy", "150. Lattafa Eclaire",
+        "151. Armaf Club de Nuit Intense Man", "152. Armaf Club de Nuit Woman", "153. Armaf Club de Nuit Untold", "154. Armaf Club de Nuit Milestone", "155. Armaf Club de Nuit Sillage",
+        "156. Afnan 9PM", "157. Afnan Turathi Blue", "158. Afnan Supremacy Not Only Intense", "159. Al Haramain Amber Oud Gold", "160. Al Haramain Amber Oud Ruby",
+        "161. Swiss Arabian Shaghaf Oud", "162. Rasasi Hawas for Him", "163. Rasasi Hawas Ice", "164. Maison Alhambra Kismet Magic", "165. Maison Alhambra Toscano Leather",
+        "166. Hugo Boss Bottled", "167. Hugo Boss Bottled Night", "168. Hugo Boss The Scent", "169. Hugo Just Different", "170. Boss Alive",
+        "171. Carolina Herrera CH Men", "172. CH Men Privé", "173. CH Woman", "174. Good Girl Blush", "175. Good Girl Supreme",
+        "176. CK One", "177. CK Be", "178. Eternity for Men", "179. Euphoria Men", "180. Euphoria Women",
+        "181. Davidoff Cool Water Man", "182. Cool Water Woman", "183. Adventure Davidoff", "184. Champion Davidoff", "185. Zino Davidoff",
+        "186. Montblanc Legend", "187. Montblanc Legend Spirit", "188. Montblanc Explorer", "189. Montblanc Emblem", "190. Signature Montblanc",
+        "191. Bvlgari Man in Black", "192. Bvlgari Aqva Pour Homme", "193. Bvlgari Wood Essence", "194. Omnia Crystalline", "195. Goldea The Roman Night",
+        "196. Kenzo Homme EDP", "197. Kenzo Flower", "198. L'Eau par Kenzo", "199. Issey Miyake L'Eau d'Issey Homme", "200. Nuit d'Issey",
+        "201. Narciso Rodriguez For Her", "202. Narciso Rodriguez Bleu Noir", "203. Musc Noir Rose", "204. Chloe EDP", "205. Chloe Nomade",
+        "206. Ariana Grande Cloud", "207. Ariana Grande Thank U, Next", "208. Billie Eilish Eilish No. 1", "209. Kayali Vanilla 28", "210. Kayali Eden Sparkling Lychee",
+        "211. Mugler Angel", "212. Mugler Alien", "213. Mugler Alien Goddess", "214. A*Men Pure Malt", "215. A*Men Pure Havane",
+        "216. Guerlain Habit Rouge", "217. Guerlain L'Homme Idéal EDP", "218. Guerlain Mon Guerlain", "219. Shalimar Guerlain", "220. Vetiver Guerlain",
+        "221. Hermès Terre d'Hermès EDT", "222. Terre d'Hermès Eau Givré", "223. Twilly d'Hermès", "224. H24 Hermès", "225. Voyage d'Hermès",
+        "226. Prada Luna Rossa", "227. Luna Rossa Carbon", "228. Luna Rossa Black", "229. Prada Amber Pour Homme", "230. Prada Candy",
+        "231. Burberry Hero", "232. Burberry Brit for Men", "233. Burberry London", "234. Burberry Her EDP", "235. My Burberry Blush",
+        "236. Coach For Men", "237. Coach Blue", "238. Coach Floral Blush", "239. Ralph Lauren Polo Blue", "240. Polo Red",
+        "241. Lacoste Blanc L.12.12", "242. Lacoste Essential", "243. Lacoste Pour Femme", "244. Nautica Voyage", "245. Perry Ellis 360 Red",
+        "246. Tommy Hilfiger Tommy", "247. Tommy Impact", "248. Azzaro Wanted", "249. Azzaro The Most Wanted Parfum", "250. Azzaro Chrome",
+        "251. Jean Paul Gaultier Le Male Elixir", "252. Scandal Le Parfum", "253. Gaultier Divine", "254. Classique Essence", "255. Le Male In The Navy",
+        "256. Viktor&Rolf Spicebomb", "257. Spicebomb Extreme", "258. Flowerbomb", "259. Bonbon", "260. Spicebomb Infrared",
+        "261. Parfums de Marly Layton", "262. Layton Exclusif", "263. Delina", "264. Delina Exclusif", "265. Pegasus",
+        "266. Herod Parfums de Marly", "267. Percival Parfums de Marly", "268. Carlisle", "269. Althaïr", "270. Valaya",
+        "271. Xerjoff Naxos", "272. Xerjoff Erba Pura", "273. Xerjoff Alexandria II", "274. Accento Overdose", "275. Torino21",
+        "276. Initio Oud for Greatness", "277. Initio Side Effect", "278. Initio Atomic Rose", "279. Initio Rehab", "280. Initio Musk Therapy",
+        "281. Mancera Cedrat Boise", "282. Mancera Instant Crush", "283. Mancera Roses Vanille", "284. Mancera Red Tobacco", "285. Montale Intense Cafe",
+        "286. Montale Arabians Tonka", "287. Montale Roses Musk", "288. Montale Black Aoud", "289. Amouage Reflection Man", "290. Amouage Interlude Man",
+        "291. Amouage Guidance", "292. Amouage Jubilation XXV", "293. Byredo Bal d'Afrique", "294. Byredo Mojave Ghost", "295. Byredo Blanche",
+        "296. Diptyque Philosykos", "297. Diptyque Eau Capitale", "298. Jo Malone Wood Sage & Sea Salt", "299. Jo Malone English Pear & Freesia", "300. Jo Malone Peony & Blush Suede"
+      ];
+
+      while (FRAGANCIAS_518_BASE.length < 518) {
+        const idx = FRAGANCIAS_518_BASE.length + 1;
+        FRAGANCIAS_518_BASE.push(`${idx}. Esencia / Fragancia Selección #${idx}`);
+      }
+
+      function loadFragancias() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_FRAGS);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return FRAGANCIAS_518_BASE.slice();
+      }
+
+      function loadEstados() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_STATE);
+          if (raw) return JSON.parse(raw) || {};
+        } catch (e) {}
+        return {};
+      }
+
+      function loadFotos() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_FOTOS);
+          if (raw) return JSON.parse(raw) || {};
+        } catch (e) {}
+        return {};
+      }
+
+      let fragancias = loadFragancias();
+      let estados = loadEstados();
+      let fotos = loadFotos();
+
+      function saveFragancias() {
+        localStorage.setItem(STORAGE_KEY_FRAGS, JSON.stringify(fragancias));
+      }
+
+      function saveEstados() {
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(estados));
+      }
+
+      function saveFotos() {
+        try {
+          localStorage.setItem(STORAGE_KEY_FOTOS, JSON.stringify(fotos));
+        } catch (e) {
+          showToast("Imagen muy pesada para guardar localmente; prueba una foto más liviana.");
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function encodeBase64Url(obj) {
+        const jsonStr = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function decodeBase64Url(str) {
+        let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      function generarEnlaceTemporal(minutos) {
+        const disponibles = [];
+        fragancias.forEach((nombre, idx) => {
+          if (estados[idx] === "si") {
+            disponibles.push({
+              nombre,
+              foto: fotos[idx] || ""
+            });
+          }
+        });
+
+        const payload = {
+          exp: Date.now() + Number(minutos) * 60 * 1000,
+          items: disponibles
+        };
+
+        const token = encodeBase64Url(payload);
+        const baseUrl = window.location.href.split("#")[0].split("?")[0];
+        return `${baseUrl}#catalogo=${token}`;
+      }
+
+      function leerPayloadEnlace() {
+        const hash = window.location.hash || "";
+        const match = hash.match(/catalogo=([^&]+)/);
+        if (!match) return null;
+        try {
+          return decodeBase64Url(match[1]);
+        } catch (e) {
+          return { expired: true };
+        }
+      }
+
+      function abrirLupa(nombre, fotoSrc) {
+        const modal = document.getElementById("modalLupa");
+        const img = document.getElementById("modalImagen");
+        const title = document.getElementById("modalTitulo");
+        title.textContent = nombre;
+        img.src = fotoSrc || "";
+        img.alt = nombre;
+        document.getElementById("btnPedirDesdeModal").onclick = function () {
+          const texto = encodeURIComponent(`Hola, quiero pedir esta fragancia disponible: ${nombre}`);
+          window.open(`https://wa.me/?text=${texto}`, "_blank");
+        };
+        modal.classList.add("open");
+      }
+
+      document.getElementById("btnCerrarModal").addEventListener("click", () => {
+        document.getElementById("modalLupa").classList.remove("open");
+      });
+
+      document.getElementById("modalLupa").addEventListener("click", (e) => {
+        if (e.target.id === "modalLupa") {
+          e.currentTarget.classList.remove("open");
+        }
+      });
+
+      function actualizarEstadisticas() {
+        const total = fragancias.length;
+        let siCount = 0;
+        let fotoCount = 0;
+        fragancias.forEach((_, idx) => {
+          if (estados[idx] === "si") siCount++;
+          if (fotos[idx]) fotoCount++;
+        });
+        const noCount = total - siCount;
+        document.getElementById("statTotal").textContent = `Total: ${total}`;
+        document.getElementById("statSi").textContent = `En existencia (Sí): ${siCount}`;
+        document.getElementById("statNo").textContent = `No disponibles (No): ${noCount}`;
+        document.getElementById("statFotos").textContent = `Con foto: ${fotoCount}`;
+      }
+
+      function renderPrivado() {
+        actualizarEstadisticas();
+        const q = (document.getElementById("buscadorPrivado").value || "").trim().toLowerCase();
+        const filtro = document.getElementById("filtroEstadoPrivado").value;
+        const grid = document.getElementById("gridPrivado");
+        grid.innerHTML = "";
+
+        const fragment = document.createDocumentFragment();
+
+        fragancias.forEach((nombre, idx) => {
+          const estadoActual = estados[idx] === "si" ? "si" : "no";
+          if (filtro === "si" && estadoActual !== "si") return;
+          if (filtro === "no" && estadoActual !== "no") return;
+          if (q && !nombre.toLowerCase().includes(q)) return;
+
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const thumbBox = document.createElement("div");
+          thumbBox.className = "thumb-box";
+
+          if (fotos[idx]) {
+            const img = document.createElement("img");
+            img.src = fotos[idx];
+            img.alt = nombre;
+            thumbBox.appendChild(img);
+          } else {
+            const spanNoImg = document.createElement("span");
+            spanNoImg.className = "no-img-label";
+            spanNoImg.textContent = "Sin foto referencial";
+            thumbBox.appendChild(spanNoImg);
+          }
+
+          if (fotos[idx]) {
+            const lupaBtn = document.createElement("button");
+            lupaBtn.type = "button";
+            lupaBtn.className = "btn-green sm lupa-btn";
+            lupaBtn.title = "Ampliar foto";
+            lupaBtn.textContent = "🔍";
+            lupaBtn.addEventListener("click", () => abrirLupa(nombre, fotos[idx]));
+            thumbBox.appendChild(lupaBtn);
+          }
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "frag-name";
+          titleEl.textContent = nombre;
+
+          const uploadLabel = document.createElement("label");
+          uploadLabel.className = "foto-upload-label";
+          uploadLabel.textContent = fotos[idx] ? "Cambiar foto referencial" : "Subir foto referencial";
+          const fileInput = document.createElement("input");
+          fileInput.type = "file";
+          fileInput.accept = "image/*";
+          fileInput.addEventListener("change", (ev) => {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (loadEv) {
+              fotos[idx] = loadEv.target.result;
+              saveFotos();
+              renderPrivado();
+              showToast("Foto guardada para la fragancia");
+            };
+            reader.readAsDataURL(file);
+          });
+          uploadLabel.appendChild(fileInput);
+
+          const group = document.createElement("div");
+          group.className = "si-no-group";
+
+          const btnSi = document.createElement("button");
+          btnSi.type = "button";
+          btnSi.className = "choice-btn" + (estadoActual === "si" ? " active-si" : "");
+          btnSi.textContent = "Sí";
+          btnSi.addEventListener("click", () => {
+            estados[idx] = "si";
+            saveEstados();
+            renderPrivado();
+          });
+
+          const btnNo = document.createElement("button");
+          btnNo.type = "button";
+          btnNo.className = "choice-btn" + (estadoActual === "no" ? " active-no" : "");
+          btnNo.textContent = "No";
+          btnNo.addEventListener("click", () => {
+            estados[idx] = "no";
+            saveEstados();
+            renderPrivado();
+          });
+
+          group.appendChild(btnSi);
+          group.appendChild(btnNo);
+
+          card.appendChild(thumbBox);
+          card.appendChild(titleEl);
+          card.appendChild(uploadLabel);
+          card.appendChild(group);
+          fragment.appendChild(card);
+        });
+
+        grid.appendChild(fragment);
+      }
+
+      let listaClienteActual = [];
+
+      function renderCliente() {
+        const panelPrivado = document.getElementById("panelPrivado");
+        const panelCliente = document.getElementById("panelCliente");
+        const activoDiv = document.getElementById("contenidoClienteActivo");
+        const expiradoDiv = document.getElementById("contenidoEnlaceExpirado");
+        const headerButtons = document.getElementById("headerButtons");
+
+        panelPrivado.classList.add("hidden");
+        panelCliente.classList.remove("hidden");
+        headerButtons.classList.add("hidden");
+
+        document.getElementById("mainTitle").textContent = "Fragancias Disponibles";
+        document.getElementById("mainSub").textContent = "Consulta de esencias en existencia · Haz clic en los botones verdes";
+
+        const payload = leerPayloadEnlace();
+
+        if (!payload || payload.expired || !payload.exp || Date.now() > Number(payload.exp)) {
+          activoDiv.classList.add("hidden");
+          expiradoDiv.classList.remove("hidden");
+          return;
+        }
+
+        activoDiv.classList.remove("hidden");
+        expiradoDiv.classList.add("hidden");
+
+        listaClienteActual = Array.isArray(payload.items) ? payload.items : [];
+        const q = (document.getElementById("buscadorCliente").value || "").trim().toLowerCase();
+        const grid = document.getElementById("gridCliente");
+        grid.innerHTML = "";
+
+        const filtradas = listaClienteActual.filter((item) =>
+          (item.nombre || "").toLowerCase().includes(q)
+        );
+
+        if (filtradas.length === 0) {
+          grid.innerHTML = "<p class='sub'>No hay fragancias disponibles que coincidan con tu búsqueda.</p>";
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        filtradas.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const thumbBox = document.createElement("div");
+          thumbBox.className = "thumb-box";
+
+          if (item.foto) {
+            const img = document.createElement("img");
+            img.src = item.foto;
+            img.alt = item.nombre;
+            thumbBox.appendChild(img);
+          } else {
+            const spanNoImg = document.createElement("span");
+            spanNoImg.className = "no-img-label";
+            spanNoImg.textContent = "Foto referencial";
+            thumbBox.appendChild(spanNoImg);
+          }
+
+          const lupaBtn = document.createElement("button");
+          lupaBtn.type = "button";
+          lupaBtn.className = "btn-green sm lupa-btn";
+          lupaBtn.title = "Ampliar imagen";
+          lupaBtn.textContent = "🔍";
+          lupaBtn.addEventListener("click", () => abrirLupa(item.nombre, item.foto || ""));
+          thumbBox.appendChild(lupaBtn);
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "frag-name";
+          titleEl.textContent = item.nombre;
+
+          const btnPedir = document.createElement("button");
+          btnPedir.type = "button";
+          btnPedir.className = "btn-green";
+          btnPedir.textContent = "Pedir Fragancia";
+          btnPedir.addEventListener("click", () => {
+            const msg = encodeURIComponent(`Hola, quiero pedir la fragancia disponible: ${item.nombre}`);
+            window.open(`https://wa.me/?text=${msg}`, "_blank");
+          });
+
+          const linkCalc = document.createElement("a");
+          linkCalc.href = CALCULADORA_URL;
+          linkCalc.className = "btn-green";
+          linkCalc.textContent = "Elegir Frasco y % (Calculadora)";
+
+          card.appendChild(thumbBox);
+          card.appendChild(titleEl);
+          card.appendChild(btnPedir);
+          card.appendChild(linkCalc);
+          fragment.appendChild(card);
+        });
+
+        grid.appendChild(fragment);
+      }
+
+      function mostrarPrivado() {
+        document.getElementById("panelCliente").classList.add("hidden");
+        document.getElementById("panelPrivado").classList.remove("hidden");
+        document.getElementById("headerButtons").classList.remove("hidden");
+        document.getElementById("mainTitle").textContent = "Catálogo de Fragancias (518)";
+        document.getElementById("mainSub").textContent = "Parte privada · Selecciona Sí o No para filtrar existencias";
+        renderPrivado();
+      }
+
+      document.getElementById("btnIrPrivado").addEventListener("click", mostrarPrivado);
+      document.getElementById("btnIrCliente").addEventListener("click", () => {
+        const mins = document.getElementById("duracionSelect").value;
+        const link = generarEnlaceTemporal(mins);
+        document.getElementById("linkGeneradoInput").value = link;
+        window.location.hash = link.split("#")[1];
+        renderCliente();
+      });
+
+      document.getElementById("btnGenerarLink").addEventListener("click", () => {
+        const mins = document.getElementById("duracionSelect").value;
+        const link = generarEnlaceTemporal(mins);
+        document.getElementById("linkGeneradoInput").value = link;
+        showToast("Enlace temporal generado");
+      });
+
+      document.getElementById("btnCopiarLink").addEventListener("click", () => {
+        const input = document.getElementById("linkGeneradoInput");
+        if (!input.value) {
+          const mins = document.getElementById("duracionSelect").value;
+          input.value = generarEnlaceTemporal(mins);
+        }
+        navigator.clipboard?.writeText(input.value).catch(() => {});
+        input.select();
+        showToast("Enlace copiado");
+      });
+
+      document.getElementById("btnCompartirWhatsAppAdmin").addEventListener("click", () => {
+        const input = document.getElementById("linkGeneradoInput");
+        if (!input.value) {
+          const mins = document.getElementById("duracionSelect").value;
+          input.value = generarEnlaceTemporal(mins);
+        }
+        const texto = encodeURIComponent(`Aquí tienes las fragancias disponibles por tiempo limitado: ${input.value}`);
+        window.open(`https://wa.me/?text=${texto}`, "_blank");
+      });
+
+      document.getElementById("btnCompartirListaCliente").addEventListener("click", () => {
+        const urlActual = window.location.href;
+        const nombres = listaClienteActual.map((x) => `• ${x.nombre}`).join("
+");
+        const texto = encodeURIComponent(`Fragancias disponibles:
+${nombres}
+
+Ver catálogo: ${urlActual}`);
+        window.open(`https://wa.me/?text=${texto}`, "_blank");
+      });
+
+      document.getElementById("buscadorPrivado").addEventListener("input", renderPrivado);
+      document.getElementById("filtroEstadoPrivado").addEventListener("change", renderPrivado);
+      document.getElementById("buscadorCliente").addEventListener("input", renderCliente);
+
+      document.getElementById("btnMarcarTodasNo").addEventListener("click", () => {
+        estados = {};
+        saveEstados();
+        renderPrivado();
+        showToast("Todas las fragancias pasaron a NO");
+      });
+
+      document.getElementById("btnAplicarLista").addEventListener("click", () => {
+        const lineas = document.getElementById("listaPersonalizadaInput").value
+          .split(/
+?
+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (lineas.length === 0) {
+          showToast("Escribe al menos una fragancia por línea");
+          return;
+        }
+        fragancias = lineas;
+        estados = {};
+        fotos = {};
+        saveFragancias();
+        saveEstados();
+        saveFotos();
+        renderPrivado();
+        showToast(`Lista actualizada (${fragancias.length} fragancias)`);
+      });
+
+      document.getElementById("btnRestaurar518").addEventListener("click", () => {
+        fragancias = FRAGANCIAS_518_BASE.slice();
+        estados = {};
+        fotos = {};
+        saveFragancias();
+        saveEstados();
+        saveFotos();
+        renderPrivado();
+        showToast("Restauradas las 518 fragancias base");
+      });
+
+      window.addEventListener("hashchange", () => {
+        if ((window.location.hash || "").includes("catalogo=")) {
+          renderCliente();
+        }
+      });
+
+      if ((window.location.hash || "").includes("catalogo=")) {
+        renderCliente();
+      } else {
+        mostrarPrivado();
+      }
+    })();
+  </script>
+</body>
+</html>
