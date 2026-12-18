@@ -1,0 +1,5395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitocosmética, Perfumes, Productos y Servicios al 100% — Catálogo de Fragancias</title>
+  <style>
+    :root {
+      --bg-ivory: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-soft: #f2ece2;
+      --ink-dark: #1f1a17;
+      --ink-muted: #5e544d;
+      --gold: #b3893b;
+      --gold-dark: #8c6825;
+      --gold-soft: #f7efe0;
+      --emerald: #1b8a5a;
+      --emerald-hover: #146c46;
+      --border: #e6ddd0;
+      --shadow: 0 10px 28px rgba(31, 26, 23, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #f5ede0 0%, var(--bg-ivory) 55%, #f3ece1 100%);
+      color: var(--ink-dark);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #1b1613 0%, #2c231d 60%, #3a2d22 100%);
+      color: #fff;
+      padding: 18px 20px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff8ea;
+    }
+
+    .brand-block p {
+      font-size: 0.82rem;
+      color: #e4cfa5;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c99c48 0%, #a87d2e 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(179, 137, 59, 0.35);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #d6aa55 0%, #966e24 100%);
+    }
+
+    .btn-whatsapp {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(27, 138, 90, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--emerald-hover);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--ink-dark);
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+    }
+
+    .status-banner {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--emerald);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .selected-bar {
+      background: linear-gradient(120deg, #fffdf9 0%, #fbf3e4 100%);
+      border: 1.5px solid #e1c48b;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .selected-info strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gold-dark);
+    }
+
+    .selected-info .chosen-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .selected-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .controls-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 11px 15px;
+      border: 1px solid #d6cbb9;
+      border-radius: 11px;
+      font-size: 0.95rem;
+      background: #fffdfb;
+      color: var(--ink-dark);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #dfd3c0;
+      background: var(--bg-soft);
+      color: var(--ink-dark);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--ink-dark);
+      color: #fff;
+      border-color: var(--ink-dark);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .card-photo-box {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(145deg, #f5eee2 0%, #e9decb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      will-change: transform;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+
+    .photo-placeholder span {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .loupe-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(25, 20, 17, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 15px 16px;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .cat-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #e6cb96;
+    }
+
+    .avail-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .avail-yes {
+      background: #e3f6ed;
+      color: #126c44;
+    }
+
+    .avail-no {
+      background: #f4ecea;
+      color: #87433b;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .card-story {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .card-footer {
+      padding: 0 16px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-footer .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+    }
+
+    .admin-panel {
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .admin-grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d5cab8;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 12, 10, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 780px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .loupe-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f4ede2;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loupe-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.1s ease-out;
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1b1613;
+      color: #fff;
+      border-left: 4px solid var(--emerald);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block" title="Catálogo Fitocosmética, Perfumes, Productos y Servicios al 100%">
+        <h1>Fitocosmética, Perfumes, Productos y Servicios al 100%</h1>
+        <p>Catálogo de Fragancias Disponibles y Calculadora Conectada</p>
+      </div>
+      <div class="top-actions">
+        <button id="shareCatalogBtn" class="btn btn-whatsapp" type="button">
+          Compartir Catálogo
+        </button>
+        <a
+          id="topCalculatorLink"
+          class="btn btn-gold"
+          href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/"
+        >
+          Ir a Calculadora
+        </a>
+        <button id="masterAccessBtn" class="btn btn-outline-light hidden" type="button" aria-hidden="true">
+          Acceso Máster
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-banner">
+      <div id="statsSummary" style="font-size: 0.88rem; font-weight: 700; color: var(--ink-dark);"></div>
+      <div style="font-size: 0.82rem; color: var(--ink-muted);">
+        Selecciona una fragancia para pasar directo a la calculadora o confirmar por WhatsApp.
+      </div>
+    </div>
+
+    <div class="selected-bar">
+      <div class="selected-info">
+        <strong>Fragancia Elegida</strong>
+        <div id="chosenPerfumeDisplay" class="chosen-name">Ninguna fragancia seleccionada todavía</div>
+      </div>
+      <div class="selected-actions">
+        <button id="goCalcWithPerfumeBtn" class="btn btn-gold" type="button">
+          Enviar Fragancia a Calculadora
+        </button>
+        <button id="sendOrderWhatsAppBtn" class="btn btn-whatsapp" type="button">
+          Consultar por WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel Máster protegido con clave (oculto al cliente; activación con 5 toques) -->
+    <section id="adminPanel" class="admin-panel hidden">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:1.12rem;">Panel Máster — Gestión de Fragancias, Reserva y Nuevos Ingresos</h2>
+          <p style="font-size:0.83rem; color:var(--ink-muted);">
+            Cambia entre <strong>Disponible</strong> (visible al cliente) y <strong>En reserva</strong> (oculto al cliente).
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="shareMasterBtn" class="btn btn-whatsapp" type="button">Compartir Catálogo</button>
+          <button id="lockMasterBtn" class="btn btn-secondary" type="button">Cerrar Acceso Máster</button>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
+        <div style="flex:1 1 240px;">
+          <label for="changeMasterPassInput" style="display:block; font-size:0.78rem; font-weight:700; color:var(--ink-dark); margin-bottom:4px;">
+            Cambiar Clave Máster (activa por defecto: Fito 2026)
+          </label>
+          <input id="changeMasterPassInput" type="text" placeholder="Nueva clave máster..." style="width:100%; padding:8px 11px; border:1px solid #d5cab8; border-radius:9px; font-size:0.86rem; background:#fff;" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="saveMasterPassBtn" class="btn btn-gold" type="button">Guardar Nueva Clave</button>
+          <button id="resetMasterPassBtn" class="btn btn-secondary" type="button">Restaurar Fito 2026</button>
+        </div>
+      </div>
+
+      <form id="addPerfumeForm">
+        <div class="admin-grid-form">
+          <div class="field-group">
+            <label for="newName">Nombre del Perfume</label>
+            <input id="newName" type="text" placeholder="Ej. SAUVAGE ELIXIR / DIOR" required />
+          </div>
+          <div class="field-group">
+            <label for="newCategory">Categoría</label>
+            <select id="newCategory">
+              <option value="caballero">caballero</option>
+              <option value="damas">damas</option>
+              <option value="niños">niños</option>
+              <option value="niñas">niñas</option>
+              <option value="perfumes de nicho">perfumes de nicho</option>
+              <option value="perfumes de autor">perfumes de autor</option>
+              <option value="perfumes árabes">perfumes árabes</option>
+              <option value="unisex">unisex</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="newAvailable">Estado para el cliente</label>
+            <select id="newAvailable">
+              <option value="true">Disponible (Visible al cliente)</option>
+              <option value="false">En reserva (Oculto al cliente)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="newPhotoUrl">URL o Ruta de Foto (opcional)</label>
+            <input id="newPhotoUrl" type="text" placeholder="Ej. https://... o fotos/perfume.jpg" />
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:12px;">
+          <label for="newHistory">Reseña Breve</label>
+          <textarea id="newHistory" rows="2" placeholder="Descripción o notas de la fragancia..."></textarea>
+        </div>
+        <button class="btn btn-gold" type="submit">+ Anexar Perfume</button>
+      </form>
+    </section>
+
+    <section class="controls-panel">
+      <div class="search-row">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Buscar fragancia por nombre, casa o reseña..."
+        />
+        <select id="adminFilterSelect" class="search-input hidden" style="max-width: 240px;">
+          <option value="all">Todas las fragancias</option>
+          <option value="available">Solo Disponibles</option>
+          <option value="reserved">Solo En Reserva</option>
+        </select>
+      </div>
+      <div id="categoryPills" class="category-pills"></div>
+    </section>
+
+    <section id="catalogGrid" class="catalog-grid"></section>
+    <div id="paginationBar" class="pagination"></div>
+  </main>
+
+  <!-- Modal Lupa -->
+  <div id="loupeModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="loupeTitle" style="font-size:1.05rem;">Visualización con Lupa</h3>
+        <button id="closeLoupeBtn" class="btn btn-secondary" type="button">Cerrar</button>
+      </div>
+      <div id="loupeStage" class="loupe-stage">
+        <img id="loupeImg" src="" alt="Vista ampliada de fragancia" decoding="async" referrerpolicy="no-referrer" />
+      </div>
+      <div class="zoom-controls">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button id="zoomOutBtn" class="btn btn-secondary" type="button">Alejar (-)</button>
+          <span id="zoomLevelLabel" style="font-weight:700; font-size:0.88rem;">Zoom: 100%</span>
+          <button id="zoomInBtn" class="btn btn-secondary" type="button">Ampliar (+)</button>
+          <button id="zoomResetBtn" class="btn btn-secondary" type="button">Restablecer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Clave Máster -->
+  <div id="masterAuthModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-top">
+        <h3 style="font-size:1.05rem;">Acceso Máster</h3>
+        <button id="closeAuthBtn" class="btn btn-secondary" type="button">Cerrar</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:12px;">
+        Ingresa la clave de acceso para administrar disponibilidad, reservas y nuevos perfumes.
+      </p>
+      <form id="masterAuthForm">
+        <div class="field-group" style="margin-bottom:12px;">
+          <label for="masterPassInput">Clave Máster</label>
+          <input id="masterPassInput" type="password" required placeholder="Ingresa tu clave" />
+        </div>
+        <button class="btn btn-gold" type="submit" style="width:100%; justify-content:center;">
+          Entrar al Panel Máster
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast"></div>
+
+  <script>
+    const CALCULATOR_URL = "https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/";
+    const CATALOG_SHARE_URL = "https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/";
+    const DEFAULT_MASTER_KEYS = ["Fito 2026", "E26112010f+"];
+    const STORAGE_KEY_ITEMS = "fito_catalogo_fragancias_v2";
+    const STORAGE_KEY_SELECTED = "fito_fragancia_elegida_v2";
+    const STORAGE_KEY_PASS = "fito_master_custom_pass_v1";
+
+    function getActiveMasterKeys() {
+      try {
+        const custom = localStorage.getItem(STORAGE_KEY_PASS);
+        if (custom && custom.trim()) {
+          return [custom.trim(), ...DEFAULT_MASTER_KEYS];
+        }
+      } catch (e) {}
+      return DEFAULT_MASTER_KEYS.slice();
+    }
+
+    function setNewMasterKey(newKey) {
+      try {
+        localStorage.setItem(STORAGE_KEY_PASS, newKey.trim());
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    const CATEGORIES = [
+      "todas",
+      "caballero",
+      "damas",
+      "niños",
+      "niñas",
+      "perfumes de nicho",
+      "perfumes de autor",
+      "perfumes árabes",
+      "unisex"
+    ];
+
+    const EMBEDDED_PDF_FRAGRANCES = [
+      {
+            "id": 1,
+            "nombre": "212 HEROES FOREVER YOUNG/CAROLINA HERRERA/2022/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 HEROES FOREVER YOUNG/CAROLINA HERRERA/2022/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 2,
+            "nombre": "212 HEROES MEN/CAROLINA HERRERA/2021/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 HEROES MEN/CAROLINA HERRERA/2021/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 3,
+            "nombre": "212 MEN AQUA/CAROLINA HERRERA/2017/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 MEN AQUA/CAROLINA HERRERA/2017/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 4,
+            "nombre": "212 MEN/CAROLINA HERRERA/1999/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 MEN/CAROLINA HERRERA/1999/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 5,
+            "nombre": "212 SEXY FEM/CAROLINA HERRERA/2004/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 SEXY FEM/CAROLINA HERRERA/2004/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 6,
+            "nombre": "212 SEXY MEN/CAROLINA HERRERA/2006/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 SEXY MEN/CAROLINA HERRERA/2006/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 7,
+            "nombre": "212 VIP BLACK MEN/CAROLINA HERRERA/2017/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP BLACK MEN/CAROLINA HERRERA/2017/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 8,
+            "nombre": "212 VIP BLACK RED / CAROLINA HERRERA/2020/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP BLACK RED / CAROLINA HERRERA/2020/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 9,
+            "nombre": "212 VIP CLUB EDITION/CAROLINA HERRERA/2015/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP CLUB EDITION/CAROLINA HERRERA/2015/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 10,
+            "nombre": "212 VIP FEM/CAROLINA HERRERA/2010/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP FEM/CAROLINA HERRERA/2010/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 11,
+            "nombre": "212 VIP MEN PARTY FEVER/CAROLINA HERRERA/2018/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP MEN PARTY FEVER/CAROLINA HERRERA/2018/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 12,
+            "nombre": "212 VIP MEN WILD PARTY/CAROLINA HERRERA/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP MEN WILD PARTY/CAROLINA HERRERA/2016/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 13,
+            "nombre": "212 VIP MEN WINS/CAROLINA HERRERA/2021/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP MEN WINS/CAROLINA HERRERA/2021/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 14,
+            "nombre": "212 VIP MEN/CAROLINA HERRERA/2011/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP MEN/CAROLINA HERRERA/2011/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 15,
+            "nombre": "212 VIP PARTY FEVER FEM/CAROLINA HERRERA/2018/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP PARTY FEVER FEM/CAROLINA HERRERA/2018/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 16,
+            "nombre": "212 VIP ROSE FEM/CAROLINA HERRERA/2014/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP ROSE FEM/CAROLINA HERRERA/2014/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 17,
+            "nombre": "212 VIP ROSE RED / CAROLINA HERRERA/2020",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP ROSE RED / CAROLINA HERRERA/2020 — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 18,
+            "nombre": "212 VIP WILD PARTY/CAROLINA HERRERA/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP WILD PARTY/CAROLINA HERRERA/2016/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 19,
+            "nombre": "212 VIP WINS/CAROLINA HERRERA/2021/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212 VIP WINS/CAROLINA HERRERA/2021/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 20,
+            "nombre": "212/CAROLINA HERRERA/1997/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 212/CAROLINA HERRERA/1997/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 21,
+            "nombre": "273 BEVERLY HILLS BY FRED HAYMAN",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 273 BEVERLY HILLS BY FRED HAYMAN — Casa: FRED HAYMAN."
+      },
+      {
+            "id": 22,
+            "nombre": "360º CORAL FEM/PERRY ELLIS/2014/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 360º CORAL FEM/PERRY ELLIS/2014/FEM — Casa: PERRY ELLIS."
+      },
+      {
+            "id": 23,
+            "nombre": "360º FEM/PERRY ELLIS/1993",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 360º FEM/PERRY ELLIS/1993 — Casa: PERRY ELLIS."
+      },
+      {
+            "id": 24,
+            "nombre": "360º FOR MEN/PERRY ELLIS/1995/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 360º FOR MEN/PERRY ELLIS/1995/MAS — Casa: PERRY ELLIS."
+      },
+      {
+            "id": 25,
+            "nombre": "360º RED FOR MEN/PERRY ELLIS/2003/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 360º RED FOR MEN/PERRY ELLIS/2003/MAS — Casa: PERRY ELLIS."
+      },
+      {
+            "id": 26,
+            "nombre": "5TH AVENUE/ELIZABETH ARDEN/1996/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 5TH AVENUE/ELIZABETH ARDEN/1996/FEM — Casa: ELIZABETH ARDEN."
+      },
+      {
+            "id": 27,
+            "nombre": "9 AM/AFNAN/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 9 AM/AFNAN/FEM — Casa: AFNAN."
+      },
+      {
+            "id": 28,
+            "nombre": "9 AM DIVE/AFNAN/UNISEX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 9 AM DIVE/AFNAN/UNISEX — Casa: AFNAN."
+      },
+      {
+            "id": 29,
+            "nombre": "9 PM POUR FEMME AFNAN",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 9 PM POUR FEMME AFNAN — Casa: AFNAN."
+      },
+      {
+            "id": 30,
+            "nombre": "9 PM REBEL-AFNAN",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 9 PM REBEL-AFNAN — Casa: AFNAN."
+      },
+      {
+            "id": 31,
+            "nombre": "9PM/AFNAN/2020/ΜΕΝ",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia 9PM/AFNAN/2020/ΜΕΝ — Casa: AFNAN."
+      },
+      {
+            "id": 32,
+            "nombre": "ACQUA DI GIO MEN/GIORGIO ARMANI/1996/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ACQUA DI GIO MEN/GIORGIO ARMANI/1996/MAS — Casa: ARMANI."
+      },
+      {
+            "id": 33,
+            "nombre": "ACQUA DI GIO PROFUMO MEN/GIORGIO ARMANI/2015/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ACQUA DI GIO PROFUMO MEN/GIORGIO ARMANI/2015/MAS — Casa: ARMANI."
+      },
+      {
+            "id": 34,
+            "nombre": "ACQUA DI GIOIA/GIORGIO ARMANI/2010/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ACQUA DI GIOIA/GIORGIO ARMANI/2010/FEM — Casa: ARMANI."
+      },
+      {
+            "id": 35,
+            "nombre": "ADRENALINE FOR MEN/YANBAL/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ADRENALINE FOR MEN/YANBAL/MAS — Casa: YANBAL."
+      },
+      {
+            "id": 36,
+            "nombre": "ADRENALINE NIGHT MEN/ENRIQUE IGLESIAS/2015/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ADRENALINE NIGHT MEN/ENRIQUE IGLESIAS/2015/MAS — Casa: ENRIQUE IGLESIAS."
+      },
+      {
+            "id": 37,
+            "nombre": "ADRENALINE/YANBAL/¿?/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ADRENALINE/YANBAL/¿?/FEM — Casa: YANBAL."
+      },
+      {
+            "id": 38,
+            "nombre": "AGUA DEL SOL/ESCADA/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AGUA DEL SOL/ESCADA/2016/FEM — Casa: ESCADA."
+      },
+      {
+            "id": 39,
+            "nombre": "AHLI VEGA/PARFUMS/UNIX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AHLI VEGA/PARFUMS/UNIX — Casa: PARFUMS DE MARLY."
+      },
+      {
+            "id": 40,
+            "nombre": "AJWAD LATTAFA/LATTAFA/UNIX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AJWAD LATTAFA/LATTAFA/UNIX — Casa: LATTAFA."
+      },
+      {
+            "id": 41,
+            "nombre": "ALEXANDRIA II/XERJOFF/2012/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ALEXANDRIA II/XERJOFF/2012/UNI — Casa: XERJOFF."
+      },
+      {
+            "id": 42,
+            "nombre": "ALL BLACK FEM/CONVERSE/2018 FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ALL BLACK FEM/CONVERSE/2018 FEM — Casa: CONVERSE."
+      },
+      {
+            "id": 43,
+            "nombre": "ALLURE HOMME SPORT/CHANEL/2004/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ALLURE HOMME SPORT/CHANEL/2004/MAS — Casa: CHANEL."
+      },
+      {
+            "id": 44,
+            "nombre": "AMARIGE/GIVENCHY/1991/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AMARIGE/GIVENCHY/1991/FEM — Casa: GIVENCHY."
+      },
+      {
+            "id": 45,
+            "nombre": "AMBER OUD AQUA DUBAI/ AL HARAMAIN/UNIX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AMBER OUD AQUA DUBAI/ AL HARAMAIN/UNIX — Casa: AL HARAMAIN."
+      },
+      {
+            "id": 46,
+            "nombre": "AMBER OUD BLEU EDITION/AL HARAMAIN/UNIX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AMBER OUD BLEU EDITION/AL HARAMAIN/UNIX — Casa: AL HARAMAIN."
+      },
+      {
+            "id": 47,
+            "nombre": "AMBER OUD GOLD EDITION UNISEX/AL HARAMAIN/2018/UNI",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AMBER OUD GOLD EDITION UNISEX/AL HARAMAIN/2018/UNI — Casa: AL HARAMAIN."
+      },
+      {
+            "id": 48,
+            "nombre": "AMBER ROMANCE/VICTORIA SECRET S/2008?/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AMBER ROMANCE/VICTORIA SECRET S/2008?/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 49,
+            "nombre": "AMBER ROUGE/ORIENTICA/UNIX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AMBER ROUGE/ORIENTICA/UNIX — Casa: ORIENTICA."
+      },
+      {
+            "id": 50,
+            "nombre": "AMOR AMOR FEM/CACHAREL/2003/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AMOR AMOR FEM/CACHAREL/2003/FEM — Casa: CACHAREL."
+      },
+      {
+            "id": 51,
+            "nombre": "ANAIS ANAIS/CACHAREL/1979/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ANAIS ANAIS/CACHAREL/1979/FEM — Casa: OTROS."
+      },
+      {
+            "id": 52,
+            "nombre": "ANGE OU DEMON FEM/GIVENCHY/2006/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ANGE OU DEMON FEM/GIVENCHY/2006/FEM — Casa: GIVENCHY."
+      },
+      {
+            "id": 53,
+            "nombre": "ANGEL MEN/THIERRY MUGLER/1996/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ANGEL MEN/THIERRY MUGLER/1996/MAS — Casa: THIERRY MUGLER."
+      },
+      {
+            "id": 54,
+            "nombre": "ANGEL/THIERRY MUGLER/1992/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ANGEL/THIERRY MUGLER/1992/FEM — Casa: THIERRY MUGLER."
+      },
+      {
+            "id": 55,
+            "nombre": "ANIMALE FEM/ANIMALE PARFUMS/1987/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ANIMALE FEM/ANIMALE PARFUMS/1987/FEM — Casa: ANIMALE."
+      },
+      {
+            "id": 56,
+            "nombre": "ANIMALE MEN/ANIMALE PARFUMS/1987/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ANIMALE MEN/ANIMALE PARFUMS/1987/MAS — Casa: ANIMALE."
+      },
+      {
+            "id": 57,
+            "nombre": "AQUA KISS",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AQUA KISS — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 58,
+            "nombre": "AQVA POUR HOMME MEN/BVLGARI/2005/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AQVA POUR HOMME MEN/BVLGARI/2005/MAS — Casa: BVLGARI."
+      },
+      {
+            "id": 59,
+            "nombre": "ARABIANS TONKA/MONTALE/2019/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ARABIANS TONKA/MONTALE/2019/UNI — Casa: MONTALE."
+      },
+      {
+            "id": 60,
+            "nombre": "ARABIANS/MONTALE/2017/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ARABIANS/MONTALE/2017/UNI — Casa: MONTALE."
+      },
+      {
+            "id": 61,
+            "nombre": "ARMANI BLACK CODE/GIORGIO ARMANI/2004/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ARMANI BLACK CODE/GIORGIO ARMANI/2004/MAS — Casa: ARMANI."
+      },
+      {
+            "id": 62,
+            "nombre": "ARMANI CODE ABSOLU/GIORGIO ARMANI/2019/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ARMANI CODE ABSOLU/GIORGIO ARMANI/2019/MAS — Casa: ARMANI."
+      },
+      {
+            "id": 63,
+            "nombre": "ARRURU NATURALS (BELLEZA EXPRESS)",
+            "categoria": "niños",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ARRURU NATURALS (BELLEZA EXPRESS) — Casa: BELLEZA EXPRESS."
+      },
+      {
+            "id": 64,
+            "nombre": "BLUE MEN/GILLES CANTUEL/",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLUE MEN/GILLES CANTUEL/ — Casa: GILLES CANTUEL."
+      },
+      {
+            "id": 65,
+            "nombre": "ASAD BOURBON LATTAFA",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ASAD BOURBON LATTAFA — Casa: LATTAFA."
+      },
+      {
+            "id": 66,
+            "nombre": "ARSENAL 1998/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ARSENAL 1998/MAS — Casa: OTROS."
+      },
+      {
+            "id": 67,
+            "nombre": "ASAD ZANZIBAR/LATTAFA/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ASAD ZANZIBAR/LATTAFA/MAS — Casa: LATTAFA."
+      },
+      {
+            "id": 68,
+            "nombre": "ASAD/LATTAFA PERFUMES/2021/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ASAD/LATTAFA PERFUMES/2021/MAS — Casa: LATTAFA."
+      },
+      {
+            "id": 69,
+            "nombre": "AVENTUS FOR HER/CREED/2016/FEM",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AVENTUS FOR HER/CREED/2016/FEM — Casa: CREED."
+      },
+      {
+            "id": 70,
+            "nombre": "AVENTUS/CREED/2010/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AVENTUS/CREED/2010/MAS — Casa: CREED."
+      },
+      {
+            "id": 71,
+            "nombre": "AZZARO MEN/AZZARO/1978/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia AZZARO MEN/AZZARO/1978/MAS — Casa: AZZARO."
+      },
+      {
+            "id": 72,
+            "nombre": "BABY/TOUS/NIÑOS",
+            "categoria": "niños",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BABY/TOUS/NIÑOS — Casa: TOUS."
+      },
+      {
+            "id": 73,
+            "nombre": "BACCARAT ROUGE 540/FRANCIS KURKDJIAN/2016/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BACCARAT ROUGE 540/FRANCIS KURKDJIAN/2016/UNI — Casa: FRANCIS KURKDJIAN."
+      },
+      {
+            "id": 74,
+            "nombre": "BAD BOY MEN/CAROLINA HERRERA/2019/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BAD BOY MEN/CAROLINA HERRERA/2019/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 75,
+            "nombre": "BADE E AL OUD/AMETHYSTE BY LATTAFA/2021/UNI",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BADE E AL OUD/AMETHYSTE BY LATTAFA/2021/UNI — Casa: LATTAFA."
+      },
+      {
+            "id": 76,
+            "nombre": "BADE'E AL OUD HONOR & GLORY LATTAFA / UNISEX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BADE'E AL OUD HONOR & GLORY LATTAFA / UNISEX — Casa: LATTAFA."
+      },
+      {
+            "id": 77,
+            "nombre": "BADEE AL OUD SUBLIME/LATTAFA PERFUMES/2023/UNI",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BADEE AL OUD SUBLIME/LATTAFA PERFUMES/2023/UNI — Casa: LATTAFA."
+      },
+      {
+            "id": 78,
+            "nombre": "BAHARARA KING/BHARARA/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BAHARARA KING/BHARARA/MAS — Casa: BHARARA."
+      },
+      {
+            "id": 79,
+            "nombre": "BFF FEM/KIM KARDASHIAN/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BFF FEM/KIM KARDASHIAN/FEM — Casa: KIM KARDASHIAN."
+      },
+      {
+            "id": 80,
+            "nombre": "BHARARA BLEU/BHARARA/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BHARARA BLEU/BHARARA/MAS — Casa: BHARARA."
+      },
+      {
+            "id": 81,
+            "nombre": "BHARARA NICHE/BHARARA/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BHARARA NICHE/BHARARA/FEM — Casa: BHARARA."
+      },
+      {
+            "id": 82,
+            "nombre": "BHARARA ONYX/BHARARA/2023/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BHARARA ONYX/BHARARA/2023/MAS — Casa: BHARARA."
+      },
+      {
+            "id": 83,
+            "nombre": "BHARARA ROSE/BHARARA/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BHARARA ROSE/BHARARA/FEM — Casa: BHARARA."
+      },
+      {
+            "id": 84,
+            "nombre": "BIG PONY 4/RALPH LAUREN/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BIG PONY 4/RALPH LAUREN/FEM — Casa: RALPH LAUREN."
+      },
+      {
+            "id": 85,
+            "nombre": "BLACK GOLD MEN/MANCERA/2017/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLACK GOLD MEN/MANCERA/2017/MAS — Casa: MANCERA."
+      },
+      {
+            "id": 86,
+            "nombre": "BLACK XS FEM/PACO RABANNE/2007/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLACK XS FEM/PACO RABANNE/2007/FEM — Casa: PACO RABANNE."
+      },
+      {
+            "id": 87,
+            "nombre": "BLACK XS L APHRODISIAQUE MEN/PACO RABANNE/2013/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLACK XS L APHRODISIAQUE MEN/PACO RABANNE/2013/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 88,
+            "nombre": "BLACK XS LEXCES MEN/PACO RABANNE/2012/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLACK XS LEXCES MEN/PACO RABANNE/2012/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 89,
+            "nombre": "BLACK XS LOS ANGELES MEN/PACO RABANNE/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLACK XS LOS ANGELES MEN/PACO RABANNE/2016/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 90,
+            "nombre": "BLACK XS MEN/PACO RABANNE/2005/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLACK XS MEN/PACO RABANNE/2005/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 91,
+            "nombre": "BLEECKER STREET/ BOND 9/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLEECKER STREET/ BOND 9/UNISEX — Casa: BOND."
+      },
+      {
+            "id": 92,
+            "nombre": "BLEU/CHANEL/2010/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLEU/CHANEL/2010/MAS — Casa: CHANEL."
+      },
+      {
+            "id": 93,
+            "nombre": "BLUE JEANS/GIANNI VERSACE/1994/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLUE JEANS/GIANNI VERSACE/1994/MAS — Casa: VERSACE."
+      },
+      {
+            "id": 94,
+            "nombre": "BLUE LABEL/GIVENCHY/2004/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLUE LABEL/GIVENCHY/2004/MAS — Casa: GIVENCHY."
+      },
+      {
+            "id": 95,
+            "nombre": "BLUE SEDUCTION FOR WOMEN/ANTONIO BANDERAS/2008/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLUE SEDUCTION FOR WOMEN/ANTONIO BANDERAS/2008/FEM — Casa: ANTONIO BANDERAS."
+      },
+      {
+            "id": 96,
+            "nombre": "BLUE SEDUCTION/ANTONIO BANDERAS/2007/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLUE SEDUCTION/ANTONIO BANDERAS/2007/MAS — Casa: ANTONIO BANDERAS."
+      },
+      {
+            "id": 97,
+            "nombre": "BLV POUR HOMME/BVLGARI/2001/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BLV POUR HOMME/BVLGARI/2001/MAS — Casa: BVLGARI."
+      },
+      {
+            "id": 98,
+            "nombre": "BOMBA CH",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOMBA CH — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 99,
+            "nombre": "BOMBSHELL FEM/VICTORIA S SECRET/2010",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOMBSHELL FEM/VICTORIA S SECRET/2010 — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 100,
+            "nombre": "BONBON/VIKTOR & ROLF/2014/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BONBON/VIKTOR & ROLF/2014/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 101,
+            "nombre": "BOND Nº9 SIGNATURE PERFUME/BOND Nº9/2009/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOND Nº9 SIGNATURE PERFUME/BOND Nº9/2009/UNI — Casa: BOND."
+      },
+      {
+            "id": 102,
+            "nombre": "BOSS BOTTLED MEN/ HUGO BOSS/1998/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOSS BOTTLED MEN/ HUGO BOSS/1998/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 103,
+            "nombre": "BOSS BOTTLED NIGHT MEN/HUGO BOSS/2010/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOSS BOTTLED NIGHT MEN/HUGO BOSS/2010/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 104,
+            "nombre": "BOSS BOTTLED TONIC MEN/HUGO BOSS/2017/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOSS BOTTLED TONIC MEN/HUGO BOSS/2017/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 105,
+            "nombre": "BOSS BOTTLED UNLIMITED MEN/HUGO BOSS/2014/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOSS BOTTLED UNLIMITED MEN/HUGO BOSS/2014/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 106,
+            "nombre": "BOSS IN MOTION MEN/HUGO BOSS/2002/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOSS IN MOTION MEN/HUGO BOSS/2002/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 107,
+            "nombre": "BOSS INTENSE/HUGO BOSS/2003/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOSS INTENSE/HUGO BOSS/2003/FEM — Casa: HUGO BOSS."
+      },
+      {
+            "id": 108,
+            "nombre": "BOSS ORANGE MEN/HUGO BOSS/2011/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOSS ORANGE MEN/HUGO BOSS/2011/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 109,
+            "nombre": "BOSS ORANGE/HUGO BOSS/2009/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOSS ORANGE/HUGO BOSS/2009/FEM — Casa: HUGO BOSS."
+      },
+      {
+            "id": 110,
+            "nombre": "BOSS THE SCENT MEN/HUGO BOSS/2015/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BOSS THE SCENT MEN/HUGO BOSS/2015/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 111,
+            "nombre": "BRIGHT CRYSTAL FEM/VERSACE/2006/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BRIGHT CRYSTAL FEM/VERSACE/2006/FEM — Casa: VERSACE."
+      },
+      {
+            "id": 112,
+            "nombre": "BULGARI POUR HOMME/BVLGARI/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BULGARI POUR HOMME/BVLGARI/MAS — Casa: BVLGARI."
+      },
+      {
+            "id": 113,
+            "nombre": "BURBERRY FEM/BURBERRY/1995/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BURBERRY FEM/BURBERRY/1995/FEM — Casa: BURBERRY."
+      },
+      {
+            "id": 114,
+            "nombre": "BVLGARI MAN EXTREME/BVLGARI/2013/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BVLGARI MAN EXTREME/BVLGARI/2013/MAS — Casa: BVLGARI."
+      },
+      {
+            "id": 115,
+            "nombre": "BVLGARI MAN IN BLACK MEN/BVLGARI/2014/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BVLGARI MAN IN BLACK MEN/BVLGARI/2014/MAS — Casa: BVLGARI."
+      },
+      {
+            "id": 116,
+            "nombre": "BVLGARI MAN WOOD ESSENCE/BVLGARI/2018/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BVLGARI MAN WOOD ESSENCE/BVLGARI/2018/MAS — Casa: BVLGARI."
+      },
+      {
+            "id": 117,
+            "nombre": "BVLGARI MAN/BVLGARI/2010/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BVLGARI MAN/BVLGARI/2010/MAS — Casa: BVLGARI."
+      },
+      {
+            "id": 118,
+            "nombre": "CAN CAN BURLESQUE FEM/PARIS HILTON/2014/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CAN CAN BURLESQUE FEM/PARIS HILTON/2014/FEM — Casa: PARIS HILTON."
+      },
+      {
+            "id": 119,
+            "nombre": "CAN CAN FEM/PARIS HILTON/2007/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CAN CAN FEM/PARIS HILTON/2007/FEM — Casa: PARIS HILTON."
+      },
+      {
+            "id": 120,
+            "nombre": "CAROLINA HERRERA FEM/CAROLINA HERRERA/1988/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CAROLINA HERRERA FEM/CAROLINA HERRERA/1988/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 121,
+            "nombre": "CAROLINA HERRERA FOR MEN/CAROLINA HERRERA/1991/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CAROLINA HERRERA FOR MEN/CAROLINA HERRERA/1991/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 122,
+            "nombre": "CCORI ROSE/YANBAL/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CCORI ROSE/YANBAL/FEM — Casa: YANBAL."
+      },
+      {
+            "id": 123,
+            "nombre": "CEDRAT BOISE/MANCERA/2011/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CEDRAT BOISE/MANCERA/2011/UNI — Casa: MANCERA."
+      },
+      {
+            "id": 124,
+            "nombre": "CELOS/YANBAL/¿?/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CELOS/YANBAL/¿?/FEM — Casa: YANBAL."
+      },
+      {
+            "id": 125,
+            "nombre": "CEREZA - AMBIENTADOR",
+            "categoria": "unisex",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CEREZA - AMBIENTADOR — Casa: OTROS."
+      },
+      {
+            "id": 126,
+            "nombre": "CH AFRICA FEM/CAROLINA HERRERA/2015/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CH AFRICA FEM/CAROLINA HERRERA/2015/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 127,
+            "nombre": "CH AFRICA MEN/CAROLINA HERRERA/2015/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CH AFRICA MEN/CAROLINA HERRERA/2015/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 128,
+            "nombre": "CH FEM/CAROLINA HERRERA/2007/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CH FEM/CAROLINA HERRERA/2007/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 129,
+            "nombre": "CH MEN CENTRAL PARK/CAROLINA HERRERA/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CH MEN CENTRAL PARK/CAROLINA HERRERA/2016/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 130,
+            "nombre": "CH MEN/CAROLINA HERRERA/2009/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CH MEN/CAROLINA HERRERA/2009/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 131,
+            "nombre": "CH PRIVÉ MEN/CAROLINA HERRERA/2015/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CH PRIVÉ MEN/CAROLINA HERRERA/2015/MAS — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 132,
+            "nombre": "CHANCE EAU TENDRE/CHANEL/2010/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CHANCE EAU TENDRE/CHANEL/2010/FEM — Casa: CHANEL."
+      },
+      {
+            "id": 133,
+            "nombre": "CHANCE/CHANEL/2002/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CHANCE/CHANEL/2002/FEM — Casa: CHANEL."
+      },
+      {
+            "id": 134,
+            "nombre": "CHANEL Nº5 FEM/CHANEL1921//FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CHANEL Nº5 FEM/CHANEL1921//FEM — Casa: CHANEL."
+      },
+      {
+            "id": 135,
+            "nombre": "CHERRY IN THE AIR FEM/ESCADA/2013/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CHERRY IN THE AIR FEM/ESCADA/2013/FEM — Casa: ESCADA."
+      },
+      {
+            "id": 136,
+            "nombre": "CHOCOLATE GREEDY/MONTALE/2007/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CHOCOLATE GREEDY/MONTALE/2007/UNI — Casa: MONTALE."
+      },
+      {
+            "id": 137,
+            "nombre": "CIELO/YANBAL/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CIELO/YANBAL/FEM — Casa: YANBAL."
+      },
+      {
+            "id": 138,
+            "nombre": "CK FREE FOR MEN/CALVIN KLEIN/2009/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CK FREE FOR MEN/CALVIN KLEIN/2009/MAS — Casa: CALVIN KLEIN."
+      },
+      {
+            "id": 139,
+            "nombre": "CK IN2U FEM/CALVIN KLEIN/2007/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CK IN2U FEM/CALVIN KLEIN/2007/FEM — Casa: CALVIN KLEIN."
+      },
+      {
+            "id": 140,
+            "nombre": "CK IN2U MEN/CALVIN KLEIN/2007/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CK IN2U MEN/CALVIN KLEIN/2007/MAS — Casa: CALVIN KLEIN."
+      },
+      {
+            "id": 141,
+            "nombre": "CK ONE/CALVIN KLEIN/1994/UNI",
+            "categoria": "unisex",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CK ONE/CALVIN KLEIN/1994/UNI — Casa: CALVIN KLEIN."
+      },
+      {
+            "id": 142,
+            "nombre": "CLASSIQUE/JEAN PAUL GAULTIER/1993/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CLASSIQUE/JEAN PAUL GAULTIER/1993/FEM — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 143,
+            "nombre": "CLOUD INTENSE - ARIANA GRANDE",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CLOUD INTENSE - ARIANA GRANDE — Casa: ARIANA GRANDE."
+      },
+      {
+            "id": 144,
+            "nombre": "CLOUD PINK/ARIANA GRANDE/2023/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CLOUD PINK/ARIANA GRANDE/2023/FEM — Casa: ARIANA GRANDE."
+      },
+      {
+            "id": 145,
+            "nombre": "CLOUD/ARIANA GRANDE/2018/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CLOUD/ARIANA GRANDE/2018/FEM — Casa: ARIANA GRANDE."
+      },
+      {
+            "id": 146,
+            "nombre": "CLUB DE NUIT BLUE ICONIC ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CLUB DE NUIT BLUE ICONIC ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 147,
+            "nombre": "CLUB DE NUIT INTENSE/ARMAF/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CLUB DE NUIT INTENSE/ARMAF/MAS — Casa: ARMAF."
+      },
+      {
+            "id": 148,
+            "nombre": "CLUB DE NUIT MILESTONE ARMAF/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CLUB DE NUIT MILESTONE ARMAF/FEM — Casa: ARMAF."
+      },
+      {
+            "id": 149,
+            "nombre": "CLUB DE NUIT WOMAN ARMAF/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CLUB DE NUIT WOMAN ARMAF/FEM — Casa: ARMAF."
+      },
+      {
+            "id": 150,
+            "nombre": "CLUB THE NUIT UNTOLD/ARMAF/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CLUB THE NUIT UNTOLD/ARMAF/MAS — Casa: ARMAF."
+      },
+      {
+            "id": 151,
+            "nombre": "COCO MADEMOISELLE FEM/CHANEL/2001/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia COCO MADEMOISELLE FEM/CHANEL/2001/FEM — Casa: CHANEL."
+      },
+      {
+            "id": 152,
+            "nombre": "COCO/CHANEL/1984/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia COCO/CHANEL/1984/FEM — Casa: CHANEL."
+      },
+      {
+            "id": 153,
+            "nombre": "COCONUT PASSION FEM/VICTORIA SECRET/2010/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia COCONUT PASSION FEM/VICTORIA SECRET/2010/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 154,
+            "nombre": "COOL WATER INTENSE FOR HER/DAVIDOFF/2019/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia COOL WATER INTENSE FOR HER/DAVIDOFF/2019/FEM — Casa: DAVIDOFF."
+      },
+      {
+            "id": 155,
+            "nombre": "COOL WATER/DAVIDOFF1988//MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia COOL WATER/DAVIDOFF1988//MAS — Casa: DAVIDOFF."
+      },
+      {
+            "id": 156,
+            "nombre": "CR7/CRISTIANO RONALDO/2017/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CR7/CRISTIANO RONALDO/2017/MAS — Casa: CRISTIANO RONALDO."
+      },
+      {
+            "id": 157,
+            "nombre": "CREED GREEN IRISH TWEED/CREED/1985/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CREED GREEN IRISH TWEED/CREED/1985/MAS — Casa: CREED."
+      },
+      {
+            "id": 158,
+            "nombre": "CREED MELLÉSIME IMPÉRIAL/CREED/1995/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CREED MELLÉSIME IMPÉRIAL/CREED/1995/UNI — Casa: CREED."
+      },
+      {
+            "id": 159,
+            "nombre": "CREED ORIGINAL VETIVER/CREED/2004/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CREED ORIGINAL VETIVER/CREED/2004/MAS — Casa: CREED."
+      },
+      {
+            "id": 160,
+            "nombre": "CREED SILVER MOUNTAIN WATER/CREED/1995/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CREED SILVER MOUNTAIN WATER/CREED/1995/UNI — Casa: CREED."
+      },
+      {
+            "id": 161,
+            "nombre": "CREED VIKING/CREED/2017/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CREED VIKING/CREED/2017/MAS — Casa: CREED."
+      },
+      {
+            "id": 162,
+            "nombre": "CURVE FOR MEN/LIZ CLAIBORNE/1996/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia CURVE FOR MEN/LIZ CLAIBORNE/1996/MAS — Casa: LIZ CLAIBORNE."
+      },
+      {
+            "id": 163,
+            "nombre": "D ORSAY/ESIKA/2009/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia D ORSAY/ESIKA/2009/MAS — Casa: ESIKA."
+      },
+      {
+            "id": 164,
+            "nombre": "DAY DREAMS/MONTALE/2017/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DAY DREAMS/MONTALE/2017/UNISEX — Casa: MONTALE."
+      },
+      {
+            "id": 165,
+            "nombre": "DAZZLE FEM/PARIS HILTON/2012/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DAZZLE FEM/PARIS HILTON/2012/FEM — Casa: PARIS HILTON."
+      },
+      {
+            "id": 166,
+            "nombre": "DECLARATION/CARTIER/1998/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DECLARATION/CARTIER/1998/MAS — Casa: CARTIER."
+      },
+      {
+            "id": 167,
+            "nombre": "DELINA/PARFUMS DE MARLY/2017/FEM",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DELINA/PARFUMS DE MARLY/2017/FEM — Casa: PARFUMS DE MARLY."
+      },
+      {
+            "id": 168,
+            "nombre": "DESIRE BLUE/DUNHILL/2002/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DESIRE BLUE/DUNHILL/2002/MAS — Casa: DUNHILL."
+      },
+      {
+            "id": 169,
+            "nombre": "DEVOTION/DOLCE&GABBANA/2023/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DEVOTION/DOLCE&GABBANA/2023/FEM — Casa: DOLCE & GABBANA."
+      },
+      {
+            "id": 170,
+            "nombre": "BAD MEN /DIESEL/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia BAD MEN /DIESEL/2016/MAS — Casa: DIESEL."
+      },
+      {
+            "id": 171,
+            "nombre": "DIESEL FUEL FOR LIFE HOMME/DIESEL/2007/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DIESEL FUEL FOR LIFE HOMME/DIESEL/2007/MAS — Casa: DIESEL."
+      },
+      {
+            "id": 172,
+            "nombre": "DIESEL PLUS PLUS MEN DIESEL/1997/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DIESEL PLUS PLUS MEN DIESEL/1997/MAS — Casa: DIESEL."
+      },
+      {
+            "id": 173,
+            "nombre": "DIESEL ZERO PLUS FEM/DIESEL/1999/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DIESEL ZERO PLUS FEM/DIESEL/1999/FEM — Casa: DIESEL."
+      },
+      {
+            "id": 174,
+            "nombre": "DISNEY BLUE / ESKULIN/INF",
+            "categoria": "niños",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DISNEY BLUE / ESKULIN/INF — Casa: DISNEY."
+      },
+      {
+            "id": 175,
+            "nombre": "DISNEY FROZEN/DISNEY/¿?/INF",
+            "categoria": "niñas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DISNEY FROZEN/DISNEY/¿?/INF — Casa: DISNEY."
+      },
+      {
+            "id": 176,
+            "nombre": "DISNEY PIXAR CARS NIÑOS",
+            "categoria": "niños",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DISNEY PIXAR CARS NIÑOS — Casa: DISNEY."
+      },
+      {
+            "id": 177,
+            "nombre": "DISNEY PRINCESS NIÑAS",
+            "categoria": "niñas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DISNEY PRINCESS NIÑAS — Casa: DISNEY."
+      },
+      {
+            "id": 178,
+            "nombre": "DKNY BE DELICIOUS FEM/DONNA KARAN/2004/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DKNY BE DELICIOUS FEM/DONNA KARAN/2004/FEM — Casa: DONNA KARAN DKNY."
+      },
+      {
+            "id": 179,
+            "nombre": "DOLCE & GABBANA MEN/DOLCE & GABBANA/1994/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DOLCE & GABBANA MEN/DOLCE & GABBANA/1994/MAS — Casa: DOLCE & GABBANA."
+      },
+      {
+            "id": 180,
+            "nombre": "DOLCE & GABBANA POUR HOMME INTENSO/DOLCE & GABBANA",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DOLCE & GABBANA POUR HOMME INTENSO/DOLCE & GABBANA — Casa: DOLCE & GABBANA."
+      },
+      {
+            "id": 181,
+            "nombre": "DRAKKAR NOIR/GUY LAROCHE1982//MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DRAKKAR NOIR/GUY LAROCHE1982//MAS — Casa: LAROCHE."
+      },
+      {
+            "id": 182,
+            "nombre": "DUBAI NIGHT/AL HARAMAIN/UNISEX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DUBAI NIGHT/AL HARAMAIN/UNISEX — Casa: AL HARAMAIN."
+      },
+      {
+            "id": 183,
+            "nombre": "DUCATI SPORT/DUCATI/2018 MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DUCATI SPORT/DUCATI/2018 MAS — Casa: DUCATI."
+      },
+      {
+            "id": 184,
+            "nombre": "DYLAN BLUE FEM/VERSACE/2017/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia DYLAN BLUE FEM/VERSACE/2017/FEM — Casa: VERSACE."
+      },
+      {
+            "id": 185,
+            "nombre": "EAU DE CARTIER/CARTIER/2001/UNISEX",
+            "categoria": "unisex",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EAU DE CARTIER/CARTIER/2001/UNISEX — Casa: CARTIER."
+      },
+      {
+            "id": 186,
+            "nombre": "EAU DE LACOSTE SENSUELLE/LACOSTE/2013/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EAU DE LACOSTE SENSUELLE/LACOSTE/2013/FEM — Casa: LACOSTE."
+      },
+      {
+            "id": 187,
+            "nombre": "EAU SO SEXY FEM/VICTORIA S SECRET/2014/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EAU SO SEXY FEM/VICTORIA S SECRET/2014/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 188,
+            "nombre": "ECLAIRE - LATTAFA",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ECLAIRE - LATTAFA — Casa: LATTAFA."
+      },
+      {
+            "id": 189,
+            "nombre": "ELIXIR/SHAKIRA/2012/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ELIXIR/SHAKIRA/2012/FEM — Casa: SHAKIRA."
+      },
+      {
+            "id": 190,
+            "nombre": "EMBLEM/MONT BLANC/2014/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EMBLEM/MONT BLANC/2014/MAS — Casa: MONTBLANC."
+      },
+      {
+            "id": 191,
+            "nombre": "EMEER/LATTAFA PERFUMES/2023/UNI",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EMEER/LATTAFA PERFUMES/2023/UNI — Casa: LATTAFA."
+      },
+      {
+            "id": 192,
+            "nombre": "EMPORIO ARMANI WHITE MEN/GIORGIO ARMANI/2001/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EMPORIO ARMANI WHITE MEN/GIORGIO ARMANI/2001/MAS — Casa: ARMANI."
+      },
+      {
+            "id": 193,
+            "nombre": "EROS ENERGY VERSACE",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EROS ENERGY VERSACE — Casa: VERSACE."
+      },
+      {
+            "id": 194,
+            "nombre": "EROS FEM/VERSACE/2014/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EROS FEM/VERSACE/2014/FEM — Casa: VERSACE."
+      },
+      {
+            "id": 195,
+            "nombre": "EROS FLAME/VERSACE/2018/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EROS FLAME/VERSACE/2018/MAS — Casa: VERSACE."
+      },
+      {
+            "id": 196,
+            "nombre": "EROS MEN/VERSACE/2012/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EROS MEN/VERSACE/2012/MAS — Casa: VERSACE."
+      },
+      {
+            "id": 197,
+            "nombre": "ESCAPE MEN/CALVIN KLEIN/1993/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ESCAPE MEN/CALVIN KLEIN/1993/MAS — Casa: CALVIN KLEIN."
+      },
+      {
+            "id": 198,
+            "nombre": "ESCAPE/CALVIN KLEIN/1991/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ESCAPE/CALVIN KLEIN/1991/FEM — Casa: CALVIN KLEIN."
+      },
+      {
+            "id": 199,
+            "nombre": "ETERNITY MEN/CALVIN KLEIN/1989/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ETERNITY MEN/CALVIN KLEIN/1989/MAS — Casa: CALVIN KLEIN."
+      },
+      {
+            "id": 200,
+            "nombre": "EUPHORIA FEM/CALVIN KLEIN/2005/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EUPHORIA FEM/CALVIN KLEIN/2005/FEM — Casa: CALVIN KLEIN."
+      },
+      {
+            "id": 201,
+            "nombre": "EUPHORIA MEN/CALVIN KLEIN/2006/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EUPHORIA MEN/CALVIN KLEIN/2006/MAS — Casa: CALVIN KLEIN."
+      },
+      {
+            "id": 202,
+            "nombre": "EXCLUSIVE AZURE FANTASY ORIENTICA/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EXCLUSIVE AZURE FANTASY ORIENTICA/MAS — Casa: ORIENTICA."
+      },
+      {
+            "id": 203,
+            "nombre": "EXPLORER/MONTBLANC/20197MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia EXPLORER/MONTBLANC/20197MAS — Casa: MONTBLANC."
+      },
+      {
+            "id": 204,
+            "nombre": "FACONABLE",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FACONABLE — Casa: FACONNABLE."
+      },
+      {
+            "id": 205,
+            "nombre": "FAHRENHEIT BY CRISTIAN DIOR",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FAHRENHEIT BY CRISTIAN DIOR — Casa: CHRISTIAN DIOR."
+      },
+      {
+            "id": 206,
+            "nombre": "FAKHAR BLACK LATTAFA",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FAKHAR BLACK LATTAFA — Casa: LATTAFA."
+      },
+      {
+            "id": 207,
+            "nombre": "FAKHAR EXTRAIT/LATTAFA PERFUMES/2023/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FAKHAR EXTRAIT/LATTAFA PERFUMES/2023/MAS — Casa: LATTAFA."
+      },
+      {
+            "id": 208,
+            "nombre": "FAME PARFUM/PACO RABANNE/2023/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FAME PARFUM/PACO RABANNE/2023/FEM — Casa: PACO RABANNE."
+      },
+      {
+            "id": 209,
+            "nombre": "FAME/LADY GAGA/2012/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FAME/LADY GAGA/2012/FEM — Casa: LADY GAGA."
+      },
+      {
+            "id": 210,
+            "nombre": "FAME/PACO RABANNE/2022/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FAME/PACO RABANNE/2022/FEM — Casa: PACO RABANNE."
+      },
+      {
+            "id": 211,
+            "nombre": "FANTASY FEM/BRITNEY SPEARS/2006/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FANTASY FEM/BRITNEY SPEARS/2006/FEM — Casa: BRITNEY SPEARS."
+      },
+      {
+            "id": 212,
+            "nombre": "FANTASY MIDNIGHT BY BRITNEY SPEARS",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FANTASY MIDNIGHT BY BRITNEY SPEARS — Casa: BRITNEY SPEARS."
+      },
+      {
+            "id": 213,
+            "nombre": "FANTASY THE NICE REMIX/BRITNEY SPEARS/2014/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FANTASY THE NICE REMIX/BRITNEY SPEARS/2014/FEM — Casa: BRITNEY SPEARS."
+      },
+      {
+            "id": 214,
+            "nombre": "FERRARI BLACK MEN/FERRARI/1999/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FERRARI BLACK MEN/FERRARI/1999/MAS — Casa: FERRARI."
+      },
+      {
+            "id": 215,
+            "nombre": "FIERCE/ABERCROMBIE&FITCH/2002/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FIERCE/ABERCROMBIE&FITCH/2002/MAS — Casa: ABERCROMBIE&FITCH."
+      },
+      {
+            "id": 216,
+            "nombre": "FIESTA CARIOCA FEM/ESCADA/2017/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FIESTA CARIOCA FEM/ESCADA/2017/FEM — Casa: ESCADA."
+      },
+      {
+            "id": 217,
+            "nombre": "FLORA FEM/GUCCI/2009/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FLORA FEM/GUCCI/2009/FEM — Casa: GUCCI."
+      },
+      {
+            "id": 218,
+            "nombre": "FLOWER BY KENZO FEM/KENZO/2000/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FLOWER BY KENZO FEM/KENZO/2000/FEM — Casa: KENZO."
+      },
+      {
+            "id": 219,
+            "nombre": "FLOWERBOMB/VIKTOR&ROLF/2005/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FLOWERBOMB/VIKTOR&ROLF/2005/FEM — Casa: VIKTOR & ROLF."
+      },
+      {
+            "id": 220,
+            "nombre": "FRUITS OF THE MUSK/MONTALE/2008/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FRUITS OF THE MUSK/MONTALE/2008/UNISEX — Casa: MONTALE."
+      },
+      {
+            "id": 221,
+            "nombre": "FUCKING FABULOUS/TOM FORD/2017/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FUCKING FABULOUS/TOM FORD/2017/UNI — Casa: TOM FORD."
+      },
+      {
+            "id": 222,
+            "nombre": "FUNNY FEM/MOSCHINO/2007/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia FUNNY FEM/MOSCHINO/2007/FEM — Casa: MOSCHINO."
+      },
+      {
+            "id": 223,
+            "nombre": "GABRIELLE/CHANEL/2017/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GABRIELLE/CHANEL/2017/FEM — Casa: CHANEL."
+      },
+      {
+            "id": 224,
+            "nombre": "GAIA BY YANBAL/YANBAL/¿?/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GAIA BY YANBAL/YANBAL/¿?/FEM — Casa: YANBAL."
+      },
+      {
+            "id": 225,
+            "nombre": "GARDEN LOVE SPELL FEM/VICTORIA SECRET S/2008?/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GARDEN LOVE SPELL FEM/VICTORIA SECRET S/2008?/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 226,
+            "nombre": "GARNET/ROYALTY BY MALUMA/2022/PERFUME",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GARNET/ROYALTY BY MALUMA/2022/PERFUME — Casa: MALUMA."
+      },
+      {
+            "id": 227,
+            "nombre": "GAULTIER DIVINE/ JEAN PAUL / FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GAULTIER DIVINE/ JEAN PAUL / FEM — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 228,
+            "nombre": "GIVENCHY POUR HOMME/GIVENCHY/2002/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GIVENCHY POUR HOMME/GIVENCHY/2002/MAS — Casa: GIVENCHY."
+      },
+      {
+            "id": 229,
+            "nombre": "ANGEL VICTORIA'S SECRET",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ANGEL VICTORIA'S SECRET — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 230,
+            "nombre": "GOLD ANGEL - VICTORIA S SECRET",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GOLD ANGEL - VICTORIA S SECRET — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 231,
+            "nombre": "GLAM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GLAM — Casa: OTROS."
+      },
+      {
+            "id": 232,
+            "nombre": "GOLD RUSH MAN/PARIS HILTON/2017/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GOLD RUSH MAN/PARIS HILTON/2017/MAS — Casa: PARIS HILTON."
+      },
+      {
+            "id": 233,
+            "nombre": "GOLD RUSH/PARIS HILTON/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GOLD RUSH/PARIS HILTON/2016/FEM — Casa: PARIS HILTON."
+      },
+      {
+            "id": 234,
+            "nombre": "GOOD GIRL BLUSH//CAROLINA HERRERA/2023/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GOOD GIRL BLUSH//CAROLINA HERRERA/2023/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 235,
+            "nombre": "GOOD GIRL LEGERE FEM/CAROLINA HERRERA/2018/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GOOD GIRL LEGERE FEM/CAROLINA HERRERA/2018/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 236,
+            "nombre": "GOOD GIRL SUPREME FEM/CAROLINA HERRERA/2020/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GOOD GIRL SUPREME FEM/CAROLINA HERRERA/2020/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 237,
+            "nombre": "GOOD GIRL/CAROLINA HERRERA/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GOOD GIRL/CAROLINA HERRERA/2016/FEM — Casa: CAROLINA HERRERA."
+      },
+      {
+            "id": 238,
+            "nombre": "GUCCI GUILTY/GUCCI/2010/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GUCCI GUILTY/GUCCI/2010/FEM — Casa: GUCCI."
+      },
+      {
+            "id": 239,
+            "nombre": "GUCCI GUILTY/GUCCI/2011/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GUCCI GUILTY/GUCCI/2011/MAS — Casa: GUCCI."
+      },
+      {
+            "id": 240,
+            "nombre": "GUCCI POUR HOMME II MEN/GUCCI/2007/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GUCCI POUR HOMME II MEN/GUCCI/2007/MAS — Casa: GUCCI."
+      },
+      {
+            "id": 241,
+            "nombre": "GUCCI POUR HOMME/GUCCI/2008/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GUCCI POUR HOMME/GUCCI/2008/MAS — Casa: GUCCI."
+      },
+      {
+            "id": 242,
+            "nombre": "GUESS FEM/GUESS?/2006/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GUESS FEM/GUESS?/2006/FEM — Casa: GUESS."
+      },
+      {
+            "id": 243,
+            "nombre": "GUESS GOLD/GUESS?/2006/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GUESS GOLD/GUESS?/2006/FEM — Casa: GUESS."
+      },
+      {
+            "id": 244,
+            "nombre": "GUESS MAN/GUESS/2006/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia GUESS MAN/GUESS/2006/MAS — Casa: GUESS."
+      },
+      {
+            "id": 245,
+            "nombre": "HALLOWEEN MAN/JESUS DEL POZO/2012/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HALLOWEEN MAN/JESUS DEL POZO/2012/MAS — Casa: JESUS DEL POZO."
+      },
+      {
+            "id": 246,
+            "nombre": "HALLOWEEN/JESUS DEL POZO/1997/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HALLOWEEN/JESUS DEL POZO/1997/FEM — Casa: JESUS DEL POZO."
+      },
+      {
+            "id": 247,
+            "nombre": "HAPPY FOR MEN/CLINIQUE/1999/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HAPPY FOR MEN/CLINIQUE/1999/MAS — Casa: CLINIQUE."
+      },
+      {
+            "id": 248,
+            "nombre": "HAYA/LATTAFA PERFUMES/2022/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HAYA/LATTAFA PERFUMES/2022/FEM — Casa: LATTAFA."
+      },
+      {
+            "id": 249,
+            "nombre": "HEIRESS/PARIS HILTON/2006/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HEIRESS/PARIS HILTON/2006/FEM — Casa: PARIS HILTON."
+      },
+      {
+            "id": 250,
+            "nombre": "HER CONFESSION/LATTAFA/2024/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HER CONFESSION/LATTAFA/2024/FEM — Casa: LATTAFA."
+      },
+      {
+            "id": 251,
+            "nombre": "HEROD MEN/PARFUMS DE MARLY/2012/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HEROD MEN/PARFUMS DE MARLY/2012/MAS — Casa: PARFUMS DE MARLY."
+      },
+      {
+            "id": 252,
+            "nombre": "HIS CONFESSION/LATTAFA/MEN",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HIS CONFESSION/LATTAFA/MEN — Casa: LATTAFA."
+      },
+      {
+            "id": 253,
+            "nombre": "HUGO BY HUGO BOSS MEN/HUGO BOSS/1995/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO BY HUGO BOSS MEN/HUGO BOSS/1995/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 254,
+            "nombre": "HUGO ELEMENT MEN/HUGO BOSS/2009/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO ELEMENT MEN/HUGO BOSS/2009/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 255,
+            "nombre": "HUGO ENERGISE MEN/HUGO BOSS/2005/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO ENERGISE MEN/HUGO BOSS/2005/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 256,
+            "nombre": "HUGO ICED MEN/HUGO BOSS/2017/EDT MASCULINA",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO ICED MEN/HUGO BOSS/2017/EDT MASCULINA — Casa: HUGO BOSS."
+      },
+      {
+            "id": 257,
+            "nombre": "HUGO JUST DIFFERENT MEN/HUGO BOSS/2011/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO JUST DIFFERENT MEN/HUGO BOSS/2011/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 258,
+            "nombre": "HUGO MAN EXTREME MEN/HUGO BOSS/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO MAN EXTREME MEN/HUGO BOSS/2016/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 259,
+            "nombre": "HUGO RED MEN/HUGO BOSS/2013/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO RED MEN/HUGO BOSS/2013/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 260,
+            "nombre": "HUGO WOMAN/HUGO BOSS1997//FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO WOMAN/HUGO BOSS1997//FEM — Casa: HUGO BOSS."
+      },
+      {
+            "id": 261,
+            "nombre": "HUGO XX FEM/HUGO BOSS/2007/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO XX FEM/HUGO BOSS/2007/FEM — Casa: HUGO BOSS."
+      },
+      {
+            "id": 262,
+            "nombre": "HUGO XY/HUGO BOSS/2007/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia HUGO XY/HUGO BOSS/2007/MAS — Casa: HUGO BOSS."
+      },
+      {
+            "id": 263,
+            "nombre": "I LOVE LOVE/MOSCHINO/2004/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia I LOVE LOVE/MOSCHINO/2004/FEM — Casa: MOSCHINO."
+      },
+      {
+            "id": 264,
+            "nombre": "IL BLANC/ILMIN/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL BLANC/ILMIN/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 265,
+            "nombre": "IL CIEL/ILMIN/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL CIEL/ILMIN/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 266,
+            "nombre": "IL DOLCE/ILMIN PARFUMS//UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL DOLCE/ILMIN PARFUMS//UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 267,
+            "nombre": "IL EGO/ILMIN/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL EGO/ILMIN/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 268,
+            "nombre": "IL EROTIQUE/ILMIN/2021/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL EROTIQUE/ILMIN/2021/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 269,
+            "nombre": "IL FEMME/ILMIN/2018/FEM",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL FEMME/ILMIN/2018/FEM — Casa: ILMIN."
+      },
+      {
+            "id": 270,
+            "nombre": "IL GOUTE/ILMIN/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL GOUTE/ILMIN/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 271,
+            "nombre": "IL KAKUNO/ILMIN/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL KAKUNO/ILMIN/UNI — Casa: ILMIN."
+      },
+      {
+            "id": 272,
+            "nombre": "IL MALE/ILMIN/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL MALE/ILMIN/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 273,
+            "nombre": "IL NOIR/ILMIN/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL NOIR/ILMIN/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 274,
+            "nombre": "IL ORGASME/ILMIN UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL ORGASME/ILMIN UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 275,
+            "nombre": "IL PIETE/ILMIN/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL PIETE/ILMIN/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 276,
+            "nombre": "IL SEXUAL/ILMIN/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL SEXUAL/ILMIN/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 277,
+            "nombre": "IL VELOURS/ILMIN/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia IL VELOURS/ILMIN/UNISEX — Casa: ILMIN."
+      },
+      {
+            "id": 278,
+            "nombre": "INCANTO CHARMS FEM/SALVATORE FERRAGAMO/2006/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INCANTO CHARMS FEM/SALVATORE FERRAGAMO/2006/FEM — Casa: FERRAGAMO."
+      },
+      {
+            "id": 279,
+            "nombre": "INSURRECTION MEN/REYANE TRADITION/1999/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INSURRECTION MEN/REYANE TRADITION/1999/MAS — Casa: REYANE TRADITION."
+      },
+      {
+            "id": 280,
+            "nombre": "INTENSE CAFE/MONTALE/2013/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INTENSE CAFE/MONTALE/2013/UNI — Casa: MONTALE."
+      },
+      {
+            "id": 281,
+            "nombre": "INTERLUDE MEN/AMOUAGE/2012/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INTERLUDE MEN/AMOUAGE/2012/MAS — Casa: AMOUAGE."
+      },
+      {
+            "id": 282,
+            "nombre": "INVICTUS AQUA MEN/PACO RABANNE/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INVICTUS AQUA MEN/PACO RABANNE/2016/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 283,
+            "nombre": "INVICTUS INTENSE/PACO RABANNE/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INVICTUS INTENSE/PACO RABANNE/2016/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 284,
+            "nombre": "INVICTUS LEGEND MEN/PACO RABANNE/20197MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INVICTUS LEGEND MEN/PACO RABANNE/20197MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 285,
+            "nombre": "INVICTUS MEN/PACO RABANNE/2013/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INVICTUS MEN/PACO RABANNE/2013/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 286,
+            "nombre": "INVICTUS ONYX COLLECTOR EDITION/PACO RABANNE/2020/",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INVICTUS ONYX COLLECTOR EDITION/PACO RABANNE/2020/ — Casa: PACO RABANNE."
+      },
+      {
+            "id": 287,
+            "nombre": "INVICTUS PARFUM/MEN/PACCO RABANNE",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INVICTUS PARFUM/MEN/PACCO RABANNE — Casa: PACO RABANNE."
+      },
+      {
+            "id": 288,
+            "nombre": "INVICTUS VICTORY ELIXIR/PACO RABANNE/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INVICTUS VICTORY ELIXIR/PACO RABANNE/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 289,
+            "nombre": "INVICTUS VICTORY/PACO RABANNE/2021/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia INVICTUS VICTORY/PACO RABANNE/2021/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 290,
+            "nombre": "ISLAND BLISS/ARMAF/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ISLAND BLISS/ARMAF/FEM — Casa: OTROS."
+      },
+      {
+            "id": 291,
+            "nombre": "ISSEY MIYAKE FEM/ISSEY MIYAKE/1992/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ISSEY MIYAKE FEM/ISSEY MIYAKE/1992/FEM — Casa: ISSEY MIYAKE."
+      },
+      {
+            "id": 292,
+            "nombre": "ISSEY MIYAKE MEN/ISSEY MIYAKE/1994/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ISSEY MIYAKE MEN/ISSEY MIYAKE/1994/MAS — Casa: ISSEY MIYAKE."
+      },
+      {
+            "id": 293,
+            "nombre": "ISSEY MIYAKE SPORT/ISSEY MIYAKE/2012/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ISSEY MIYAKE SPORT/ISSEY MIYAKE/2012/MAS — Casa: ISSEY MIYAKE."
+      },
+      {
+            "id": 294,
+            "nombre": "J ADORE/CHRISTIAN DIOR/1999/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia J ADORE/CHRISTIAN DIOR/1999/FEM — Casa: CHRISTIAN DIOR."
+      },
+      {
+            "id": 295,
+            "nombre": "JADE/ROYALTY BY MALUMA/2022/PERFUME",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia JADE/ROYALTY BY MALUMA/2022/PERFUME — Casa: MALUMA."
+      },
+      {
+            "id": 296,
+            "nombre": "JAPANESE CHERRY BLOSSOM/BATH & BODY WORKS/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia JAPANESE CHERRY BLOSSOM/BATH & BODY WORKS/2011/FEM — Casa: BATH & BODY WORKS."
+      },
+      {
+            "id": 297,
+            "nombre": "JEAN MARIE FARINA/ROGER & GALLET/1806/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia JEAN MARIE FARINA/ROGER & GALLET/1806/MAS — Casa: ROGER & GALLET."
+      },
+      {
+            "id": 298,
+            "nombre": "JEAN PASCAL BY JEAN PASCAL / MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia JEAN PASCAL BY JEAN PASCAL / MAS — Casa: JEAN PASCAL."
+      },
+      {
+            "id": 299,
+            "nombre": "JEAN PAUL LA BELLE/LE MALE/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia JEAN PAUL LA BELLE/LE MALE/FEM — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 300,
+            "nombre": "JEAN PAUL LEBEAU/LE MALE/",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia JEAN PAUL LEBEAU/LE MALE/ — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 301,
+            "nombre": "JOY BY DIOR/CHRISTIAN DIOR/2018/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia JOY BY DIOR/CHRISTIAN DIOR/2018/FEM — Casa: CHRISTIAN DIOR."
+      },
+      {
+            "id": 302,
+            "nombre": "JUICED BERRY FEM/VICTORIA S SECRET/?/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia JUICED BERRY FEM/VICTORIA S SECRET/?/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 303,
+            "nombre": "K BY DOLCE & GABBANA MEN/DOLCE & GABBANA/2019/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia K BY DOLCE & GABBANA MEN/DOLCE & GABBANA/2019/MAS — Casa: DOLCE & GABBANA."
+      },
+      {
+            "id": 304,
+            "nombre": "KHAMRAH LATTAFA / UNISEX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia KHAMRAH LATTAFA / UNISEX — Casa: LATTAFA."
+      },
+      {
+            "id": 305,
+            "nombre": "KHAMRAH QAHWA/LATTAFA PERFUMES/2023/UNI",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia KHAMRAH QAHWA/LATTAFA PERFUMES/2023/UNI — Casa: LATTAFA."
+      },
+      {
+            "id": 306,
+            "nombre": "KIM KARDASHIAN/KIM KARDASHIAN/2010/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia KIM KARDASHIAN/KIM KARDASHIAN/2010/FEM — Casa: KIM KARDASHIAN."
+      },
+      {
+            "id": 307,
+            "nombre": "KING OF SEDUCTION/ANTONIO BANDERAS/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia KING OF SEDUCTION/ANTONIO BANDERAS/MAS — Casa: ANTONIO BANDERAS."
+      },
+      {
+            "id": 308,
+            "nombre": "KISS FEM/VICTORIA S SECRET/¿?/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia KISS FEM/VICTORIA S SECRET/¿?/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 309,
+            "nombre": "L AVENTUTE AL HARAMAIN/2016",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia L AVENTUTE AL HARAMAIN/2016 — Casa: AL HARAMAIN."
+      },
+      {
+            "id": 310,
+            "nombre": "L IMMENSITE/LOUIS VUITTON/2018/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia L IMMENSITE/LOUIS VUITTON/2018/MAS — Casa: LOUIS VUITTON."
+      },
+      {
+            "id": 311,
+            "nombre": "L IMPERATRICE 3/DOLCE & GABBANA/2009/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia L IMPERATRICE 3/DOLCE & GABBANA/2009/FEM — Casa: DOLCE & GABBANA."
+      },
+      {
+            "id": 312,
+            "nombre": "LA BELLE PARADISE GARDEN/JEAN PAUL/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LA BELLE PARADISE GARDEN/JEAN PAUL/FEM — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 313,
+            "nombre": "LA VIE EST BELLE FEM/LANCÔME/2012/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LA VIE EST BELLE FEM/LANCÔME/2012/FEM — Casa: LANCOME."
+      },
+      {
+            "id": 314,
+            "nombre": "LACOSTE BLANCA MEN/LACOSTE/2011/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE BLANCA MEN/LACOSTE/2011/MAS — Casa: LACOSTE."
+      },
+      {
+            "id": 315,
+            "nombre": "LACOSTE BLUE MEN/LACOSTE/2011/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE BLUE MEN/LACOSTE/2011/MAS — Casa: LACOSTE."
+      },
+      {
+            "id": 316,
+            "nombre": "LACOSTE ELEGANT FEM/LACOSTE/2015/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE ELEGANT FEM/LACOSTE/2015/FEM — Casa: LACOSTE."
+      },
+      {
+            "id": 317,
+            "nombre": "LACOSTE ENERGIZED/LACOSTE/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE ENERGIZED/LACOSTE/2016/MAS — Casa: LACOSTE."
+      },
+      {
+            "id": 318,
+            "nombre": "LACOSTE ESSENTIAL MEN/LACOSTE/2005/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE ESSENTIAL MEN/LACOSTE/2005/MAS — Casa: LACOSTE."
+      },
+      {
+            "id": 319,
+            "nombre": "LACOSTE MAGNETIC POUR ELLE/LACOSTE/2016/FE",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE MAGNETIC POUR ELLE/LACOSTE/2016/FE — Casa: LACOSTE."
+      },
+      {
+            "id": 320,
+            "nombre": "LACOSTE MAGNETIC POUR HOMME/LACOSTE/2016/",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE MAGNETIC POUR HOMME/LACOSTE/2016/ — Casa: LACOSTE."
+      },
+      {
+            "id": 321,
+            "nombre": "LACOSTE NATURAL/LACOSTE/2015/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE NATURAL/LACOSTE/2015/FEM — Casa: LACOSTE."
+      },
+      {
+            "id": 322,
+            "nombre": "LACOSTE NOIR MEN/LACOSTE/2013/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE NOIR MEN/LACOSTE/2013/MAS — Casa: LACOSTE."
+      },
+      {
+            "id": 323,
+            "nombre": "LACOSTE RED MEN/LACOSTE/2004/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE RED MEN/LACOSTE/2004/MAS — Casa: LACOSTE."
+      },
+      {
+            "id": 324,
+            "nombre": "LACOSTE ROUGE/LACOSTE/2012/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE ROUGE/LACOSTE/2012/MAS — Casa: LACOSTE."
+      },
+      {
+            "id": 325,
+            "nombre": "LACOSTE SPARKLING FEM/LACOSTE/2015/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE SPARKLING FEM/LACOSTE/2015/FEM — Casa: LACOSTE."
+      },
+      {
+            "id": 326,
+            "nombre": "LACOSTE VERT/LACOSTE/2011/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LACOSTE VERT/LACOSTE/2011/MAS — Casa: LACOSTE."
+      },
+      {
+            "id": 327,
+            "nombre": "LADY MILLION FEM/PACO RABANNE/2010/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LADY MILLION FEM/PACO RABANNE/2010/FEM — Casa: PACO RABANNE."
+      },
+      {
+            "id": 328,
+            "nombre": "LADY MILLION LUCKY/PACO RABANNE/2018/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LADY MILLION LUCKY/PACO RABANNE/2018/FEM — Casa: PACO RABANNE."
+      },
+      {
+            "id": 329,
+            "nombre": "LAPIDUS POUR HOMME MEN/TED LAPIDUS/1987/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LAPIDUS POUR HOMME MEN/TED LAPIDUS/1987/MAS — Casa: TED LAPIDUS."
+      },
+      {
+            "id": 330,
+            "nombre": "LAYTON/PARFUMS DE MARLY/UNIX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LAYTON/PARFUMS DE MARLY/UNIX — Casa: PARFUMS DE MARLY."
+      },
+      {
+            "id": 331,
+            "nombre": "LE BEAU PARADISE GARDEN/JEAN PAUL/MEN",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LE BEAU PARADISE GARDEN/JEAN PAUL/MEN — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 332,
+            "nombre": "LE MALE ELIXIR/LE MALE/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LE MALE ELIXIR/LE MALE/MAS — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 333,
+            "nombre": "LE MALE/JEAN PAUL GAULTIER/1995/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LE MALE/JEAN PAUL GAULTIER/1995/MAS — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 334,
+            "nombre": "LEGACY MEN/CRISTIANO RONALDO/2015/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LEGACY MEN/CRISTIANO RONALDO/2015/MAS — Casa: CRISTIANO RONALDO."
+      },
+      {
+            "id": 335,
+            "nombre": "LEGEND FEM/MONT BLANC/2012/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LEGEND FEM/MONT BLANC/2012/FEM — Casa: MONTBLANC."
+      },
+      {
+            "id": 336,
+            "nombre": "LEGEND MEN/MONT BLANC/2011/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LEGEND MEN/MONT BLANC/2011/MAS — Casa: MONTBLANC."
+      },
+      {
+            "id": 337,
+            "nombre": "LEGEND SPIRIT MEN/MONTBLANC/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LEGEND SPIRIT MEN/MONTBLANC/2016/MAS — Casa: MONTBLANC."
+      },
+      {
+            "id": 338,
+            "nombre": "LEGENDARY MEN/ HARLEY DAVIDSON/1994 MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LEGENDARY MEN/ HARLEY DAVIDSON/1994 MAS — Casa: HARLEY DAVIDSON."
+      },
+      {
+            "id": 339,
+            "nombre": "LIGHT BLUE FEM/DOLCE & GABBANA/2001/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LIGHT BLUE FEM/DOLCE & GABBANA/2001/FEM — Casa: DOLCE & GABBANA."
+      },
+      {
+            "id": 340,
+            "nombre": "LIGHT BLUE MEN/DOLCE & GABBANA/2007/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LIGHT BLUE MEN/DOLCE & GABBANA/2007/MAS — Casa: DOLCE & GABBANA."
+      },
+      {
+            "id": 341,
+            "nombre": "LIVE/JENNIFER LOPEZ/2005/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LIVE/JENNIFER LOPEZ/2005/FEM — Casa: JENNIFER LOPEZ."
+      },
+      {
+            "id": 342,
+            "nombre": "LOEWE 7 ANONIMO/LOEWE/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LOEWE 7 ANONIMO/LOEWE/2016/MAS — Casa: LOEWE."
+      },
+      {
+            "id": 343,
+            "nombre": "LOEWE 7/LOEWE/2010/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LOEWE 7/LOEWE/2010/MAS — Casa: LOEWE."
+      },
+      {
+            "id": 344,
+            "nombre": "LOLITA LEMPICKA/LOLITA LEMPICKA/1997/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LOLITA LEMPICKA/LOLITA LEMPICKA/1997/FEM — Casa: LOLITA LEMPICKA."
+      },
+      {
+            "id": 345,
+            "nombre": "LONDON BY BURBERRY/BURBERRY/2006/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LONDON BY BURBERRY/BURBERRY/2006/FEM — Casa: BURBERRY."
+      },
+      {
+            "id": 346,
+            "nombre": "LOQUITO POR TI",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LOQUITO POR TI — Casa: BATH & BODY WORKS."
+      },
+      {
+            "id": 347,
+            "nombre": "LOST IN FANTASY/VICTORIA S SECRET/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LOST IN FANTASY/VICTORIA S SECRET/2011/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 348,
+            "nombre": "LOVE/SOFIA VERGARA/2015/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LOVE/SOFIA VERGARA/2015/FEM — Casa: SOFIA VERGARA."
+      },
+      {
+            "id": 349,
+            "nombre": "LOVERDOSE/DIESEL/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia LOVERDOSE/DIESEL/2011/FEM — Casa: DIESEL."
+      },
+      {
+            "id": 350,
+            "nombre": "MANGO & HIBISCUS/VICTORIAS SECRET/2011/BRUMA PERFU",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MANGO & HIBISCUS/VICTORIAS SECRET/2011/BRUMA PERFU — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 351,
+            "nombre": "MAYAR - LATTAFA",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MAYAR - LATTAFA — Casa: LATTAFA."
+      },
+      {
+            "id": 352,
+            "nombre": "MEGAMARE/ORTO PARISI/2019/UNISEX",
+            "categoria": "unisex",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MEGAMARE/ORTO PARISI/2019/UNISEX — Casa: PARIS HILTON."
+      },
+      {
+            "id": 353,
+            "nombre": "MEOW FEM/KATY PERRY/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MEOW FEM/KATY PERRY/2011/FEM — Casa: KATY PERRY."
+      },
+      {
+            "id": 354,
+            "nombre": "MERCEDES BENZ CLUB/MERCEDES-BENZ/2013/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MERCEDES BENZ CLUB/MERCEDES-BENZ/2013/MAS — Casa: MERCEDES-BENZ."
+      },
+      {
+            "id": 355,
+            "nombre": "MISS DIOR CHERIE/CHRISTIAN DIOR/2005/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MISS DIOR CHERIE/CHRISTIAN DIOR/2005/FEM — Casa: CHRISTIAN DIOR."
+      },
+      {
+            "id": 356,
+            "nombre": "MOCHINO FOREVER MEN/MOCHINO/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MOCHINO FOREVER MEN/MOCHINO/MAS — Casa: MOSCHINO."
+      },
+      {
+            "id": 357,
+            "nombre": "MOD BLUSH/ARIANA GRANDE/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MOD BLUSH/ARIANA GRANDE/FEM — Casa: ARIANA GRANDE."
+      },
+      {
+            "id": 358,
+            "nombre": "MOD VANILLA/ARIANA GRANDE/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MOD VANILLA/ARIANA GRANDE/FEM — Casa: ARIANA GRANDE."
+      },
+      {
+            "id": 359,
+            "nombre": "MOON SPARKLE/ESCADA/2008/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MOON SPARKLE/ESCADA/2008/FEM — Casa: ESCADA."
+      },
+      {
+            "id": 360,
+            "nombre": "MUSAMAN WHITE INTENSE/LATTAFA/UNX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MUSAMAN WHITE INTENSE/LATTAFA/UNX — Casa: LATTAFA."
+      },
+      {
+            "id": 361,
+            "nombre": "MUST DE CARTIER FEM/CARTIER/1981/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia MUST DE CARTIER FEM/CARTIER/1981/FEM — Casa: CARTIER."
+      },
+      {
+            "id": 362,
+            "nombre": "NAUTICA VOYAGE MEN/NAUTICA/MEN",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia NAUTICA VOYAGE MEN/NAUTICA/MEN — Casa: NAUTICA."
+      },
+      {
+            "id": 363,
+            "nombre": "NENUCO (RECKITT & COLMAN)",
+            "categoria": "niños",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia NENUCO (RECKITT & COLMAN) — Casa: RECKITT."
+      },
+      {
+            "id": 364,
+            "nombre": "NITRO RED/DUMONT/2020/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia NITRO RED/DUMONT/2020/MAS — Casa: OTROS."
+      },
+      {
+            "id": 365,
+            "nombre": "NO LIMITS MEN/PHILIPP PLEIN PARFUMS/2020/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia NO LIMITS MEN/PHILIPP PLEIN PARFUMS/2020/MAS — Casa: PHILIPP PLEIN."
+      },
+      {
+            "id": 366,
+            "nombre": "NOBLE BLUSH/LATTAFA/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia NOBLE BLUSH/LATTAFA/FEM — Casa: LATTAFA."
+      },
+      {
+            "id": 367,
+            "nombre": "NOIR EXTREME/TOM FORD/2015/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia NOIR EXTREME/TOM FORD/2015/MAS — Casa: TOM FORD."
+      },
+      {
+            "id": 368,
+            "nombre": "NUIT D ISSEY/ISSEY MIYAKE/2014/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia NUIT D ISSEY/ISSEY MIYAKE/2014/MAS — Casa: ISSEY MIYAKE."
+      },
+      {
+            "id": 369,
+            "nombre": "ODYSEY SPECTRA/ARMAF/UNX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSEY SPECTRA/ARMAF/UNX — Casa: ARMAF."
+      },
+      {
+            "id": 370,
+            "nombre": "ODYSSEY AOUD ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY AOUD ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 371,
+            "nombre": "ODYSSEY CANDEE/ARMAF/2024/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY CANDEE/ARMAF/2024/FEM — Casa: ARMAF."
+      },
+      {
+            "id": 372,
+            "nombre": "ODYSSEY DUBAI CHOCOLAT ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY DUBAI CHOCOLAT ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 373,
+            "nombre": "ODYSSEY HOMME ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY HOMME ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 374,
+            "nombre": "ODYSSEY HOMME WHITE EDITION ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY HOMME WHITE EDITION ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 375,
+            "nombre": "ODYSSEY LIMONI FRESH ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY LIMONI FRESH ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 376,
+            "nombre": "ODYSSEY MANDARIN SKY ELIXIR ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY MANDARIN SKY ELIXIR ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 377,
+            "nombre": "ODYSSEY MANDARIN SKY/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY MANDARIN SKY/MAS — Casa: ARMAF."
+      },
+      {
+            "id": 378,
+            "nombre": "ODYSSEY MEGA MAN ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY MEGA MAN ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 379,
+            "nombre": "ODYSSEY TYRANT SPECIAL EDITION ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY TYRANT SPECIAL EDITION ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 380,
+            "nombre": "ODYSSEY WILD ONE GOLD EDITION ARMAF",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ODYSSEY WILD ONE GOLD EDITION ARMAF — Casa: ARMAF."
+      },
+      {
+            "id": 381,
+            "nombre": "OHM BY YANBAL FOR MEN/YANBAL/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OHM BY YANBAL FOR MEN/YANBAL/MAS — Casa: YANBAL."
+      },
+      {
+            "id": 382,
+            "nombre": "OLYMPEA AQUA/PACO RABANNE/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OLYMPEA AQUA/PACO RABANNE/2016/FEM — Casa: PACO RABANNE."
+      },
+      {
+            "id": 383,
+            "nombre": "OLYMPEA FEM/PACO RABANNE/2015/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OLYMPEA FEM/PACO RABANNE/2015/FEM — Casa: PACO RABANNE."
+      },
+      {
+            "id": 384,
+            "nombre": "OMBRE LEATHER 16/TOM FORD/2016/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OMBRE LEATHER 16/TOM FORD/2016/UNISEX — Casa: TOM FORD."
+      },
+      {
+            "id": 385,
+            "nombre": "OMBRE NOMADE/LOUIS VUITTON/UNIX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OMBRE NOMADE/LOUIS VUITTON/UNIX — Casa: LOUIS VUITTON."
+      },
+      {
+            "id": 386,
+            "nombre": "OMNIA AMETHYSTE FEM/BVLGARI/2007/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OMNIA AMETHYSTE FEM/BVLGARI/2007/FEM — Casa: BVLGARI."
+      },
+      {
+            "id": 387,
+            "nombre": "OMNIA CORAL FEM/BVLGARI/2012/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OMNIA CORAL FEM/BVLGARI/2012/FEM — Casa: BVLGARI."
+      },
+      {
+            "id": 388,
+            "nombre": "OMNIA CRISTALLINE FEM/BVLGARI/2005/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OMNIA CRISTALLINE FEM/BVLGARI/2005/FEM — Casa: BVLGARI."
+      },
+      {
+            "id": 389,
+            "nombre": "OMNIA PARAIBA/BVLGARI/2015/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OMNIA PARAIBA/BVLGARI/2015/FEM — Casa: BVLGARI."
+      },
+      {
+            "id": 390,
+            "nombre": "OMNIA PINK SAPPHIRE/BVLGARI/2018/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OMNIA PINK SAPPHIRE/BVLGARI/2018/FEM — Casa: BVLGARI."
+      },
+      {
+            "id": 391,
+            "nombre": "ONE MILLION ELIXIR MEN/PACO RABANNE/2022/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ONE MILLION ELIXIR MEN/PACO RABANNE/2022/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 392,
+            "nombre": "ONE MILLION GOLD - PACO RABANNE",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ONE MILLION GOLD - PACO RABANNE — Casa: PACO RABANNE."
+      },
+      {
+            "id": 393,
+            "nombre": "ONE MILLION INTENSE MEN/PACO RABANNE/2013/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ONE MILLION INTENSE MEN/PACO RABANNE/2013/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 394,
+            "nombre": "ONE MILLION LUCKY MEN/PACO RABANNE/2018/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ONE MILLION LUCKY MEN/PACO RABANNE/2018/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 395,
+            "nombre": "ONE MILLION MEN/PACO RABANNE/2008/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ONE MILLION MEN/PACO RABANNE/2008/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 396,
+            "nombre": "ONE MILLION PRIVE/PACO RABANNE/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ONE MILLION PRIVE/PACO RABANNE/2016/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 397,
+            "nombre": "ONLY THE BRAVE TATTOO/DIESEL/2012/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ONLY THE BRAVE TATTOO/DIESEL/2012/MAS — Casa: DIESEL."
+      },
+      {
+            "id": 398,
+            "nombre": "ONLY THE BRAVE/DIESEL/2009/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ONLY THE BRAVE/DIESEL/2009/MAS — Casa: DIESEL."
+      },
+      {
+            "id": 399,
+            "nombre": "ONYX/ROYALTY BY MALUMA/2022/PERFUME",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ONYX/ROYALTY BY MALUMA/2022/PERFUME — Casa: MALUMA."
+      },
+      {
+            "id": 400,
+            "nombre": "ORANGE OUD MONTALE UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ORANGE OUD MONTALE UNISEX — Casa: MONTALE."
+      },
+      {
+            "id": 401,
+            "nombre": "ORGANZA/GIVENCHY/1996/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ORGANZA/GIVENCHY/1996/FEM — Casa: GIVENCHY."
+      },
+      {
+            "id": 402,
+            "nombre": "OSADIA/YANBAL/MEN",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OSADIA/YANBAL/MEN — Casa: YANBAL."
+      },
+      {
+            "id": 403,
+            "nombre": "OSCAR DE LA RENTA MEN/OSCAR DE LA RENTA/1980/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OSCAR DE LA RENTA MEN/OSCAR DE LA RENTA/1980/MAS — Casa: OSCAR DE LA RENTA."
+      },
+      {
+            "id": 404,
+            "nombre": "OSCAR FEM/OSCAR DE LA RENTA/1977/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OSCAR FEM/OSCAR DE LA RENTA/1977/FEM — Casa: OSCAR DE LA RENTA."
+      },
+      {
+            "id": 405,
+            "nombre": "OSHAHEEN GOLD/LATTAFA/UNISEX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OSHAHEEN GOLD/LATTAFA/UNISEX — Casa: LATTAFA."
+      },
+      {
+            "id": 406,
+            "nombre": "OUD FOR GLORY/LATTAFA/UNIX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OUD FOR GLORY/LATTAFA/UNIX — Casa: LATTAFA."
+      },
+      {
+            "id": 407,
+            "nombre": "OUD FOR GREATNESS LATTAFA/LATTAFA/UNIX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OUD FOR GREATNESS LATTAFA/LATTAFA/UNIX — Casa: LATTAFA."
+      },
+      {
+            "id": 408,
+            "nombre": "OUD SAFFRON/ORIENTICA/2021/UNI",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OUD SAFFRON/ORIENTICA/2021/UNI — Casa: ORIENTICA."
+      },
+      {
+            "id": 409,
+            "nombre": "OUD TOBACCO/MONTALE/2020/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OUD TOBACCO/MONTALE/2020/UNI — Casa: MONTALE."
+      },
+      {
+            "id": 410,
+            "nombre": "OUD VIOLET/MANCERA/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OUD VIOLET/MANCERA/UNISEX — Casa: MANCERA."
+      },
+      {
+            "id": 411,
+            "nombre": "OUR MOMENT (ONE DIRECTION)2013/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia OUR MOMENT (ONE DIRECTION)2013/FEM — Casa: ONE DIRECTION."
+      },
+      {
+            "id": 412,
+            "nombre": "PACO/PACO RABANNE (PUIG)/1996/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PACO/PACO RABANNE (PUIG)/1996/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 413,
+            "nombre": "PALOMA PICASSO FEM/PALOMA PICASSO/1984/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PALOMA PICASSO FEM/PALOMA PICASSO/1984/FEM — Casa: PALOMA PICASSO."
+      },
+      {
+            "id": 414,
+            "nombre": "PARIS HILTON FEM/PARIS HILTON/2005/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PARIS HILTON FEM/PARIS HILTON/2005/FEM — Casa: PARIS HILTON."
+      },
+      {
+            "id": 415,
+            "nombre": "PARIS HILTON MEN/PARIS HILTON/2005/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PARIS HILTON MEN/PARIS HILTON/2005/MAS — Casa: PARIS HILTON."
+      },
+      {
+            "id": 416,
+            "nombre": "PASSION STRUCK/VICTORIA'S SECRET/2010/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PASSION STRUCK/VICTORIA'S SECRET/2010/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 417,
+            "nombre": "PASSPORT IN PARIS/PARIS HILTON/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PASSPORT IN PARIS/PARIS HILTON/2011/FEM — Casa: PARIS HILTON."
+      },
+      {
+            "id": 418,
+            "nombre": "PHANTOM PARFUM/PACO RABANNE/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PHANTOM PARFUM/PACO RABANNE/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 419,
+            "nombre": "PHANTOM/PACO RABANNE/2021/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PHANTOM/PACO RABANNE/2021/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 420,
+            "nombre": "PI NEO/GIVENCHY/2008/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PI NEO/GIVENCHY/2008/MAS — Casa: GIVENCHY."
+      },
+      {
+            "id": 421,
+            "nombre": "PINK CHIFFON FEM/BATH&BODY WORKS/2012/FEM.",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PINK CHIFFON FEM/BATH&BODY WORKS/2012/FEM. — Casa: BATH & BODY WORKS."
+      },
+      {
+            "id": 422,
+            "nombre": "PINK- COCONUT MILK & PINEAPPLE/VICTORIA S SECRET/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PINK- COCONUT MILK & PINEAPPLE/VICTORIA S SECRET/2011/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 423,
+            "nombre": "PINK HOT CRUSH/VICTORIA'S SECRET/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PINK HOT CRUSH/VICTORIA'S SECRET/2011/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 424,
+            "nombre": "PINK SOFT&DREAMY/VISTORIA'S SECRET/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PINK SOFT&DREAMY/VISTORIA'S SECRET/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 425,
+            "nombre": "PINK TOTAL FLIRT/VICTORIA'S SECRET/?/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PINK TOTAL FLIRT/VICTORIA'S SECRET/?/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 426,
+            "nombre": "PINK WILD & BREEZY/VICTORIA'S SECRET/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PINK WILD & BREEZY/VICTORIA'S SECRET/2011/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 427,
+            "nombre": "PISA/LATTAFA PRIDE/2024/MAS",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PISA/LATTAFA PRIDE/2024/MAS — Casa: LATTAFA."
+      },
+      {
+            "id": 428,
+            "nombre": "POISON GIRL/CHRISTIAN DIOR/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia POISON GIRL/CHRISTIAN DIOR/2016/FEM — Casa: CHRISTIAN DIOR."
+      },
+      {
+            "id": 429,
+            "nombre": "POLO BLUE/RALPH LAUREN/2002/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia POLO BLUE/RALPH LAUREN/2002/MAS — Casa: RALPH LAUREN."
+      },
+      {
+            "id": 430,
+            "nombre": "POLO MEN /RALPH LAUREN/1980/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia POLO MEN /RALPH LAUREN/1980/MAS — Casa: RALPH LAUREN."
+      },
+      {
+            "id": 431,
+            "nombre": "POLO RED/RALPH LAUREN/2013/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia POLO RED/RALPH LAUREN/2013/MAS — Casa: RALPH LAUREN."
+      },
+      {
+            "id": 432,
+            "nombre": "POLO SPORT MEN/RALPH LAUREN/1993/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia POLO SPORT MEN/RALPH LAUREN/1993/MAS — Casa: RALPH LAUREN."
+      },
+      {
+            "id": 433,
+            "nombre": "PRADA CANDY FEM/PRADA/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PRADA CANDY FEM/PRADA/FEM — Casa: PRADA."
+      },
+      {
+            "id": 434,
+            "nombre": "PRADA CANDY NIGHT/PRADA/2019/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PRADA CANDY NIGHT/PRADA/2019/FEM — Casa: PRADA."
+      },
+      {
+            "id": 435,
+            "nombre": "PSYCHEDELIC LOVE/INITIO/2017/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PSYCHEDELIC LOVE/INITIO/2017/UNI — Casa: INITIO."
+      },
+      {
+            "id": 436,
+            "nombre": "PURE SEDUCTION FEM/VICTORIA S SECRET/2000/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PURE SEDUCTION FEM/VICTORIA S SECRET/2000/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 437,
+            "nombre": "PURE XS MEN/PACO RABANNE/2017/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PURE XS MEN/PACO RABANNE/2017/MAS — Casa: PACO RABANNE."
+      },
+      {
+            "id": 438,
+            "nombre": "PURR KATY PERRY/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia PURR KATY PERRY/FEM — Casa: KATY PERRY."
+      },
+      {
+            "id": 439,
+            "nombre": "RALPH FEM/RALPH LAUREN/2001/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia RALPH FEM/RALPH LAUREN/2001/FEM — Casa: RALPH LAUREN."
+      },
+      {
+            "id": 440,
+            "nombre": "RALPH LOVE/RALPH LAUREN/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia RALPH LOVE/RALPH LAUREN/2016/FEM — Casa: RALPH LAUREN."
+      },
+      {
+            "id": 441,
+            "nombre": "REHAD/INITIO/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia REHAD/INITIO/UNISEX — Casa: INITIO."
+      },
+      {
+            "id": 442,
+            "nombre": "REM ARIANA GRANDE FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia REM ARIANA GRANDE FEM — Casa: ARIANA GRANDE."
+      },
+      {
+            "id": 443,
+            "nombre": "RICCI RICCI/NINA RICCI/2009/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia RICCI RICCI/NINA RICCI/2009/FEM — Casa: OTROS."
+      },
+      {
+            "id": 444,
+            "nombre": "ROCK IN RIO/ESCADA/2005/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ROCK IN RIO/ESCADA/2005/FEM — Casa: ESCADA."
+      },
+      {
+            "id": 445,
+            "nombre": "ROCK!/SHAKIRA/2014/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ROCK!/SHAKIRA/2014/FEM — Casa: SHAKIRA."
+      },
+      {
+            "id": 446,
+            "nombre": "ROSES MUSK/MONTALE/..../FEM",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ROSES MUSK/MONTALE/..../FEM — Casa: MONTALE."
+      },
+      {
+            "id": 447,
+            "nombre": "RUSH/GUCCI/1999/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia RUSH/GUCCI/1999/FEM — Casa: GUCCI."
+      },
+      {
+            "id": 448,
+            "nombre": "S BY SHAKIRA /SHAKIRA/2010/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia S BY SHAKIRA /SHAKIRA/2010/FEM — Casa: SHAKIRA."
+      },
+      {
+            "id": 449,
+            "nombre": "SANTAL 33/LE LABO/2011/UNISEX",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SANTAL 33/LE LABO/2011/UNISEX — Casa: LE LABO."
+      },
+      {
+            "id": 450,
+            "nombre": "SANTOS MEN/CARTIER/1981/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SANTOS MEN/CARTIER/1981/MAS — Casa: CARTIER."
+      },
+      {
+            "id": 451,
+            "nombre": "SAUVAGE ELIXIR/CHRISTIAN DIOR/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SAUVAGE ELIXIR/CHRISTIAN DIOR/MAS — Casa: CHRISTIAN DIOR."
+      },
+      {
+            "id": 452,
+            "nombre": "SAUVAGE MEN/CHRISTIAN DIOR/2015/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SAUVAGE MEN/CHRISTIAN DIOR/2015/MAS — Casa: CHRISTIAN DIOR."
+      },
+      {
+            "id": 453,
+            "nombre": "SCANDAL FEM/JEAN PAUL GAULTIER/2017/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SCANDAL FEM/JEAN PAUL GAULTIER/2017/FEM — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 454,
+            "nombre": "SCANDAL MEN/JEAN PAUL GAULTIER/2021/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SCANDAL MEN/JEAN PAUL GAULTIER/2021/MAS — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 455,
+            "nombre": "SCANDAL POUR HOMME INTENSE",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SCANDAL POUR HOMME INTENSE — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 456,
+            "nombre": "SELENA GOMEZ FEM/SELENA GOMEZ/2012/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SELENA GOMEZ FEM/SELENA GOMEZ/2012/FEM — Casa: SELENA GOMEZ."
+      },
+      {
+            "id": 457,
+            "nombre": "SEXY ANGEL (F) SPLASH - VICTORIA S SECRET",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SEXY ANGEL (F) SPLASH - VICTORIA S SECRET — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 458,
+            "nombre": "SHEER LOVE VICTORIA'S SECRET FOR WOMEN/VICTORIA'S",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SHEER LOVE VICTORIA'S SECRET FOR WOMEN/VICTORIA'S — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 459,
+            "nombre": "SI ARMANI/GIORGIO ARMANI/2013/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SI ARMANI/GIORGIO ARMANI/2013/FEM — Casa: ARMANI."
+      },
+      {
+            "id": 460,
+            "nombre": "SIGNATURE MEN/BECKHAM/2008/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SIGNATURE MEN/BECKHAM/2008/MAS — Casa: DAVID BECKHAM."
+      },
+      {
+            "id": 461,
+            "nombre": "SIREN/PARIS HILTON/2009/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SIREN/PARIS HILTON/2009/FEM — Casa: PARIS HILTON."
+      },
+      {
+            "id": 462,
+            "nombre": "SIRENITA/MASTER KIDS /¿?/INF",
+            "categoria": "niñas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SIRENITA/MASTER KIDS /¿?/INF — Casa: MASTER KIDS."
+      },
+      {
+            "id": 463,
+            "nombre": "SOFIA FEM/SOFIA VERGARA/2014/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SOFIA FEM/SOFIA VERGARA/2014/FEM — Casa: SOFIA VERGARA."
+      },
+      {
+            "id": 464,
+            "nombre": "SOLO FOR MEN/YANBAL/¿?/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SOLO FOR MEN/YANBAL/¿?/MAS — Casa: YANBAL."
+      },
+      {
+            "id": 465,
+            "nombre": "SOLO/LOEWE/2004/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SOLO/LOEWE/2004/MAS — Casa: LOEWE."
+      },
+      {
+            "id": 466,
+            "nombre": "SORBETTO ROSSO/ESCADA/2018/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SORBETTO ROSSO/ESCADA/2018/FEM — Casa: ESCADA."
+      },
+      {
+            "id": 467,
+            "nombre": "SPICEBOMB/VIKTOR&ROLF/2012/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SPICEBOMB/VIKTOR&ROLF/2012/MAS — Casa: VIKTOR & ROLF."
+      },
+      {
+            "id": 468,
+            "nombre": "STARRY NIGHT/MONTALE/2015/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia STARRY NIGHT/MONTALE/2015/UNI — Casa: MONTALE."
+      },
+      {
+            "id": 469,
+            "nombre": "STARWALKER MEN/MONT BLANC/2005/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia STARWALKER MEN/MONT BLANC/2005/MAS — Casa: MONTBLANC."
+      },
+      {
+            "id": 470,
+            "nombre": "STRONGER WITH YOU/EMPORIO ARMANI/2017/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia STRONGER WITH YOU/EMPORIO ARMANI/2017/MAS — Casa: ARMANI."
+      },
+      {
+            "id": 471,
+            "nombre": "SWEET LIKE CANDY/ARIANA GRANDE/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SWEET LIKE CANDY/ARIANA GRANDE/2016/FEM — Casa: ARIANA GRANDE."
+      },
+      {
+            "id": 472,
+            "nombre": "SWISS ARMY FEM/SWISS ARMY/2002/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SWISS ARMY FEM/SWISS ARMY/2002/FEM — Casa: VICTORINOX."
+      },
+      {
+            "id": 473,
+            "nombre": "SWISS ARMY MEN/SWISS ARMY/1998/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia SWISS ARMY MEN/SWISS ARMY/1998/MAS — Casa: VICTORINOX."
+      },
+      {
+            "id": 474,
+            "nombre": "TAJ SUNSET FEM/ESCADA/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TAJ SUNSET FEM/ESCADA/2011/FEM — Casa: ESCADA."
+      },
+      {
+            "id": 475,
+            "nombre": "TEMPTATION VICTORIA S SECRET",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TEMPTATION VICTORIA S SECRET — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 476,
+            "nombre": "THANK U, NEXT/ARIANA GRANDE/2019/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia THANK U, NEXT/ARIANA GRANDE/2019/FEM — Casa: ARIANA GRANDE."
+      },
+      {
+            "id": 477,
+            "nombre": "THE BIG PONY COLLECTION/RALPH LAUREN/20",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia THE BIG PONY COLLECTION/RALPH LAUREN/20 — Casa: RALPH LAUREN."
+      },
+      {
+            "id": 478,
+            "nombre": "THE MOST WANTED/AZZARO/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia THE MOST WANTED/AZZARO/MAS — Casa: AZZARO."
+      },
+      {
+            "id": 479,
+            "nombre": "THE ONE FOR MEN/DOLCE & GABBANA/2008/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia THE ONE FOR MEN/DOLCE & GABBANA/2008/MAS — Casa: DOLCE & GABBANA."
+      },
+      {
+            "id": 480,
+            "nombre": "THE ONE/DOLCE & GABBANA/2006/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia THE ONE/DOLCE & GABBANA/2006/FEM — Casa: DOLCE & GABBANA."
+      },
+      {
+            "id": 481,
+            "nombre": "THE SCENT FOR HER FEM/HUGO BOSS/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia THE SCENT FOR HER FEM/HUGO BOSS/2016/FEM — Casa: HUGO BOSS."
+      },
+      {
+            "id": 482,
+            "nombre": "THE SCENT OF PEACE FOR HIM/BOND N№9 NYC/2013/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia THE SCENT OF PEACE FOR HIM/BOND N№9 NYC/2013/MAS — Casa: BOND."
+      },
+      {
+            "id": 483,
+            "nombre": "THE SECRET/ANTONIO BANDERAS/2010/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia THE SECRET/ANTONIO BANDERAS/2010/MAS — Casa: ANTONIO BANDERAS."
+      },
+      {
+            "id": 484,
+            "nombre": "THE TRAGEDY OF LORD GEORGE/PEN MENHALIGON S/2016/MAS",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia THE TRAGEDY OF LORD GEORGE/PEN MENHALIGON S/2016/MAS — Casa: PENHALIGON S."
+      },
+      {
+            "id": 485,
+            "nombre": "TOMMY GIRL FEM/TOMMY HILFIGER/1996/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TOMMY GIRL FEM/TOMMY HILFIGER/1996/FEM — Casa: TOMMY HILFIGER."
+      },
+      {
+            "id": 486,
+            "nombre": "TOMMY MEN/HILFIGER/1995/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TOMMY MEN/HILFIGER/1995/MAS — Casa: TOMMY HILFIGER."
+      },
+      {
+            "id": 487,
+            "nombre": "TOUCH FEM/FRED HAYMAN/1993/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TOUCH FEM/FRED HAYMAN/1993/FEM — Casa: FRED HAYMAN."
+      },
+      {
+            "id": 488,
+            "nombre": "TOUCH OF PINK FEM/LACOSTE/2004/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TOUCH OF PINK FEM/LACOSTE/2004/FEM — Casa: LACOSTE."
+      },
+      {
+            "id": 489,
+            "nombre": "TOY 2 BUBBLE GUM FEM/MOSCHINO/2021/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TOY 2 BUBBLE GUM FEM/MOSCHINO/2021/FEM — Casa: MOSCHINO."
+      },
+      {
+            "id": 490,
+            "nombre": "TOY 2 FEM/MOSCHINO/2018/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TOY 2 FEM/MOSCHINO/2018/FEM — Casa: MOSCHINO."
+      },
+      {
+            "id": 491,
+            "nombre": "TOY 2 PEARL/MOSCHINO/2023/UNI",
+            "categoria": "unisex",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TOY 2 PEARL/MOSCHINO/2023/UNI — Casa: MOSCHINO."
+      },
+      {
+            "id": 492,
+            "nombre": "TOY BOY MEN/MOSCHINO/2019/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TOY BOY MEN/MOSCHINO/2019/MAS — Casa: MOSCHINO."
+      },
+      {
+            "id": 493,
+            "nombre": "TRIBU/UNITED COLORS OF BENETTON/1993/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia TRIBU/UNITED COLORS OF BENETTON/1993/FEM — Casa: BENETTON."
+      },
+      {
+            "id": 494,
+            "nombre": "ULTRA MALE/JEAN PAUL GAULTIER/2015/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ULTRA MALE/JEAN PAUL GAULTIER/2015/MAS — Casa: JEAN PAUL GAULTIER."
+      },
+      {
+            "id": 495,
+            "nombre": "ULTRA VIOLET/AL HARAMAIN/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ULTRA VIOLET/AL HARAMAIN/FEM — Casa: AL HARAMAIN."
+      },
+      {
+            "id": 496,
+            "nombre": "ULTRAVIOLETA/PACO RABANNE/1999/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ULTRAVIOLETA/PACO RABANNE/1999/FEM — Casa: PACO RABANNE."
+      },
+      {
+            "id": 497,
+            "nombre": "URBAN HOME/DAVID BECKAM/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia URBAN HOME/DAVID BECKAM/MAS — Casa: OTROS."
+      },
+      {
+            "id": 498,
+            "nombre": "VAINILLA LACE/VICTORIA SECRET S/2008?/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VAINILLA LACE/VICTORIA SECRET S/2008?/FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 499,
+            "nombre": "VALENTINO DONNA BORN IN ROMA INTENSE/VALENTINO/202",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VALENTINO DONNA BORN IN ROMA INTENSE/VALENTINO/202 — Casa: VALENTINO DONNA."
+      },
+      {
+            "id": 500,
+            "nombre": "UOMO BORN IN ROMA/VALENTINO/2019/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia UOMO BORN IN ROMA/VALENTINO/2019/MAS — Casa: VALENTINO DONNA."
+      },
+      {
+            "id": 501,
+            "nombre": "VELVET GOLD/ORIENTICA/2022/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VELVET GOLD/ORIENTICA/2022/FEM — Casa: ORIENTICA."
+      },
+      {
+            "id": 502,
+            "nombre": "VELVET PETALS HEAT - SPLASH - VICTORIA S SECRET",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VELVET PETALS HEAT - SPLASH - VICTORIA S SECRET — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 503,
+            "nombre": "VERSACE EAU FRAICHE MEN/VERSACE/2006/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VERSACE EAU FRAICHE MEN/VERSACE/2006/MAS — Casa: VERSACE."
+      },
+      {
+            "id": 504,
+            "nombre": "VERSACE POUR HOMME DYLAN BLUE/VERSACE/2016/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VERSACE POUR HOMME DYLAN BLUE/VERSACE/2016/MAS — Casa: VERSACE."
+      },
+      {
+            "id": 505,
+            "nombre": "VERY GOOD GIRL/CAROLINA HERRERA FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VERY GOOD GIRL/CAROLINA HERRERA FEM — Casa: CARGUE."
+      },
+      {
+            "id": 506,
+            "nombre": "VICTORIA'S SECRET \"NIGHT ANGEL\" - VICTORIA'S SECR FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VICTORIA'S SECRET \"NIGHT ANGEL\" - VICTORIA'S SECR FEM — Casa: VICTORIA S SECRET."
+      },
+      {
+            "id": 507,
+            "nombre": "VIKING DUBAI - BHARARA",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VIKING DUBAI - BHARARA — Casa: BHARARA."
+      },
+      {
+            "id": 508,
+            "nombre": "VIVA LA JUICY FEM/JUICY COUTURE/2008/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VIVA LA JUICY FEM/JUICY COUTURE/2008/FEM — Casa: JUICY COUTURE."
+      },
+      {
+            "id": 509,
+            "nombre": "VIVA LA JUICY SUCRE/JUICY COUTURE/2016/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia VIVA LA JUICY SUCRE/JUICY COUTURE/2016/FEM — Casa: JUICY COUTURE."
+      },
+      {
+            "id": 510,
+            "nombre": "WHITE COTTON HD",
+            "categoria": "unisex",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia WHITE COTTON HD — Casa: OTROS."
+      },
+      {
+            "id": 511,
+            "nombre": "WINNER SPORT/ESIKA/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia WINNER SPORT/ESIKA/MAS — Casa: ESIKA."
+      },
+      {
+            "id": 512,
+            "nombre": "XJ 1861 NAXOS/XERJOFF/2015/UNI",
+            "categoria": "perfumes de nicho",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia XJ 1861 NAXOS/XERJOFF/2015/UNI — Casa: XERJOFF."
+      },
+      {
+            "id": 513,
+            "nombre": "Y/YVES SAINT LAURENT/2017/MAS",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia Y/YVES SAINT LAURENT/2017/MAS — Casa: SAINT LAURENT."
+      },
+      {
+            "id": 514,
+            "nombre": "YARA CANDY/LATTAFA/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia YARA CANDY/LATTAFA/FEM — Casa: LATTAFA."
+      },
+      {
+            "id": 515,
+            "nombre": "YARA FEM/LATTAFA/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia YARA FEM/LATTAFA/FEM — Casa: LATTAFA."
+      },
+      {
+            "id": 516,
+            "nombre": "YARA MOI LATTAFA",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia YARA MOI LATTAFA — Casa: LATTAFA."
+      },
+      {
+            "id": 517,
+            "nombre": "YARA TOUCH/LATTAFA/UNIX",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia YARA TOUCH/LATTAFA/UNIX — Casa: LATTAFA."
+      },
+      {
+            "id": 518,
+            "nombre": "YELLOW DIAMOND/VERSACE/2011/FEM",
+            "categoria": "damas",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia YELLOW DIAMOND/VERSACE/2011/FEM — Casa: VERSACE."
+      },
+      {
+            "id": 519,
+            "nombre": "YUM YUM/ARMAF/FEM",
+            "categoria": "perfumes árabes",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia YUM YUM/ARMAF/FEM — Casa: ARMAF."
+      },
+      {
+            "id": 520,
+            "nombre": "ZLATAN POUR HOMME/ZLATAN IBRAHIMOVIC PARFUMS/2015/",
+            "categoria": "caballero",
+            "disponible": false,
+            "foto": "",
+            "historia": "Referencia ZLATAN POUR HOMME/ZLATAN IBRAHIMOVIC PARFUMS/2015/ — Casa: ZLATAN IBRAHIMOVIC."
+      }
+];
+
+    function renderSafeImage(url, altText) {
+      const clean = (url || "").trim();
+      if (!clean) {
+        return `<div class="photo-placeholder"><span>🧴</span>Vista previa<br/><small>${altText}</small></div>`;
+      }
+      const safeAttr = clean.replace(/"/g, "&quot;");
+      const safeAlt = (altText || "").replace(/"/g, "&quot;");
+      return `<img src="${safeAttr}" alt="${safeAlt}" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='flex';}" /><div class="photo-placeholder" style="display:none;"><span>🧴</span>Vista previa<br/><small>${safeAlt}</small></div>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function loadItems() {
+      const baseCatalog = JSON.parse(JSON.stringify(EMBEDDED_PDF_FRAGRANCES));
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ITEMS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const byName = new Map();
+            baseCatalog.forEach((item) => byName.set(item.nombre.toUpperCase(), item));
+            parsed.forEach((item) => {
+              const key = (item.nombre || "").toUpperCase();
+              if (byName.has(key)) {
+                const existing = byName.get(key);
+                existing.disponible = Boolean(item.disponible);
+                if (item.foto) existing.foto = item.foto;
+                if (item.categoria) existing.categoria = item.categoria;
+                if (item.historia) existing.historia = item.historia;
+              } else {
+                baseCatalog.push(item);
+              }
+            });
+          }
+        }
+      } catch (e) {}
+      return baseCatalog;
+    }
+
+    let items = loadItems();
+    let selectedPerfume = localStorage.getItem(STORAGE_KEY_SELECTED) || "";
+    let isMasterUnlocked = false;
+    let activeCategory = "todas";
+    let adminStockFilter = "all";
+    let searchQuery = "";
+    let currentPage = 1;
+    const perPage = 24;
+
+    let zoomScale = 1;
+    let originX = 50;
+    let originY = 50;
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function getCalculatorUrlWithPerfume(name) {
+      if (!name) return CALCULATOR_URL;
+      const sep = CALCULATOR_URL.includes("?") ? "&" : "?";
+      return `${CALCULATOR_URL}${sep}fragancia=${encodeURIComponent(name)}`;
+    }
+
+    function updateSelectedUI() {
+      const display = document.getElementById("chosenPerfumeDisplay");
+      display.textContent = selectedPerfume || "Ninguna fragancia seleccionada todavía";
+      document.getElementById("topCalculatorLink").href = getCalculatorUrlWithPerfume(selectedPerfume);
+    }
+
+    function selectPerfume(name) {
+      selectedPerfume = name;
+      try {
+        localStorage.setItem(STORAGE_KEY_SELECTED, name);
+      } catch (e) {}
+      updateSelectedUI();
+      showToast(`Fragancia elegida: ${name}`);
+    }
+
+    async function shareCatalog() {
+      const targetUrl = window.location.href.startsWith("http")
+        ? `${window.location.origin}${window.location.pathname}`
+        : CATALOG_SHARE_URL;
+      const shareText = `Mira nuestro catálogo de fragancias disponibles: ${targetUrl}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Catálogo de Fragancias Disponibles",
+            text: "Consulta las fragancias disponibles y calcula tu presentación:",
+            url: targetUrl
+          });
+          return;
+        } catch (e) {}
+      }
+
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(targetUrl);
+          showToast("Enlace del catálogo copiado.");
+        } catch (e) {}
+      }
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function renderCategoryPills() {
+      const wrap = document.getElementById("categoryPills");
+      wrap.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (activeCategory === cat ? " active" : "");
+        btn.textContent = cat === "todas" ? "Todas las categorías" : cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          currentPage = 1;
+          renderCategoryPills();
+          renderCatalog();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function getFilteredItems() {
+      return items.filter((item) => {
+        if (!isMasterUnlocked) {
+          if (!item.disponible) return false;
+        } else {
+          if (adminStockFilter === "available" && !item.disponible) return false;
+          if (adminStockFilter === "reserved" && item.disponible) return false;
+        }
+
+        if (activeCategory !== "todas" && item.categoria !== activeCategory) {
+          return false;
+        }
+
+        if (searchQuery.trim() !== "") {
+          const q = searchQuery.toLowerCase();
+          const hay = `${item.nombre} ${item.categoria} ${item.historia || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function openLoupe(item) {
+      const modal = document.getElementById("loupeModal");
+      const img = document.getElementById("loupeImg");
+      const title = document.getElementById("loupeTitle");
+      title.textContent = `Lupa — ${item.nombre}`;
+      img.src = item.foto || "";
+      img.alt = item.nombre;
+      zoomScale = 1.6;
+      originX = 50;
+      originY = 50;
+      applyZoom();
+      modal.classList.add("open");
+    }
+
+    function applyZoom() {
+      const img = document.getElementById("loupeImg");
+      const label = document.getElementById("zoomLevelLabel");
+      img.style.transformOrigin = `${originX}% ${originY}%`;
+      img.style.transform = `scale(${zoomScale})`;
+      label.textContent = `Zoom: ${Math.round(zoomScale * 100)}%`;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const stats = document.getElementById("statsSummary");
+      const pagination = document.getElementById("paginationBar");
+
+      const availableCount = items.filter((x) => x.disponible).length;
+      const reservedCount = items.length - availableCount;
+      stats.textContent = isMasterUnlocked
+        ? `Modo Máster activo — Total: ${items.length} | Disponibles: ${availableCount} | En reserva: ${reservedCount}`
+        : `Fragancias disponibles: ${availableCount}`;
+
+      const filtered = getFilteredItems();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * perPage;
+      const pageItems = filtered.slice(start, start + perPage);
+
+      grid.innerHTML = "";
+      if (pageItems.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:28px; border-radius:16px; text-align:center; color:var(--ink-muted);">
+          No hay fragancias que coincidan con el filtro actual.
+        </div>`;
+      } else {
+        pageItems.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const photoHtml = renderSafeImage(item.foto, item.nombre);
+
+          const masterControlsHtml = isMasterUnlocked
+            ? `<div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border); display:flex; flex-direction:column; gap:8px;">
+                 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                   <span style="font-size:0.78rem; font-weight:700;">Estado:</span>
+                   <button type="button" class="btn btn-secondary toggle-avail-btn" data-id="${item.id}" style="padding:5px 10px; font-size:0.76rem;">
+                     ${item.disponible ? "Disponible (Cambiar a Reserva)" : "En Reserva (Activar)"}
+                   </button>
+                 </div>
+                 <input type="text" class="photo-url-input" data-id="${item.id}" value="${item.foto || ""}" placeholder="URL o ruta de foto..." style="padding:6px 8px; font-size:0.78rem; border:1px solid #d5cab8; border-radius:7px;" />
+                 <button type="button" class="btn btn-gold save-photo-btn" data-id="${item.id}" style="padding:5px 10px; font-size:0.74rem;">
+                   Guardar Foto
+                 </button>
+               </div>`
+            : "";
+
+          card.innerHTML = `
+            <div>
+              <div class="card-photo-box">
+                ${photoHtml}
+                <button type="button" class="loupe-btn open-loupe-btn" data-id="${item.id}">🔍 Lupa</button>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="cat-tag">${item.categoria}</span>
+                  <span class="avail-tag ${item.disponible ? "avail-yes" : "avail-no"}">
+                    ${item.disponible ? "Disponible" : "En reserva"}
+                  </span>
+                </div>
+                <h3 class="card-title">${item.nombre}</h3>
+                <p class="card-story">${item.historia || ""}</p>
+                ${masterControlsHtml}
+              </div>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="btn btn-whatsapp select-perfume-btn" data-name="${encodeURIComponent(item.nombre)}">
+                Elegir Fragancia
+              </button>
+              <a class="btn btn-gold" href="${getCalculatorUrlWithPerfume(item.nombre)}">
+                Calculadora
+              </a>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      grid.querySelectorAll(".select-perfume-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectPerfume(decodeURIComponent(btn.dataset.name));
+        });
+      });
+
+      grid.querySelectorAll(".open-loupe-btn, .card-photo-box img").forEach((el) => {
+        el.addEventListener("click", () => {
+          const cardEl = el.closest(".card");
+          const id = Number(el.dataset.id || cardEl.querySelector(".open-loupe-btn").dataset.id);
+          const found = items.find((x) => x.id === id);
+          if (found) openLoupe(found);
+        });
+      });
+
+      if (isMasterUnlocked) {
+        grid.querySelectorAll(".toggle-avail-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = Number(btn.dataset.id);
+            const target = items.find((x) => x.id === id);
+            if (target) {
+              target.disponible = !target.disponible;
+              saveItems();
+              renderCatalog();
+            }
+          });
+        });
+
+        grid.querySelectorAll(".save-photo-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = Number(btn.dataset.id);
+            const input = grid.querySelector(`.photo-url-input[data-id="${id}"]`);
+            const target = items.find((x) => x.id === id);
+            if (target && input) {
+              target.foto = input.value.trim();
+              saveItems();
+              renderCatalog();
+              showToast("Foto actualizada.");
+            }
+          });
+        });
+      }
+
+      pagination.innerHTML = "";
+      if (totalPages > 1) {
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "btn btn-secondary";
+        prevBtn.textContent = "Anterior";
+        prevBtn.disabled = currentPage === 1;
+        prevBtn.addEventListener("click", () => {
+          currentPage--;
+          renderCatalog();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        const pageLabel = document.createElement("span");
+        pageLabel.style.fontWeight = "700";
+        pageLabel.style.fontSize = "0.9rem";
+        pageLabel.textContent = `Página ${currentPage} de ${totalPages}`;
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn btn-secondary";
+        nextBtn.textContent = "Siguiente";
+        nextBtn.disabled = currentPage === totalPages;
+        nextBtn.addEventListener("click", () => {
+          currentPage++;
+          renderCatalog();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        pagination.appendChild(prevBtn);
+        pagination.appendChild(pageLabel);
+        pagination.appendChild(nextBtn);
+      }
+    }
+
+    function setMasterState(unlocked) {
+      isMasterUnlocked = unlocked;
+      document.getElementById("adminPanel").classList.toggle("hidden", !unlocked);
+      document.getElementById("adminFilterSelect").classList.toggle("hidden", !unlocked);
+      document.getElementById("masterAccessBtn").textContent = unlocked ? "Máster Abierto" : "Acceso Máster";
+      currentPage = 1;
+      renderCatalog();
+    }
+
+    document.getElementById("shareCatalogBtn").addEventListener("click", shareCatalog);
+    document.getElementById("shareMasterBtn").addEventListener("click", shareCatalog);
+
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    const secretTapZone = document.querySelector(".brand-block");
+    if (secretTapZone) {
+      secretTapZone.style.cursor = "pointer";
+      secretTapZone.style.userSelect = "none";
+      secretTapZone.addEventListener("click", () => {
+        secretTapCount += 1;
+        clearTimeout(secretTapTimer);
+        if (secretTapCount >= 5) {
+          secretTapCount = 0;
+          if (isMasterUnlocked) {
+            setMasterState(false);
+            showToast("Acceso Máster ocultado.");
+          } else {
+            document.getElementById("masterPassInput").value = "";
+            document.getElementById("masterAuthModal").classList.add("open");
+            setTimeout(() => document.getElementById("masterPassInput").focus(), 60);
+          }
+        } else {
+          secretTapTimer = setTimeout(() => {
+            secretTapCount = 0;
+          }, 1400);
+        }
+      });
+    }
+
+    document.getElementById("closeAuthBtn").addEventListener("click", () => {
+      document.getElementById("masterAuthModal").classList.remove("open");
+    });
+
+    document.getElementById("lockMasterBtn").addEventListener("click", () => {
+      setMasterState(false);
+      showToast("Acceso Máster cerrado.");
+    });
+
+    document.getElementById("saveMasterPassBtn").addEventListener("click", () => {
+      const inputEl = document.getElementById("changeMasterPassInput");
+      const val = (inputEl.value || "").trim();
+      if (!val) {
+        showToast("Escribe una nueva clave antes de guardar.");
+        return;
+      }
+      if (setNewMasterKey(val)) {
+        inputEl.value = "";
+        showToast("Clave Máster actualizada.");
+      }
+    });
+
+    document.getElementById("resetMasterPassBtn").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY_PASS);
+      } catch (e) {}
+      showToast("Clave restaurada a Fito 2026.");
+    });
+
+    document.getElementById("masterAuthForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pass = (document.getElementById("masterPassInput").value || "").trim();
+      const validKeys = getActiveMasterKeys();
+      if (validKeys.includes(pass)) {
+        document.getElementById("masterAuthModal").classList.remove("open");
+        setMasterState(true);
+        showToast("Acceso Máster concedido.");
+      } else {
+        showToast("Clave incorrecta.");
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      currentPage = 1;
+      renderCatalog();
+    });
+
+    document.getElementById("adminFilterSelect").addEventListener("change", (e) => {
+      adminStockFilter = e.target.value;
+      currentPage = 1;
+      renderCatalog();
+    });
+
+    document.getElementById("goCalcWithPerfumeBtn").addEventListener("click", () => {
+      window.location.href = getCalculatorUrlWithPerfume(selectedPerfume);
+    });
+
+    document.getElementById("sendOrderWhatsAppBtn").addEventListener("click", () => {
+      const msg = selectedPerfume
+        ? `Hola, deseo consultar la fragancia disponible: ${selectedPerfume}`
+        : "Hola, deseo consultar las fragancias disponibles.";
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("addPerfumeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("newName").value.trim();
+      if (!nameVal) return;
+      const catVal = document.getElementById("newCategory").value;
+      const availVal = document.getElementById("newAvailable").value === "true";
+      const photoVal = document.getElementById("newPhotoUrl").value.trim();
+      const histVal = document.getElementById("newHistory").value.trim() ||
+        `Fragancia ${nameVal} en la categoría ${catVal}.`;
+
+      const maxId = items.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0);
+      items.unshift({
+        id: maxId + 1,
+        nombre: nameVal,
+        categoria: catVal,
+        disponible: availVal,
+        foto: photoVal,
+        historia: histVal
+      });
+      saveItems();
+      e.target.reset();
+      currentPage = 1;
+      renderCatalog();
+      showToast("Perfume agregado al catálogo.");
+    });
+
+    document.getElementById("closeLoupeBtn").addEventListener("click", () => {
+      document.getElementById("loupeModal").classList.remove("open");
+    });
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      zoomScale = Math.min(4.5, Number((zoomScale + 0.4).toFixed(1)));
+      applyZoom();
+    });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      zoomScale = Math.max(1, Number((zoomScale - 0.4).toFixed(1)));
+      applyZoom();
+    });
+    document.getElementById("zoomResetBtn").addEventListener("click", () => {
+      zoomScale = 1;
+      originX = 50;
+      originY = 50;
+      applyZoom();
+    });
+
+    const loupeStage = document.getElementById("loupeStage");
+    loupeStage.addEventListener("mousemove", (e) => {
+      const rect = loupeStage.getBoundingClientRect();
+      originX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      originY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      applyZoom();
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY_SELECTED && e.newValue) {
+        selectedPerfume = e.newValue;
+        updateSelectedUI();
+      }
+      if (e.key === STORAGE_KEY_ITEMS && e.newValue) {
+        items = loadItems();
+        renderCatalog();
+      }
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const hashRaw = (window.location.hash || "").replace(/^#/, "");
+    const hashParams = new URLSearchParams(hashRaw.includes("=") ? hashRaw : "");
+    const incomingPerfume = urlParams.get("fragancia") || hashParams.get("fragancia");
+    if (incomingPerfume) {
+      selectPerfume(decodeURIComponent(incomingPerfume));
+    }
+
+    updateSelectedUI();
+    renderCategoryPills();
+    renderCatalog();
+  </script>
+</body>
+</html>
