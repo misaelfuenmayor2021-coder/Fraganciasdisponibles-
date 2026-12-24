@@ -3138,7 +3138,7 @@
       "id": 242,
       "nombre": "GUESS FEM/GUESS?/2006/FEM",
       "categoria": "damas",
-      "disponible": false,
+      "disponible": true,
       "salida": "Neroli, grosella y pétalos frescos",
       "corazon": "Peonía rosada, jazmín y orquídea",
       "fondo": "Sándalo, ámbar suave y almizcle",
@@ -6788,5 +6788,5 @@
       "imagenGrande": ""
     }
   ],
-  "actualizado": "2026-12-24T17:45:59.526Z"
+  "actualizado": "2026-12-24T17:47:59.649Z"
 }
