@@ -606,7 +606,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
         </div>
       </div>
 
-      <div class="fito-admin-tools"><button class="btn btn-gold" id="exportInventory" type="button">Exportar fragancias.json</button><button class="btn btn-secondary" id="importPhotos" type="button">Importar fotos por ID</button><input type="file" id="photosFile" accept=".json,application/json" hidden><button class="btn btn-secondary" id="templatePhotos" type="button">Plantilla de fotos</button><input id="fitoPhotoUpload" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden><div id="fitoPhotoReady" hidden style="flex-basis:100%;background:#f4f0e4;padding:12px;border-radius:10px;color:#243442"><p id="fitoPhotoInfo" role="status"></p><img id="fitoPhotoPreview" alt="Vista previa de la foto optimizada" style="max-width:120px;max-height:120px;object-fit:contain"><button id="fitoPhotoDownload" type="button" class="btn btn-gold">Descargar foto optimizada y asociar</button><a class="btn btn-secondary" href="https://github.com/misaelfuenmayor2021-coder/Fraganciasdisponibles-/upload/main/fotos/fragancias" target="_blank" rel="noopener">Subir fotografía a GitHub</a><button id="fitoPhotoCancel" class="btn btn-secondary" type="button">Cancelar</button><p>Sube la foto descargada a fotos/fragancias y después publica fragancias.json. Las fotos no se guardan dentro del JSON.</p></div><a class="btn btn-secondary" href="./admin-envases.html">Administrar envases</a><button class="btn btn-secondary" id="restoreDraft" type="button">Descartar borrador local</button><a class="btn btn-secondary" href="https://github.com/misaelfuenmayor2021-coder/Fraganciasdisponibles-/upload/main" target="_blank" rel="noopener">Abrir publicación en GitHub</a><p>Publica el JSON desde GitHub para que los cambios sean visibles a tus clientes. Las 520 referencias originales no tenían disponibilidad publicada.</p></div><form id="addPerfumeForm">
+      <div class="fito-admin-tools"><button class="btn btn-gold" id="exportInventory" type="button">1. Descargar fragancias.json</button><a class="btn btn-secondary" href="https://github.com/misaelfuenmayor2021-coder/Fraganciasdisponibles-/upload/main" target="_blank" rel="noopener">2. Publicar en GitHub</a><a class="btn btn-secondary" href="../Barrainteractivadeperfumes/?vista=master">Ver calculadora con mi borrador</a><p id="masterPublishState" role="status" style="flex-basis:100%;margin:5px 0;"></p><button class="btn btn-secondary" id="importPhotos" type="button">Importar fotos por ID</button><input type="file" id="photosFile" accept=".json,application/json" hidden><button class="btn btn-secondary" id="templatePhotos" type="button">Plantilla de fotos</button><input id="fitoPhotoUpload" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden><div id="fitoPhotoReady" hidden style="flex-basis:100%;background:#f4f0e4;padding:12px;border-radius:10px;color:#243442"><p id="fitoPhotoInfo" role="status"></p><img id="fitoPhotoPreview" alt="Vista previa de la foto optimizada" style="max-width:120px;max-height:120px;object-fit:contain"><button id="fitoPhotoDownload" type="button" class="btn btn-gold">Descargar foto optimizada y asociar</button><a class="btn btn-secondary" href="https://github.com/misaelfuenmayor2021-coder/Fraganciasdisponibles-/upload/main/fotos/fragancias" target="_blank" rel="noopener">Subir fotografía a GitHub</a><button id="fitoPhotoCancel" class="btn btn-secondary" type="button">Cancelar</button><p>Sube la foto descargada a fotos/fragancias y después publica fragancias.json. Las fotos no se guardan dentro del JSON.</p></div><a class="btn btn-secondary" href="./admin-envases.html">Administrar envases</a><button class="btn btn-secondary" id="restoreDraft" type="button">Descartar borrador local</button><a class="btn btn-secondary" href="https://github.com/misaelfuenmayor2021-coder/Fraganciasdisponibles-/upload/main" target="_blank" rel="noopener">Abrir publicación en GitHub</a><p>Publica el JSON desde GitHub para que los cambios sean visibles a tus clientes. Las 520 referencias originales no tenían disponibilidad publicada.</p></div><form id="addPerfumeForm">
         <div class="admin-grid-form">
           <div class="field-group">
             <label for="newName">Nombre del Perfume</label>
@@ -847,9 +847,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     }
 
     function getCalculatorUrlWithPerfume(name) {
-      if (!name) return CALCULATOR_URL;
-      const sep = CALCULATOR_URL.includes("?") ? "&" : "?";
-      const item=items.find(x=>normalizeKey(x.nombre)===normalizeKey(name));return `${CALCULATOR_URL}${sep}fragancia=${encodeURIComponent(name)}${item ? "&id="+encodeURIComponent(item.id) : ""}`;
+      const url=new URL(CALCULATOR_URL);if(isMasterUnlocked)url.searchParams.set("vista","master");if(name){url.searchParams.set("fragancia",name);const item=items.find(x=>normalizeKey(x.nombre)===normalizeKey(name));if(item)url.searchParams.set("id",item.id)}return url.href;
     }
 
     function updateSelectedUI() {
@@ -943,6 +941,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
       const activeFilterSummary = document.getElementById("activeFilterSummary");
 
       const availableCount = items.filter((x) => x.disponible).length;
+      if(isMasterUnlocked){const byId=new Map(publishedItems.map(x=>[String(x.id),x]));const pending=items.filter(x=>{const old=byId.get(String(x.id));return !old||old.disponible!==x.disponible||old.imagen!==x.imagen||old.imagenGrande!==x.imagenGrande||old.nombre!==x.nombre||old.categoria!==x.categoria||old.salida!==x.salida||old.corazon!==x.corazon||old.fondo!==x.fondo||old.historia!==x.historia||old.idealPara!==x.idealPara}).length;document.getElementById("masterPublishState").textContent=(inventoryConfirmed?`Publicado: ${publishedItems.filter(x=>x.disponible).length} disponibles · ${pending} referencias con cambios pendientes.`:"No se ha podido confirmar la versión publicada.")+(pending?" Publica el archivo para sincronizar con todos los clientes.":"");}
       const reservedCount = items.length - availableCount;
       stats.textContent = isMasterUnlocked
         ? `Modo Máster activo — Total: ${items.length} | Disponibles: ${availableCount} | No disponibles: ${reservedCount}`
@@ -1123,7 +1122,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
       document.getElementById("adminFilterSelect").classList.toggle("hidden", !unlocked);
       document.getElementById("masterAccessBtn").textContent = unlocked ? "Máster Abierto" : "Acceso Máster";
       currentPage = 1;
-      updateClearFiltersButton();
+      updateSelectedUI();updateClearFiltersButton();
       renderCatalog();
     }
 
