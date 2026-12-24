@@ -675,7 +675,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     <div id="paginationBar" class="pagination"></div>
   </main>
 
-  <aside id="masterStockBar" class="fito-master-stockbar hidden" aria-label="Visor de existencias Máster"><div class="fito-stock-counts" role="status"><span class="stock-green" id="masterAvailable">0 disponibles</span><span class="stock-red" id="masterReserved">0 no disponibles</span></div><div class="stock-last" id="masterStockLast" role="status">Cambios en borrador local · publica el JSON para tus clientes.</div><div class="fito-stock-actions"><button type="button" class="btn btn-secondary" id="masterViewToggle" aria-pressed="true">Vista detallada</button><button type="button" class="btn btn-secondary" id="masterSearchJump">Buscar / filtrar</button><a class="btn btn-gold" href="./admin-envases.html" target="_blank" rel="noopener">Frascos</a><button type="button" class="btn btn-secondary" id="masterQuickExport">Exportar</button></div></aside>
+  <aside id="masterStockBar" class="fito-master-stockbar hidden" aria-label="Visor de existencias Máster"><div class="fito-stock-counts" role="status"><span class="stock-green" id="masterAvailable">0 disponibles</span><span class="stock-red" id="masterReserved">0 no disponibles</span></div><div class="stock-last" id="masterStockLast" role="status">Cambios en borrador local · publica el JSON para tus clientes.</div><div class="fito-stock-actions"><button type="button" class="btn btn-secondary" id="masterViewToggle" aria-pressed="true">Vista detallada</button><button type="button" class="btn btn-secondary" id="masterSearchJump">Buscar / filtrar</button><a class="btn btn-gold" href="./admin-envases.html" target="_blank" rel="noopener">Frascos</a><button type="button" class="btn btn-secondary" id="masterQuickExport">Exportar fragancias</button><button type="button" class="btn btn-gold" id="masterBackupAll">Descargar inventario completo</button></div></aside>
   <div id="masterAuthModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="masterAuthTitle">
     <div class="modal-box">
       <div class="modal-top">
@@ -1129,6 +1129,21 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     function jumpStock(){document.getElementById("searchInput").scrollIntoView({block:"center"});document.getElementById("searchInput").focus({preventScroll:true})}
     document.getElementById("masterGoStock").onclick=jumpStock;
     document.getElementById("masterSearchJump").onclick=jumpStock;
+    function descargarInventarioCompleto(actualTipo,actualItems){
+  const keys={fragancias:"fito_catalogo_fragancias_v3",envases:"fito-envases-demo-v1"};
+  const backup={version:1,exportado:new Date().toISOString(),origen:"Master Fitocosmetica"};
+  function validRows(rows,tipo){return Array.isArray(rows)&&rows.length>0&&rows.every(x=>x&&x.id!==null&&x.id!==undefined&&typeof x.nombre==="string"&&typeof x.disponible==="boolean")&&new Set(rows.map(x=>String(x.id))).size===rows.length}
+  for(const tipo of Object.keys(keys)){let rows=null;if(actualTipo===tipo)rows=actualItems;else try{rows=JSON.parse(localStorage.getItem(keys[tipo])||"null")}catch{}if(validRows(rows,tipo))backup[tipo]=rows}
+  const kinds=Object.keys(keys).filter(k=>Array.isArray(backup[k]));
+  if(!kinds.length){alert("No hay borradores completos para descargar. No se borró ningún dato.");return}
+  const summary=kinds.map(k=>backup[k].filter(x=>x.disponible===true).length+" "+k+" disponibles de "+backup[k].length).join(" · ");
+  const missing=Object.keys(keys).filter(k=>!kinds.includes(k));
+  if(!confirm("Vas a descargar una copia sin modificar tu inventario: "+summary+(missing.length?"\nNo se encontró el borrador de "+missing.join(" y ")+". Descárgalo desde su Máster.":"")+"\nAdjunta el archivo a ChatGPT o úsalo como respaldo."))return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}));
+  const link=document.createElement("a");link.href=url;link.download="inventario-fitocosmetica.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
+    document.getElementById("masterBackupAll").onclick=()=>{if(isMasterUnlocked)descargarInventarioCompleto("fragancias",items)};
     document.getElementById("masterQuickExport").onclick=()=>document.getElementById("exportInventory").click();
     document.getElementById("masterViewToggle").onclick=()=>{compactMaster=!compactMaster;document.body.classList.toggle("compact-stock",compactMaster);const b=document.getElementById("masterViewToggle");b.textContent=compactMaster?"Vista detallada":"Vista rápida";b.setAttribute("aria-pressed",String(compactMaster))};
     document.getElementById("shareCatalogBtn").addEventListener("click", shareCatalog);
