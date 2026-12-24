@@ -335,7 +335,7 @@
       "id": "hombro-30ml",
       "nombre": "Hombro 30ml",
       "ml": 30,
-      "disponible": false,
+      "disponible": true,
       "imagen": "https://static.wixstatic.com/media/131c25_81d5fb780d3441c0b02b45fa234b7ca7~mv2.jpg/v1/fill/w_320,h_320,al_c,q_90/131c25_81d5fb780d3441c0b02b45fa234b7ca7~mv2.jpg",
       "fuente": "https://www.italianadefragancia.com/product.html?slug=hombro-30ml",
       "imagenReferencia": "https://static.wixstatic.com/media/131c25_81d5fb780d3441c0b02b45fa234b7ca7~mv2.jpg/v1/fill/w_800,h_800,al_c,q_90/131c25_81d5fb780d3441c0b02b45fa234b7ca7~mv2.jpg",
@@ -355,7 +355,7 @@
       "id": "roll-on-x12",
       "nombre": "Roll-on plástico 9 ml",
       "ml": 9,
-      "disponible": false,
+      "disponible": true,
       "imagen": "rollon-9ml-estudio.webp",
       "fuente": null,
       "fotoOrigen": "Imagen referencial de estudio basada en el envase real de Fitocosmética",
@@ -566,7 +566,7 @@
       "id": "singler-color-30ml",
       "nombre": "Singler Color 30ml",
       "ml": 30,
-      "disponible": false,
+      "disponible": true,
       "imagen": "https://static.wixstatic.com/media/131c25_571138d9b8df4695ba951131b4fb4d69~mv2.png/v1/fill/w_320,h_320,al_c,q_90/131c25_571138d9b8df4695ba951131b4fb4d69~mv2.png",
       "fuente": "https://www.italianadefragancia.com/product.html?slug=singler-color-30ml",
       "imagenReferencia": "https://static.wixstatic.com/media/131c25_571138d9b8df4695ba951131b4fb4d69~mv2.png/v1/fill/w_800,h_800,al_c,q_90/131c25_571138d9b8df4695ba951131b4fb4d69~mv2.png",
@@ -586,7 +586,7 @@
       "id": "california-30ml",
       "nombre": "California 30ml",
       "ml": 30,
-      "disponible": false,
+      "disponible": true,
       "imagen": "https://static.wixstatic.com/media/131c25_b6ea5272685141eeaaa136c8c046011a~mv2.png/v1/fill/w_320,h_320,al_c,q_90/131c25_b6ea5272685141eeaaa136c8c046011a~mv2.png",
       "fuente": "https://www.italianadefragancia.com/product.html?slug=california-30ml",
       "imagenReferencia": "https://static.wixstatic.com/media/131c25_b6ea5272685141eeaaa136c8c046011a~mv2.png/v1/fill/w_800,h_800,al_c,q_90/131c25_b6ea5272685141eeaaa136c8c046011a~mv2.png",
@@ -646,11 +646,12 @@
       "id": "spray-plastico-3ml",
       "nombre": "Spray plástico 3 ml",
       "ml": 3,
-      "disponible": false,
+      "disponible": true,
       "imagen": "spray-3ml.webp",
       "fuente": null,
       "fotoOrigen": "Imagen referencial de estudio basada en el envase real de Fitocosmética",
       "imagenGrande": ""
     }
-  ]
+  ],
+  "actualizado": "2026-12-24T17:50:34.265Z"
 }
