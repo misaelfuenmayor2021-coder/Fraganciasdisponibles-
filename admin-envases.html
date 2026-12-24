@@ -8,7 +8,7 @@ const base=[];
 let storageOK=true, items=[], mode='admin', cap='all', chosen=null, lastChange='';
 
 const $=id=>document.getElementById(id);
-function apply(saved){const map=new Map(saved.filter(x=>x&&typeof x.id==='string').map(x=>[x.id,x]));items=base.map(x=>{const s=map.get(x.id);return {...x,disponible:s? s.disponible===true : x.disponible===true,imagen:s&&typeof s.imagen==='string'?s.imagen:x.imagen,ml:s&&Object.hasOwn(s,'ml')&&((s.ml===null&&x.id!=='roll-on-x12')||(Number.isFinite(s.ml)&&s.ml>0&&s.ml<=1000))?s.ml:x.ml}})}
+function apply(saved){const map=new Map(saved.filter(x=>x&&typeof x.id==='string').map(x=>[x.id,x]));items=base.map(x=>{const s=map.get(x.id);return {...x,disponible:s? s.disponible===true : x.disponible===true,imagen:s&&typeof s.imagen==='string'&&!((x.id==='spray-plastico-3ml'&&!s.imagen)||(x.id==='roll-on-x12'&&s.imagen==='rollon-9ml.webp'))?s.imagen:x.imagen,ml:s&&Object.hasOwn(s,'ml')&&((s.ml===null&&x.id!=='roll-on-x12')||(Number.isFinite(s.ml)&&s.ml>0&&s.ml<=1000))?s.ml:x.ml}})}
 function save(){try{localStorage.setItem('fito-envases-demo-v1',JSON.stringify(items));storageOK=true;return true}catch(e){storageOK=false;$('notice').textContent='Este navegador no permite guardar localmente. Exporta JSON antes de cerrar.';return false}}
 function create(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 function filterButtons(){const values=['all',...new Set([3,9,20,25,30,50,80,100,...items.map(x=>x.ml).filter(x=>x!==null)].sort((a,b)=>a-b)),'unknown'];$('filters').replaceChildren(...values.map(v=>{const el=create('button',cap===v?'active':'',v==='all'?'Todos':v==='unknown'?'Por confirmar':v+' ml');el.onclick=()=>{cap=v;render()};return el}))}
