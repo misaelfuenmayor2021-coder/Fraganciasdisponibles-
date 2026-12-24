@@ -1,0 +1,60 @@
+/* Identidad visual compartida. Solo dos fotografías WebP y movimiento CSS. */
+:root{--cine-ink:#101d29;--cine-deep:#0b171c;--cine-cream:#fff8e9;--cine-gold:#e6c58b;--cine-muted:#c2d1cd;--cine-line:rgba(224,191,130,.33);--cine-green:#75d5b1}
+.fito-cinecatalog,.fito-cinecalc{background:radial-gradient(ellipse at 90% 3%,#28493e 0%,#12272e 31%,#101c29 73%)!important;min-height:100vh}
+.fito-cinecatalog .container{max-width:1320px}
+.fito-cinecatalog .topbar{background:#0d1d25!important;border-bottom:1px solid var(--cine-line);box-shadow:0 8px 26px #0005}
+.fito-cinecatalog .brand-block h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:.02em}
+.fito-cinecatalog .brand-block p{color:var(--cine-muted)}
+.fito-cinecatalog .results-meta-row{color:#d6e3de}
+.fito-cine-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:350px;background:var(--cine-deep);color:var(--cine-cream);border:1px solid var(--cine-line);border-radius:24px;margin:0 0 20px;box-shadow:0 20px 55px #0410156e}
+.fito-cine-hero::before{content:"";position:absolute;inset:0;z-index:-3;background-image:var(--scene);background-position:center;background-size:cover;background-repeat:no-repeat;transform:scale(1.01);animation:cineBreath 12s ease-in-out infinite alternate}
+.fito-cine-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,19,27,.97) 0%,rgba(9,23,30,.89) 27%,rgba(9,23,30,.37) 58%,transparent 100%);pointer-events:none}
+.fito-cine-hero.catalog-scene{--scene:url('./fito-naturaleza.webp')}
+.fito-cine-hero.calc-scene{--scene:url('./fito-cine.webp')}
+.fito-cine-glint{position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.24;background:linear-gradient(115deg,transparent 35%,#f9d99a36 51%,transparent 66%);background-size:250% 100%;animation:cineGlint 8s ease-in-out 2}
+.fito-cine-copy{padding:clamp(22px,4.8vw,60px);width:min(68%,660px);min-width:0;animation:cineEntrance .6s ease-out both}
+.fito-cine-kicker{color:var(--cine-gold);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:650;margin:0 0 10px}
+.fito-cine-copy h2{font:400 clamp(2.1rem,4.2vw,4.3rem)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.035em;color:var(--cine-cream);margin:0 0 15px;overflow-wrap:break-word}
+.fito-cine-copy p{font-size:clamp(.92rem,1.4vw,1.1rem);line-height:1.6;max-width:44ch;color:var(--cine-muted);margin:0 0 20px}
+.fito-cine-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fito-cine-action{background:linear-gradient(110deg,#ead0a0,#ba9051);color:#12252a!important;text-decoration:none;font:700 .95rem system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border-radius:12px;border:1px solid #f4d5a3;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.fito-cine-secondary{background:#10252dbd;color:#fff8e9!important;border:1px solid var(--cine-line)}
+.fito-cine-action:hover{transform:translateY(-2px);box-shadow:0 7px 20px #e4bb6940}
+.fito-motion-button{position:absolute;bottom:12px;right:12px;min-height:36px;padding:7px 10px;color:#fff9ec;background:#10232ce8;border:1px solid var(--cine-line);border-radius:999px;font:600 11px system-ui;cursor:pointer}
+.fito-cine-page-img{position:absolute;right:8%;top:10%;height:75%;width:28%;object-fit:contain;background:#f3efe7e8;border-radius:24px;border:1px solid #d7b477;box-shadow:0 14px 45px #0008;z-index:0}
+.fito-cine-page-img[hidden]{display:none}
+.fito-cine-note{display:inline-block;margin:0 0 16px!important;border-radius:12px;border:1px solid var(--cine-line);background:#0c1c26d9;padding:8px 13px;color:var(--cine-gold)!important;font-size:.85rem!important}
+.fito-cine-note[hidden]{display:none}
+.fito-cinecatalog .card{background:#fffdf8;box-shadow:0 8px 24px #060d1933;border-color:#dad8cb;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.fito-cinecatalog .card:hover{transform:translateY(-4px);box-shadow:0 15px 32px #0005}
+.fito-cinecatalog .card.is-selected{outline:2px solid #85dcb2;outline-offset:1px}
+.fito-cinecatalog .fito-fragrance-photo{aspect-ratio:4/3;background:radial-gradient(ellipse at 60% 10%,#395a4d 0%,#142b35 65%);border-bottom:1px solid #d5c4a2}
+.fito-cinecatalog .fito-fragrance-photo img{object-fit:contain;background:#f8f6f0;transition:transform .4s ease}
+.fito-cinecatalog .fito-fragrance-photo:hover img{transform:scale(1.035)}
+.fito-cinecatalog .selected-bar,.fito-cinecatalog .status-banner,.fito-cinecatalog .controls-panel{box-shadow:0 9px 24px #0002;border-radius:18px}
+.fito-cinecatalog .search-input{min-height:46px}
+.fito-cinecatalog .pill.active{background:#103d34;border-color:#103d34;color:#fff}
+.fito-cinecalc .container{background:#10232de8;border:1px solid var(--cine-line);border-radius:24px}
+.fito-cinecalc .anchored-bar{background:linear-gradient(90deg,#0c1c27,#17382f)!important;border-bottom:1px solid var(--cine-line)!important}
+.fito-cinecalc .perfume-bridge-banner{border-radius:18px}
+.fito-cinecalc .config-card:not(.is-70-theme){background:linear-gradient(145deg,#162f38,#132637)!important;border-color:#597369!important}
+.fito-cinecalc .bottle-choice-btn{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.fito-cinecalc .bottle-choice-btn:hover{transform:translateY(-2px);box-shadow:0 5px 20px #0004}
+.fito-cinecalc .fito-model{transition:transform .2s ease,outline-color .2s ease,background .2s ease;border-color:#9d885e}
+.fito-cinecalc .fito-model:hover{transform:translateY(-3px)}
+.fito-cinecalc .fito-model img{height:130px;object-fit:contain}
+.fito-cinecalc .fito-model.chosen{background:#244f40;outline-color:#d9bc80}
+.fito-cinecalc .config-card.is-70-theme{animation:flash70Pulse 1.8s ease-in-out 2!important}
+.fito-cinecalc.fito-recommended .fito-cine-hero{border-color:#e6c58b;box-shadow:0 12px 38px #e6c58b35}
+.fito-cinecalc.fito-recommended .fito-cine-note{background:#f4dbab;color:#18282c!important}
+.fito-cine-hero a:focus-visible,.fito-cine-hero button:focus-visible{outline:3px solid #e6c58b;outline-offset:3px}
+.fito-motion-off .fito-cine-hero::before,.fito-motion-off .fito-cine-glint,.fito-motion-off .fito-cine-copy,.fito-motion-off .config-card,.fito-motion-off .config-card::after{animation:none!important}
+.fito-motion-off .card,.fito-motion-off .fito-model,.fito-motion-off .fito-cine-action,.fito-motion-off .fito-fragrance-photo img{transition:none!important;transform:none!important}
+@keyframes cineBreath{from{transform:scale(1.01)}to{transform:scale(1.045) translateX(-.5%)}}
+@keyframes cineGlint{0%{background-position:160% 0}100%{background-position:-130% 0}}
+@keyframes cineEntrance{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1300px){.fito-tv .fito-cine-hero{min-height:470px}.fito-tv .fito-cine-hero h2{font-size:5rem}}
+@media(max-width:640px){.fito-cine-hero{min-height:350px;align-items:flex-end;border-radius:18px}.fito-cine-hero::before{background-position:70% top;background-size:auto 90%;background-color:#0c1d26}.fito-cine-hero::after{background:linear-gradient(0deg,#0b1c24 0%,#0b1c24f2 33%,#0b1c2495 59%,#0b1c2410 100%)}.fito-cine-copy{width:100%;padding:112px 17px 53px}.fito-cine-copy h2{font-size:2.3rem;max-width:15ch}.fito-cine-copy p{margin-bottom:12px;max-width:42ch}.fito-cine-actions{gap:8px}.fito-cine-action{min-height:44px;font-size:.85rem;padding:9px 13px}.fito-cine-page-img{width:106px;height:106px;right:16px;top:12px;border-radius:14px}.fito-motion-button{bottom:10px;right:10px}.fito-cinecatalog .container{padding:12px 10px 45px}.fito-cinecalc .container{padding:10px 8px}.fito-cinecatalog .card:hover,.fito-cinecalc .fito-model:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.fito-cine-hero::before,.fito-cine-glint,.fito-cine-copy,.fito-cinecalc .config-card,.fito-cinecalc .config-card::after{animation:none!important}.fito-cinecatalog .card,.fito-cinecalc .fito-model,.fito-cine-action,.fito-fragrance-photo img{transition:none!important;transform:none!important}}
+
+.fito-cinecalc.fito-recommended{background:radial-gradient(ellipse at top,#5d492e 0%,#1e352e 35%,#10232b 75%)!important}.fito-cinecalc .fito-model:disabled{opacity:1;cursor:default;border-style:dashed;transform:none}.fito-note-caption{font-size:.76rem;color:#4e665b;font-weight:650;margin:0 0 6px}.fito-cinecatalog .avail-no{background:#f5ebd9;color:#724b17}
