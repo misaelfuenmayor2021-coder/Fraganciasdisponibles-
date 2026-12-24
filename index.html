@@ -692,6 +692,8 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
         </div>
         <button class="btn btn-gold" type="submit" style="width:100%; justify-content:center;">Entrar al Panel Máster</button>
       </form>
+      <button id="recoverMasterPassBtn" class="btn btn-secondary" type="button" style="width:100%; margin-top:10px; justify-content:center;">Restablecer clave local</button>
+      <p id="masterRecoveryMsg" role="status" style="font-size:0.8rem; color:var(--ink-muted); margin-top:8px;">Si olvidaste la clave, puedes restablecer solo el bloqueo de este navegador. Tus borradores y el inventario de GitHub se conservan.</p>
     </div>
   </div>
 
@@ -1174,6 +1176,21 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     document.getElementById("resetMasterPassBtn").addEventListener("click", () => {
       try { localStorage.removeItem(STORAGE_KEY_PASS); } catch (e) {}
       showToast("Bloqueo local eliminado.");
+    });
+
+    document.getElementById("recoverMasterPassBtn").addEventListener("click", () => {
+      if (!window.confirm("¿Restablecer la clave local de este navegador? Se conservarán tus borradores e inventario. Luego podrás registrar una clave de al menos 6 caracteres.")) return;
+      const message = document.getElementById("masterRecoveryMsg");
+      try {
+        localStorage.removeItem(STORAGE_KEY_PASS);
+        const input = document.getElementById("masterPassInput");
+        input.value = "";
+        input.placeholder = "Escribe tu nueva clave (mín. 6 caracteres)";
+        message.textContent = "Clave anterior eliminada. Escribe tu clave habitual o una nueva de al menos 6 caracteres y pulsa Entrar. Solo se guarda en este navegador.";
+        input.focus();
+      } catch (e) {
+        message.textContent = "No se pudo restablecer la clave. Verifica los permisos de almacenamiento de tu navegador.";
+      }
     });
 
     document.getElementById("masterAuthForm").addEventListener("submit", (e) => {
