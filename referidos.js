@@ -1,0 +1,18 @@
+/* Fitocosmética: código de referencia, no autorización de pago. */
+(()=>{"use strict";
+const ROOT="https://misaelfuenmayor2021-coder.github.io/", CATALOG=ROOT+"Fraganciasdisponibles-/", KEY="fito_ref_v1", PAT=/^FITO-[A-Z0-9]{6,16}$/;
+let code="",state="none",generation=0;
+try{const q=new URL(location.href).searchParams;code=String(q.has("ref")?q.get("ref"):sessionStorage.getItem(KEY)||"").trim().toUpperCase();if(!PAT.test(code))code="";if(code)sessionStorage.setItem(KEY,code);else sessionStorage.removeItem(KEY)}catch{}
+state=code?"pending":"none";
+const paths=["/Fraganciasdisponibles-/","/Fraganciasdisponibles-/index.html","/Barrainteractivadeperfumes/","/Barrainteractivadeperfumes/index.html"];
+function candidate(){return code&&state!=="invalid"?code:""}
+function url(value){try{const u=new URL(value,location.href);if(u.origin===new URL(ROOT).origin&&paths.includes(u.pathname)&&u.searchParams.get("vista")!=="master"){if(candidate())u.searchParams.set("ref",candidate());else u.searchParams.delete("ref");}return u.href}catch{return value}}
+function share(value){const u=new URL(value,location.href);u.searchParams.delete("vista");u.searchParams.delete("ref");return url(u.href)}
+function message(value,detal,mayor){if(!candidate())return value;let suffix="\n\n• Código de promotor: "+candidate()+(state==="active"?"":" (por verificar)");if(Number.isFinite(detal)&&Number.isFinite(mayor))suffix+="\n• Productos al detal: $"+detal.toFixed(2)+"\n• Productos al mayor: $"+mayor.toFixed(2);return value+suffix}
+function decorate(){document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute("href");if(!h||h.startsWith("#"))return;try{const u=new URL(h,location.href);if(u.origin===location.origin&&paths.includes(u.pathname)&&u.searchParams.get("vista")!=="master"){const target=url(u.href);if(target!==u.href)a.href=target}}catch{}});const badge=document.getElementById("fitoRefStatus");if(badge){badge.hidden=!candidate()&&state!=="invalid";badge.textContent=state==="invalid"?"El código de promotor no está activo. Puedes comprar normalmente.":state==="active"?"Compra referida · "+code:"Código de promotor · "+code+" · por verificar";}}
+async function refresh(){if(!code)return;const current=++generation;try{const r=await fetch(CATALOG+"promotores.json?v="+Math.floor(Date.now()/60000),{cache:"no-store"});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.codigos))throw Error();if(current!==generation)return;state=data.codigos.some(x=>x.codigo===code&&x.activo===true)?"active":"invalid"}catch{if(current!==generation)return;state="pending"}decorate();document.dispatchEvent(new CustomEvent("fito-ref-change"))}
+window.FitoReferidos={url,share,message,refresh,code:()=>candidate(),status:()=>state};
+document.addEventListener("DOMContentLoaded",()=>{decorate();refresh()});
+document.addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(a&&!a.getAttribute("href").startsWith("#")){try{const u=new URL(a.href);if(u.origin==="https://wa.me"&&u.pathname==="/584123184756"&&(!u.searchParams.has("text")||a.dataset.fitoRefBare==="1")){a.dataset.fitoRefBare="1";if(candidate())u.searchParams.set("text",message("¡Hola! Quiero consultar productos de Fitocosmética."));else u.searchParams.delete("text");a.href=u.href;return;}if(u.origin===location.origin&&paths.includes(u.pathname)&&u.searchParams.get("vista")!=="master")a.href=url(u.href)}catch{}}},true);
+window.addEventListener("focus",refresh);
+})();

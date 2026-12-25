@@ -563,6 +563,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
         <div class="fito-cine-actions"><a class="fito-cine-action" href="#searchInput" onclick="document.getElementById('searchInput').focus()">Explorar fragancias</a><a class="fito-cine-action fito-cine-secondary" href="../Barrainteractivadeperfumes/">Crear mi perfume</a></div>
       </div><button type="button" class="fito-motion-button" aria-pressed="false">Pausar movimiento</button>
     </section>
+<section style="margin:14px 0;padding:16px;border:1px solid #bb9b5c;border-radius:15px;background:#122e28;color:#fff6de"><strong style="color:#f2d38d;font-size:1.12rem">Gana con nosotros</strong><p style="margin:7px 0">Comparte tu enlace personalizado: 10% al detal y 5% al mayor por ventas pagadas de productos, sin envío. Sin inversión.</p><a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/584123184756?text=Hola%2C%20quiero%20solicitar%20mi%20c%C3%B3digo%20de%20promotor%20Fitocosm%C3%A9tica.">Quiero ser promotor</a></section><p id="fitoRefStatus" hidden role="status" style="margin:12px 0;padding:10px;border-radius:9px;background:#dff4e6;color:#174b33;font-weight:bold"></p>
     <div class="status-banner"><p id="fitoSync" role="status">Consultando inventario…</p>
       <div id="statsSummary" style="font-size: 0.88rem; font-weight: 700; color: var(--ink-dark);"></div>
       <div class="client-tip">
@@ -583,7 +584,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     </div>
 
     <section id="adminPanel" class="admin-panel hidden">
-      <nav class="master-nav" aria-label="Menú Máster"><button class="btn btn-gold" type="button" id="masterGoStock">🌿 Gestionar fragancias</button><a class="btn btn-secondary" href="./admin-envases.html" target="_blank" rel="noopener">🧴 Máster de frascos · todos los modelos</a></nav>
+      <nav class="master-nav" aria-label="Menú Máster"><button class="btn btn-gold" type="button" id="masterGoStock">🌿 Gestionar fragancias</button><a class="btn btn-secondary" href="./admin-envases.html" target="_blank" rel="noopener">🧴 Máster de frascos · todos los modelos</a><a class="btn btn-secondary" href="./admin-promotores.html" target="_blank" rel="noopener">Máster de promotores</a></nav>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
         <div>
           <h2 style="font-size:1.12rem;">Panel Máster — Gestión de Fragancias, Reserva y Nuevos Ingresos</h2>
@@ -703,7 +704,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
 
   <div id="toastMsg" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./inventario-publicar.js"></script>
+  <script src="./referidos.js"></script><script src="./inventario-publicar.js"></script>
   <script>
     const CALCULATOR_URL = new URL("../Barrainteractivadeperfumes/",location.href).href;
     const CATALOG_SHARE_URL = new URL("./",location.href).href;
@@ -853,7 +854,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     }
 
     function getCalculatorUrlWithPerfume(name) {
-      const url=new URL(CALCULATOR_URL);if(isMasterUnlocked)url.searchParams.set("vista","master");if(name&&!isMasterUnlocked&&(!inventoryConfirmed||!items.some(x=>x.disponible===true&&normalizeKey(x.nombre)===normalizeKey(name))))name="";if(name){url.searchParams.set("fragancia",name);const item=items.find(x=>normalizeKey(x.nombre)===normalizeKey(name));if(item)url.searchParams.set("id",item.id)}return url.href;
+      const url=new URL(CALCULATOR_URL);if(isMasterUnlocked)url.searchParams.set("vista","master");if(name&&!isMasterUnlocked&&(!inventoryConfirmed||!items.some(x=>x.disponible===true&&normalizeKey(x.nombre)===normalizeKey(name))))name="";if(name){url.searchParams.set("fragancia",name);const item=items.find(x=>normalizeKey(x.nombre)===normalizeKey(name));if(item)url.searchParams.set("id",item.id)}return window.FitoReferidos?.url(url.href)||url.href;
     }
 
     function updateSelectedUI() {
@@ -880,9 +881,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     }
 
     async function shareCatalog() {
-      const targetUrl = window.location.href.startsWith("http")
-        ? `${window.location.origin}${window.location.pathname}`
-        : CATALOG_SHARE_URL;
+      const targetUrl = window.FitoReferidos?.share(CATALOG_SHARE_URL)||CATALOG_SHARE_URL;
       const shareText = `Mira nuestro catálogo de fragancias disponibles: ${targetUrl}`;
       if (navigator.share) {
         try {
@@ -1270,7 +1269,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
       const msg = allowed
         ? `Hola, deseo consultar la fragancia disponible: ${selectedPerfume}`
         : "Hola, deseo consultar las fragancias disponibles.";
-      window.open(`https://wa.me/584123184756?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      window.open(`https://wa.me/584123184756?text=${encodeURIComponent(window.FitoReferidos?.message(msg)||msg)}`, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("addPerfumeForm").addEventListener("submit", (e) => {
