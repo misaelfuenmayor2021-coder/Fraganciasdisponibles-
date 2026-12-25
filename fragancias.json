@@ -128,8 +128,8 @@
       "fondo": "Sándalo, ámbar suave y almizcle",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a 212 VIP FEM de la línea/casa CAROLINA HERRERA (referencia 2010), construida sobre una apertura neroli, grosella y pétalos frescos, un cuerpo de peonía rosada, jazmín y orquídea y un cierre de sándalo, ámbar suave y almizcle.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/10.webp",
+      "imagenGrande": "fotos/fragancias/10.webp"
     },
     {
       "id": 11,
@@ -180,8 +180,8 @@
       "fondo": "Almizcle, cedro y pachulí suave",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a 212 VIP MEN de la línea/casa CAROLINA HERRERA (referencia 2011), construida sobre una apertura limón siciliano, neroli y petitgrain, un cuerpo de geranio, nuez moscada y notas herbales y un cierre de almizcle, cedro y pachulí suave.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/14.webp",
+      "imagenGrande": "fotos/fragancias/14.webp"
     },
     {
       "id": 15,
@@ -206,8 +206,8 @@
       "fondo": "Almizcle, sándalo, vainilla y cedro",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a 212 VIP ROSE FEM de la línea/casa CAROLINA HERRERA (referencia 2014), construida sobre una apertura mandarina, pera y brotes florales suaves, un cuerpo de jazmín sambac, rosa y peonía y un cierre de almizcle, sándalo, vainilla y cedro.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/16.webp",
+      "imagenGrande": "fotos/fragancias/16.webp"
     },
     {
       "id": 17,
@@ -395,14 +395,14 @@
       "id": 31,
       "nombre": "9PM/AFNAN/2020/ΜΕΝ",
       "categoria": "perfumes árabes",
-      "disponible": false,
+      "disponible": true,
       "salida": "Azafrán, pimienta y notas especiadas",
       "corazon": "Oud, especias orientales y flores intensas",
       "fondo": "Oud, haba tonka, ámbar y almizcle",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a 9PM de la línea/casa AFNAN (referencia 2020), construida sobre una apertura azafrán, pimienta y notas especiadas, un cuerpo de oud, especias orientales y flores intensas y un cierre de oud, haba tonka, ámbar y almizcle.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/31.webp",
+      "imagenGrande": "fotos/fragancias/31.webp"
     },
     {
       "id": 32,
@@ -648,8 +648,8 @@
       "fondo": "Sándalo, ámbar suave y almizcle",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a AMOR AMOR FEM de la línea/casa CACHAREL (referencia 2003), construida sobre una apertura neroli, grosella y pétalos frescos, un cuerpo de peonía rosada, jazmín y orquídea y un cierre de sándalo, ámbar suave y almizcle.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/50.webp",
+      "imagenGrande": "fotos/fragancias/50.webp"
     },
     {
       "id": 51,
@@ -765,8 +765,8 @@
       "fondo": "Oud, haba tonka, ámbar y almizcle",
       "historia": "Propuesta olfativa de perfil de autor, con carácter distintivo y buena fijación asociada a ARABIANS TONKA de la línea/casa MONTALE (referencia 2019), construida sobre una apertura miel, canela y especias orientales, un cuerpo de oud, especias orientales y flores intensas y un cierre de oud, haba tonka, ámbar y almizcle.",
       "idealPara": "Recomendada para ocasiones especiales, citas, tardes, noches y momentos donde buscas destacar.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/59.webp",
+      "imagenGrande": "fotos/fragancias/59.webp"
     },
     {
       "id": 60,
@@ -869,8 +869,8 @@
       "fondo": "Oud, haba tonka, ámbar y almizcle",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a ASAD ZANZIBAR de la línea/casa LATTAFA, construida sobre una apertura azafrán, pimienta y notas especiadas, un cuerpo de oud, especias orientales y flores intensas y un cierre de oud, haba tonka, ámbar y almizcle.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/67.webp",
+      "imagenGrande": "fotos/fragancias/67.webp"
     },
     {
       "id": 68,
@@ -947,8 +947,8 @@
       "fondo": "Ámbar gris, vainilla, sándalo y madera de oud",
       "historia": "Propuesta olfativa de perfil de autor, con carácter distintivo y buena fijación asociada a BACCARAT ROUGE 540 de la línea/casa FRANCIS KURKDJIAN (referencia 2016), construida sobre una apertura mandarina luminosa, toronja y bergamota, un cuerpo de ámbar, resinas, rosa y especias y un cierre de ámbar gris, vainilla, sándalo y madera de oud.",
       "idealPara": "Recomendada para ocasiones especiales, citas, tardes, noches y momentos donde buscas destacar.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/73.webp",
+      "imagenGrande": "fotos/fragancias/73.webp"
     },
     {
       "id": 74,
@@ -960,8 +960,8 @@
       "fondo": "Almizcle, cedro y pachulí suave",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a BAD BOY MEN de la línea/casa CAROLINA HERRERA (referencia 2019), construida sobre una apertura limón siciliano, neroli y petitgrain, un cuerpo de geranio, nuez moscada y notas herbales y un cierre de almizcle, cedro y pachulí suave.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/74.webp",
+      "imagenGrande": "fotos/fragancias/74.webp"
     },
     {
       "id": 75,
@@ -1006,14 +1006,14 @@
       "id": 78,
       "nombre": "BAHARARA KING/BHARARA/MAS",
       "categoria": "perfumes árabes",
-      "disponible": false,
+      "disponible": true,
       "salida": "Oud suave, rosa especiada y ámbar",
       "corazon": "Incienso, maderas cálidas y cuero",
       "fondo": "Incienso, cuero, ámbar y maderas profundas",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a BAHARARA KING de la línea/casa BHARARA, construida sobre una apertura oud suave, rosa especiada y ámbar, un cuerpo de incienso, maderas cálidas y cuero y un cierre de incienso, cuero, ámbar y maderas profundas.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/78.webp",
+      "imagenGrande": "fotos/fragancias/78.webp"
     },
     {
       "id": 79,
@@ -1246,8 +1246,8 @@
       "fondo": "Cedro, almizcle blanco y musgo de roble",
       "historia": "Propuesta olfativa de perfil fresco, limpio y dinámico asociada a BLUE SEDUCTION de la línea/casa ANTONIO BANDERAS (referencia 2007), construida sobre una apertura bergamota fresca, limón y cáscara de naranja, un cuerpo de lavanda aromática, romero y geranio y un cierre de cedro, almizcle blanco y musgo de roble.",
       "idealPara": "Recomendada para uso diario, clima cálido, jornadas de trabajo, deporte y salidas de día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/96.webp",
+      "imagenGrande": "fotos/fragancias/96.webp"
     },
     {
       "id": 97,
@@ -1272,8 +1272,8 @@
       "fondo": "Sándalo, ámbar suave y almizcle",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a BOMBA CH, construida sobre una apertura neroli, grosella y pétalos frescos, un cuerpo de peonía rosada, jazmín y orquídea y un cierre de sándalo, ámbar suave y almizcle.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/98.webp",
+      "imagenGrande": "fotos/fragancias/98.webp"
     },
     {
       "id": 99,
@@ -1298,8 +1298,8 @@
       "fondo": "Vainilla, praliné, haba tonka y almizcle",
       "historia": "Propuesta olfativa de perfil femenino, dulce y envolvente asociada a BONBON de la línea/casa VIKTOR & ROLF (referencia 2014), construida sobre una apertura pera jugosa, manzana verde y grosella negra, un cuerpo de caramelo, jazmín y flor de azahar y un cierre de vainilla, praliné, haba tonka y almizcle.",
       "idealPara": "Recomendada para tardes, salidas, encuentros especiales y climas frescos o templados.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/100.webp",
+      "imagenGrande": "fotos/fragancias/100.webp"
     },
     {
       "id": 101,
@@ -1363,8 +1363,8 @@
       "fondo": "Vainilla, tabaco suave, cedro y ámbar",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a BOSS BOTTLED UNLIMITED MEN de la línea/casa HUGO BOSS (referencia 2014), construida sobre una apertura canela cálida, nuez moscada y manzana, un cuerpo de cuero suave, iris y especias cálidas y un cierre de vainilla, tabaco suave, cedro y ámbar.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/105.webp",
+      "imagenGrande": "fotos/fragancias/105.webp"
     },
     {
       "id": 106,
@@ -1545,8 +1545,8 @@
       "fondo": "Vainilla, almizcle y maderas claras",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a CAN CAN FEM de la línea/casa PARIS HILTON (referencia 2007), construida sobre una apertura ciruela, frambuesa y cítricos chispeantes, un cuerpo de rosa damascena, jazmín y flor blanca y un cierre de vainilla, almizcle y maderas claras.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/119.webp",
+      "imagenGrande": "fotos/fragancias/119.webp"
     },
     {
       "id": 120,
@@ -1747,14 +1747,14 @@
       "id": 135,
       "nombre": "CHERRY IN THE AIR FEM/ESCADA/2013/FEM",
       "categoria": "damas",
-      "disponible": false,
+      "disponible": true,
       "salida": "Pera, mandarina y toque floral ligero",
       "corazon": "Rosa damascena, jazmín y flor blanca",
       "fondo": "Vainilla, almizcle y maderas claras",
       "historia": "Propuesta olfativa de perfil femenino, fresco y luminoso asociada a CHERRY IN THE AIR FEM de la línea/casa ESCADA (referencia 2013), construida sobre una apertura pera, mandarina y toque floral ligero, un cuerpo de rosa damascena, jazmín y flor blanca y un cierre de vainilla, almizcle y maderas claras.",
       "idealPara": "Recomendada para uso diario, mañanas, clima cálido, trabajo y actividades diurnas.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/135.webp",
+      "imagenGrande": "fotos/fragancias/135.webp"
     },
     {
       "id": 136,
@@ -1883,8 +1883,8 @@
       "fondo": "Ámbar gris, vainilla, sándalo y madera de oud",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a CLOUD de la línea/casa ARIANA GRANDE (referencia 2018), construida sobre una apertura canela cálida, nuez moscada y manzana, un cuerpo de ámbar, resinas, rosa y especias y un cierre de ámbar gris, vainilla, sándalo y madera de oud.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/145.webp",
+      "imagenGrande": "fotos/fragancias/145.webp"
     },
     {
       "id": 146,
@@ -1903,14 +1903,14 @@
       "id": 147,
       "nombre": "CLUB DE NUIT INTENSE/ARMAF/MAS",
       "categoria": "perfumes árabes",
-      "disponible": false,
+      "disponible": true,
       "salida": "Azafrán, pimienta y notas especiadas",
       "corazon": "Oud, especias orientales y flores intensas",
       "fondo": "Oud, haba tonka, ámbar y almizcle",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a CLUB DE NUIT INTENSE de la línea/casa ARMAF, construida sobre una apertura azafrán, pimienta y notas especiadas, un cuerpo de oud, especias orientales y flores intensas y un cierre de oud, haba tonka, ámbar y almizcle.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/147.webp",
+      "imagenGrande": "fotos/fragancias/147.webp"
     },
     {
       "id": 148,
@@ -1987,8 +1987,8 @@
       "fondo": "Caramelo, vainilla, almizcle y sándalo",
       "historia": "Propuesta olfativa de perfil femenino, dulce y envolvente asociada a COCONUT PASSION FEM de la línea/casa VICTORIA SECRET (referencia 2010), construida sobre una apertura bergamota, jazmín suave y flor de azahar, un cuerpo de préstamo frutal-floral, jazmín y vainilla suave y un cierre de caramelo, vainilla, almizcle y sándalo.",
       "idealPara": "Recomendada para tardes, salidas, encuentros especiales y climas frescos o templados.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/153.webp",
+      "imagenGrande": "fotos/fragancias/153.webp"
     },
     {
       "id": 154,
@@ -2137,14 +2137,14 @@
       "id": 165,
       "nombre": "DAZZLE FEM/PARIS HILTON/2012/FEM",
       "categoria": "damas",
-      "disponible": false,
+      "disponible": true,
       "salida": "Frutos rojos, durazno y mandarina",
       "corazon": "Flor de azahar, iris y ylang-ylang",
       "fondo": "Pachulí, almizcle blanco y vainilla",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a DAZZLE FEM de la línea/casa PARIS HILTON (referencia 2012), construida sobre una apertura frutos rojos, durazno y mandarina, un cuerpo de flor de azahar, iris y ylang-ylang y un cierre de pachulí, almizcle blanco y vainilla.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/165.webp",
+      "imagenGrande": "fotos/fragancias/165.webp"
     },
     {
       "id": 166,
@@ -2273,8 +2273,8 @@
       "fondo": "Vainilla ligera, almizcle y brisa limpia",
       "historia": "Propuesta olfativa de perfil suave, limpio y reconfortante asociada a DISNEY FROZEN de la línea/casa DISNEY, construida sobre una apertura mandarina dulce, neroli y nota empolvada suave, un cuerpo de flor de algodón, jazmín y suavidad infantil y un cierre de vainilla ligera, almizcle y brisa limpia.",
       "idealPara": "Recomendada para uso diario infantil, después del baño, tardes tranquilas y paseos familiares.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/175.webp",
+      "imagenGrande": "fotos/fragancias/175.webp"
     },
     {
       "id": 176,
@@ -2741,8 +2741,8 @@
       "fondo": "Haba tonka, vainilla y almizcle dulce",
       "historia": "Propuesta olfativa de perfil femenino, dulce y envolvente asociada a FANTASY FEM de la línea/casa BRITNEY SPEARS (referencia 2006), construida sobre una apertura pera, mandarina y toque floral ligero, un cuerpo de flor de azahar, almendra y jazmín y un cierre de haba tonka, vainilla y almizcle dulce.",
       "idealPara": "Recomendada para tardes, salidas, encuentros especiales y climas frescos o templados.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/211.webp",
+      "imagenGrande": "fotos/fragancias/211.webp"
     },
     {
       "id": 212,
@@ -3144,8 +3144,8 @@
       "fondo": "Sándalo, ámbar suave y almizcle",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a GUESS FEM de la línea/casa GUESS? (referencia 2006), construida sobre una apertura neroli, grosella y pétalos frescos, un cuerpo de peonía rosada, jazmín y orquídea y un cierre de sándalo, ámbar suave y almizcle.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/242.webp",
+      "imagenGrande": "fotos/fragancias/242.webp"
     },
     {
       "id": 243,
@@ -3235,8 +3235,8 @@
       "fondo": "Pachulí, almizcle blanco y vainilla",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a HEIRESS de la línea/casa PARIS HILTON (referencia 2006), construida sobre una apertura frutos rojos, durazno y mandarina, un cuerpo de flor de azahar, iris y ylang-ylang y un cierre de pachulí, almizcle blanco y vainilla.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/249.webp",
+      "imagenGrande": "fotos/fragancias/249.webp"
     },
     {
       "id": 250,
@@ -3664,8 +3664,8 @@
       "fondo": "Almizcle, cedro y pachulí suave",
       "historia": "Propuesta olfativa de perfil fresco, limpio y dinámico asociada a INVICTUS AQUA MEN de la línea/casa PACO RABANNE (referencia 2016), construida sobre una apertura limón siciliano, neroli y petitgrain, un cuerpo de geranio, nuez moscada y notas herbales y un cierre de almizcle, cedro y pachulí suave.",
       "idealPara": "Recomendada para uso diario, clima cálido, jornadas de trabajo, deporte y salidas de día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/282.webp",
+      "imagenGrande": "fotos/fragancias/282.webp"
     },
     {
       "id": 283,
@@ -3690,8 +3690,8 @@
       "fondo": "Cedro, almizcle blanco y musgo de roble",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a INVICTUS LEGEND MEN de la línea/casa PACO RABANNE, construida sobre una apertura bergamota fresca, limón y cáscara de naranja, un cuerpo de lavanda aromática, romero y geranio y un cierre de cedro, almizcle blanco y musgo de roble.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/284.webp",
+      "imagenGrande": "fotos/fragancias/284.webp"
     },
     {
       "id": 285,
@@ -3703,8 +3703,8 @@
       "fondo": "Vainilla, tabaco suave, cedro y ámbar",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a INVICTUS MEN de la línea/casa PACO RABANNE (referencia 2013), construida sobre una apertura canela cálida, nuez moscada y manzana, un cuerpo de cuero suave, iris y especias cálidas y un cierre de vainilla, tabaco suave, cedro y ámbar.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/285.webp",
+      "imagenGrande": "fotos/fragancias/285.webp"
     },
     {
       "id": 286,
@@ -3950,8 +3950,8 @@
       "fondo": "Oud, ámbar, almizcle y resinas cálidas",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a KHAMRAH LATTAFA, construida sobre una apertura azafrán, canela y ámbar dorado, un cuerpo de rosa, oud y maderas aromáticas y un cierre de oud, ámbar, almizcle y resinas cálidas.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/304.webp",
+      "imagenGrande": "fotos/fragancias/304.webp"
     },
     {
       "id": 305,
@@ -3963,8 +3963,8 @@
       "fondo": "Ámbar gris, vainilla, sándalo y madera de oud",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a KHAMRAH QAHWA de la línea/casa LATTAFA PERFUMES (referencia 2023), construida sobre una apertura canela cálida, nuez moscada y manzana, un cuerpo de ámbar, resinas, rosa y especias y un cierre de ámbar gris, vainilla, sándalo y madera de oud.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/305.webp",
+      "imagenGrande": "fotos/fragancias/305.webp"
     },
     {
       "id": 306,
@@ -4067,8 +4067,8 @@
       "fondo": "Caramelo, vainilla, almizcle y sándalo",
       "historia": "Propuesta olfativa de perfil femenino, dulce y envolvente asociada a LA VIE EST BELLE FEM de la línea/casa LANCÔME (referencia 2012), construida sobre una apertura bergamota, jazmín suave y flor de azahar, un cuerpo de préstamo frutal-floral, jazmín y vainilla suave y un cierre de caramelo, vainilla, almizcle y sándalo.",
       "idealPara": "Recomendada para tardes, salidas, encuentros especiales y climas frescos o templados.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/313.webp",
+      "imagenGrande": "fotos/fragancias/313.webp"
     },
     {
       "id": 314,
@@ -4275,8 +4275,8 @@
       "fondo": "Vainilla, tabaco suave, cedro y ámbar",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a LAPIDUS POUR HOMME MEN de la línea/casa TED LAPIDUS (referencia 1987), construida sobre una apertura canela cálida, nuez moscada y manzana, un cuerpo de cuero suave, iris y especias cálidas y un cierre de vainilla, tabaco suave, cedro y ámbar.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/329.webp",
+      "imagenGrande": "fotos/fragancias/329.webp"
     },
     {
       "id": 330,
@@ -4288,8 +4288,8 @@
       "fondo": "Incienso, cuero, ámbar y maderas profundas",
       "historia": "Propuesta olfativa de perfil de autor, con carácter distintivo y buena fijación asociada a LAYTON de la línea/casa PARFUMS DE MARLY, construida sobre una apertura jengibre fresco, pimienta rosa y limón, un cuerpo de incienso, maderas cálidas y cuero y un cierre de incienso, cuero, ámbar y maderas profundas.",
       "idealPara": "Recomendada para ocasiones especiales, citas, tardes, noches y momentos donde buscas destacar.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/330.webp",
+      "imagenGrande": "fotos/fragancias/330.webp"
     },
     {
       "id": 331,
@@ -4314,8 +4314,8 @@
       "fondo": "Ámbar, haba tonka, cuero y maderas",
       "historia": "Propuesta olfativa de perfil cálido, amaderado y con presencia asociada a LE MALE ELIXIR de la línea/casa LE MALE, construida sobre una apertura pimienta negra, cardamomo y bergamota, un cuerpo de cedro, canela y acordes especiados y un cierre de ámbar, haba tonka, cuero y maderas.",
       "idealPara": "Recomendada para tardes, noches, reuniones, eventos y climas frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/332.webp",
+      "imagenGrande": "fotos/fragancias/332.webp"
     },
     {
       "id": 333,
@@ -4366,8 +4366,8 @@
       "fondo": "Cedro, almizcle blanco y musgo de roble",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a LEGEND MEN de la línea/casa MONT BLANC (referencia 2011), construida sobre una apertura bergamota fresca, limón y cáscara de naranja, un cuerpo de lavanda aromática, romero y geranio y un cierre de cedro, almizcle blanco y musgo de roble.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/336.webp",
+      "imagenGrande": "fotos/fragancias/336.webp"
     },
     {
       "id": 337,
@@ -4587,8 +4587,8 @@
       "fondo": "Pachulí, almizcle blanco y vainilla",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a MEOW FEM de la línea/casa KATY PERRY (referencia 2011), construida sobre una apertura frutos rojos, durazno y mandarina, un cuerpo de flor de azahar, iris y ylang-ylang y un cierre de pachulí, almizcle blanco y vainilla.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/353.webp",
+      "imagenGrande": "fotos/fragancias/353.webp"
     },
     {
       "id": 354,
@@ -4724,14 +4724,14 @@
       "id": 364,
       "nombre": "NITRO RED/DUMONT/2020/MAS",
       "categoria": "caballero",
-      "disponible": false,
+      "disponible": true,
       "salida": "Pimienta negra, cardamomo y bergamota",
       "corazon": "Cedro, canela y acordes especiados",
       "fondo": "Ámbar, haba tonka, cuero y maderas",
       "historia": "Propuesta olfativa de perfil cálido, amaderado y con presencia asociada a NITRO RED de la línea/casa DUMONT (referencia 2020), construida sobre una apertura pimienta negra, cardamomo y bergamota, un cuerpo de cedro, canela y acordes especiados y un cierre de ámbar, haba tonka, cuero y maderas.",
       "idealPara": "Recomendada para tardes, noches, reuniones, eventos y climas frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/364.webp",
+      "imagenGrande": "fotos/fragancias/364.webp"
     },
     {
       "id": 365,
@@ -4795,8 +4795,8 @@
       "fondo": "Ámbar gris, vainilla, sándalo y madera de oud",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a ODYSEY SPECTRA de la línea/casa ARMAF, construida sobre una apertura canela cálida, nuez moscada y manzana, un cuerpo de ámbar, resinas, rosa y especias y un cierre de ámbar gris, vainilla, sándalo y madera de oud.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/369.webp",
+      "imagenGrande": "fotos/fragancias/369.webp"
     },
     {
       "id": 370,
@@ -4899,8 +4899,8 @@
       "fondo": "Ámbar gris, vainilla, sándalo y madera de oud",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a ODYSSEY MANDARIN SKY, construida sobre una apertura canela cálida, nuez moscada y manzana, un cuerpo de ámbar, resinas, rosa y especias y un cierre de ámbar gris, vainilla, sándalo y madera de oud.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/377.webp",
+      "imagenGrande": "fotos/fragancias/377.webp"
     },
     {
       "id": 378,
@@ -4977,8 +4977,8 @@
       "fondo": "Haba tonka, vainilla y almizcle dulce",
       "historia": "Propuesta olfativa de perfil femenino, dulce y envolvente asociada a OLYMPEA FEM de la línea/casa PACO RABANNE (referencia 2015), construida sobre una apertura pera, mandarina y toque floral ligero, un cuerpo de flor de azahar, almendra y jazmín y un cierre de haba tonka, vainilla y almizcle dulce.",
       "idealPara": "Recomendada para tardes, salidas, encuentros especiales y climas frescos o templados.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/383.webp",
+      "imagenGrande": "fotos/fragancias/383.webp"
     },
     {
       "id": 384,
@@ -5133,8 +5133,8 @@
       "fondo": "Haba tonka, ámbar, sándalo y cuero",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a ONE MILLION MEN de la línea/casa PACO RABANNE (referencia 2008), construida sobre una apertura azafrán, pimienta y notas especiadas, un cuerpo de café tostado, canela y maderas secas y un cierre de haba tonka, ámbar, sándalo y cuero.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/395.webp",
+      "imagenGrande": "fotos/fragancias/395.webp"
     },
     {
       "id": 396,
@@ -5835,8 +5835,8 @@
       "fondo": "Ámbar gris, vainilla, sándalo y madera de oud",
       "historia": "Propuesta olfativa de perfil de autor, con carácter distintivo y buena fijación asociada a SANTAL 33 de la línea/casa LE LABO (referencia 2011), construida sobre una apertura incienso, cardamomo y especias cálidas, un cuerpo de ámbar, resinas, rosa y especias y un cierre de ámbar gris, vainilla, sándalo y madera de oud.",
       "idealPara": "Recomendada para ocasiones especiales, citas, tardes, noches y momentos donde buscas destacar.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/449.webp",
+      "imagenGrande": "fotos/fragancias/449.webp"
     },
     {
       "id": 450,
@@ -5874,8 +5874,8 @@
       "fondo": "Cedro, almizcle blanco y musgo de roble",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a SAUVAGE MEN de la línea/casa CHRISTIAN DIOR (referencia 2015), construida sobre una apertura bergamota fresca, limón y cáscara de naranja, un cuerpo de lavanda aromática, romero y geranio y un cierre de cedro, almizcle blanco y musgo de roble.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/452.webp",
+      "imagenGrande": "fotos/fragancias/452.webp"
     },
     {
       "id": 453,
@@ -6134,8 +6134,8 @@
       "fondo": "Almizcle, sándalo, vainilla y cedro",
       "historia": "Propuesta olfativa de perfil femenino, elegante y equilibrado asociada a SWISS ARMY FEM de la línea/casa SWISS ARMY (referencia 2002), construida sobre una apertura mandarina, pera y brotes florales suaves, un cuerpo de jazmín sambac, rosa y peonía y un cierre de almizcle, sándalo, vainilla y cedro.",
       "idealPara": "Recomendada para uso diario, oficina, salidas de tarde y ocasiones versátiles.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/472.webp",
+      "imagenGrande": "fotos/fragancias/472.webp"
     },
     {
       "id": 473,
@@ -6147,8 +6147,8 @@
       "fondo": "Vainilla, tabaco suave, cedro y ámbar",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a SWISS ARMY MEN de la línea/casa SWISS ARMY (referencia 1998), construida sobre una apertura canela cálida, nuez moscada y manzana, un cuerpo de cuero suave, iris y especias cálidas y un cierre de vainilla, tabaco suave, cedro y ámbar.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/473.webp",
+      "imagenGrande": "fotos/fragancias/473.webp"
     },
     {
       "id": 474,
@@ -6498,8 +6498,8 @@
       "fondo": "Cedro, almizcle blanco y musgo de roble",
       "historia": "Propuesta olfativa de perfil versátil, equilibrado y de fácil agrado asociada a UOMO BORN IN ROMA de la línea/casa VALENTINO (referencia 2019), construida sobre una apertura bergamota fresca, limón y cáscara de naranja, un cuerpo de lavanda aromática, romero y geranio y un cierre de cedro, almizcle blanco y musgo de roble.",
       "idealPara": "Recomendada para uso diario, oficina, salidas casuales y distintas horas del día.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/500.webp",
+      "imagenGrande": "fotos/fragancias/500.webp"
     },
     {
       "id": 501,
@@ -6693,8 +6693,8 @@
       "fondo": "Oud, haba tonka, ámbar y almizcle",
       "historia": "Propuesta olfativa de perfil intenso, envolvente y de estela marcada asociada a YARA FEM de la línea/casa LATTAFA, construida sobre una apertura azafrán, pimienta y notas especiadas, un cuerpo de oud, especias orientales y flores intensas y un cierre de oud, haba tonka, ámbar y almizcle.",
       "idealPara": "Recomendada para tardes, noches, reuniones especiales, eventos y ambientes frescos o con aire acondicionado.",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/515.webp",
+      "imagenGrande": "fotos/fragancias/515.webp"
     },
     {
       "id": 516,
@@ -6771,8 +6771,8 @@
       "fondo": "Notas por confirmar",
       "historia": "Referencia incorporada según el inventario de Fitocosmética. Información olfativa pendiente de confirmar.",
       "idealPara": "Consultar con Fitocosmética",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/521.webp",
+      "imagenGrande": "fotos/fragancias/521.webp"
     },
     {
       "id": 522,
@@ -6784,9 +6784,9 @@
       "fondo": "Notas por confirmar",
       "historia": "Referencia incorporada según el inventario de Fitocosmética. Información olfativa pendiente de confirmar.",
       "idealPara": "Consultar con Fitocosmética",
-      "imagen": "",
-      "imagenGrande": ""
+      "imagen": "fotos/fragancias/522.webp",
+      "imagenGrande": "fotos/fragancias/522.webp"
     }
   ],
-  "actualizado": "2026-12-24T17:47:59.649Z"
+  "actualizado": "2026-12-25T18:02:28.278Z"
 }
