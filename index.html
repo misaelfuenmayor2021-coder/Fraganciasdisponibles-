@@ -555,6 +555,13 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
   </header>
 
   <main class="container">
+    <section id="fitoCatalogMusic" aria-label="Música de Fitocosmética" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 0;padding:12px;border:1px solid #a88b55;border-radius:14px;background:#102b2a;color:#f5e7c6">
+      <button id="fitoCatalogMusicToggle" type="button" class="btn btn-gold" aria-pressed="false">▶ Música</button>
+      <label style="display:flex;flex:1 1 190px;align-items:center;gap:6px;font-weight:bold;min-width:0">Canción <select id="fitoCatalogMusicTrack" aria-label="Seleccionar canción" style="flex:1;min-width:0;max-width:100%;padding:8px;border-radius:8px;border:1px solid #d6b777;background:#fff9ed;color:#172f2c;font:inherit"><option value="salsa" selected>El aroma de tu corazón · Salsa</option><option value="original">Música original · Caribeña</option></select></label>
+      <label style="display:flex;align-items:center;gap:5px">Volumen <input id="fitoCatalogMusicVolume" type="range" min="0" max="1" step=".05" value=".45" aria-label="Volumen de música" style="width:84px;accent-color:#d6b777"></label>
+      <span id="fitoCatalogMusicStatus" role="status" style="flex:1 1 100%;font-size:.78rem" hidden></span>
+      <audio id="fitoCatalogMusicPlayer" preload="none" loop></audio>
+    </section>
     <section class="fito-affiliate" aria-label="Programa de promotores Fitocosmética"><div class="fito-affiliate-copy"><h2>Vende con nosotros.<br>Gana con tus redes.</h2><p>Tu esfuerzo tiene recompensa. Sin inversión inicial ni compra de inventario: tú promocionas y nosotros preparamos los perfumes. Solicita tu código personal y empieza a ganar por cada venta que generes.</p><a class="fito-affiliate-cta" href="https://wa.me/584123184756?text=Hola%2C%20quiero%20registrarme%20como%20promotor%20de%20Fitocosm%C3%A9tica%20y%20recibir%20mi%20enlace%20personal." target="_blank" rel="noopener noreferrer">Quiero mi código · WhatsApp</a><p class="fito-affiliate-fine">Cada venta de productos efectivamente cobrada con tu código genera la comisión correspondiente. El cálculo no incluye gastos de envío.</p></div><div class="fito-affiliate-rates" aria-label="Comisiones"><div><strong>10%</strong><span>Al detal</span></div><div><strong>5%</strong><span>Al mayor</span></div></div></section>
     <section class="fito-cine-hero catalog-scene" aria-label="Explora las familias olfativas">
       <div class="fito-cine-glint" aria-hidden="true"></div><div class="fito-cine-copy">
@@ -1364,5 +1371,21 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     updateSelectedUI();updateClearFiltersButton();renderCategoryPills();renderCatalog();refreshInventory();
     setInterval(()=>{if(!document.hidden)refreshInventory()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshInventory()});
   </script>
-<script src="./visor.js" defer></script><script src="./visual/cine.js" defer></script></body>
+<script src="./visor.js" defer></script><script src="./visual/cine.js" defer></script><script>
+(function(){
+  'use strict';
+  const player=document.getElementById('fitoCatalogMusicPlayer'),toggle=document.getElementById('fitoCatalogMusicToggle'),select=document.getElementById('fitoCatalogMusicTrack'),volume=document.getElementById('fitoCatalogMusicVolume'),status=document.getElementById('fitoCatalogMusicStatus');
+  const tracks={salsa:'../Barrainteractivadeperfumes/el_aroma_de_tu_coraz_n.mp3',original:'../Barrainteractivadeperfumes/musica.mp3'};
+  const key='fito_music_track_v3';let playing=false,serial=0;
+  try{const saved=localStorage.getItem(key);if(Object.hasOwn(tracks,saved))select.value=saved}catch(e){}
+  player.src=tracks[select.value];player.volume=Number(volume.value);player.playbackRate=1;
+  function sync(){toggle.textContent=playing?'⏸ Pausar música':'▶ Música';toggle.setAttribute('aria-pressed',String(playing))}
+  function play(){const attempt=++serial;playing=true;status.hidden=true;sync();player.play().catch(()=>{if(attempt!==serial)return;playing=false;sync();status.textContent='No se pudo reproducir la canción. Toca Música para reintentar.';status.hidden=false})}
+  function pause(){++serial;playing=false;player.pause();sync()}
+  toggle.addEventListener('click',()=>{if(playing)pause();else play()});
+  select.addEventListener('change',()=>{if(!Object.hasOwn(tracks,select.value))return;const wasPlaying=playing;pause();try{localStorage.setItem(key,select.value)}catch(e){}player.src=tracks[select.value];status.hidden=true;if(wasPlaying)play()});
+  volume.addEventListener('input',()=>{player.volume=Number(volume.value)});
+  player.addEventListener('error',()=>{if(!playing)return;pause();status.textContent='No se pudo cargar esta canción. Puedes elegir la otra.';status.hidden=false});
+})();
+</script></body>
 </html>
