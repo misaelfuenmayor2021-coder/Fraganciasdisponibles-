@@ -4,7 +4,7 @@ const ROOT="https://misaelfuenmayor2021-coder.github.io/", CATALOG=ROOT+"Fraganc
 let code="",state="none",generation=0;
 try{const q=new URL(location.href).searchParams;code=String(q.has("ref")?q.get("ref"):sessionStorage.getItem(KEY)||"").trim().toUpperCase();if(!PAT.test(code))code="";if(code)sessionStorage.setItem(KEY,code);else sessionStorage.removeItem(KEY)}catch{}
 state=code?"pending":"none";
-const paths=["/Fraganciasdisponibles-/","/Fraganciasdisponibles-/index.html","/Barrainteractivadeperfumes/","/Barrainteractivadeperfumes/index.html","/fitocosmetica100-/","/fitocosmetica100-/index.html"];
+const paths=["/Fraganciasdisponibles-/","/Fraganciasdisponibles-/index.html","/Barrainteractivadeperfumes/","/Barrainteractivadeperfumes/index.html"];
 function candidate(){return code&&state!=="invalid"?code:""}
 function url(value){try{const u=new URL(value,location.href);if(u.origin===new URL(ROOT).origin&&paths.includes(u.pathname)&&u.searchParams.get("vista")!=="master"){if(candidate())u.searchParams.set("ref",candidate());else u.searchParams.delete("ref");}return u.href}catch{return value}}
 function share(value){const u=new URL(value,location.href);u.searchParams.delete("vista");u.searchParams.delete("ref");return url(u.href)}
