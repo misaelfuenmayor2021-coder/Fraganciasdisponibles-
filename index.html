@@ -549,7 +549,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
         <a class="btn btn-outline-light" href="../Barrainteractivadeperfumes/#installTip">Instalar app</a>
         <button id="shareCatalogBtn" class="btn btn-whatsapp" type="button">Compartir Catálogo</button>
         <a id="topCalculatorLink" class="btn btn-gold" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/">Ir a Calculadora</a>
-        <button id="masterAccessBtn" class="btn btn-outline-light hidden" type="button" aria-hidden="true">Acceso Máster</button><a id="masterNewPromoter" class="btn hidden fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener" aria-hidden="true">+ Nuevo promotor</a>
+        <button id="masterAccessBtn" class="btn btn-outline-light hidden" type="button" aria-hidden="true">Acceso Máster</button><a id="masterNewPromoter" class="btn hidden fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener" aria-hidden="true">+ Nuevo promotor</a><a id="masterAnalytics" class="btn btn-gold hidden" href="./admin-estadisticas.html" target="_blank" rel="noopener" aria-hidden="true">📊 Estadísticas</a>
       </div>
     </div>
   </header>
@@ -688,7 +688,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     <div id="paginationBar" class="pagination"></div>
   </main>
 
-  <aside id="masterStockBar" class="fito-master-stockbar hidden" aria-label="Visor de existencias Máster"><div class="fito-stock-counts" role="status"><span class="stock-green" id="masterAvailable">0 disponibles</span><span class="stock-red" id="masterReserved">0 no disponibles</span></div><div class="stock-last" id="masterStockLast" role="status">Cambios en borrador local · publica el JSON para tus clientes.</div><div class="fito-stock-actions"><a class="btn fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener">+ Promotor</a><button type="button" class="btn btn-secondary" id="masterViewToggle" aria-pressed="true">Vista detallada</button><button type="button" class="btn btn-secondary" id="masterSearchJump">Buscar / filtrar</button><a class="btn btn-gold" href="./admin-envases.html" target="_blank" rel="noopener">Frascos</a><button type="button" class="btn btn-secondary" id="masterQuickExport">Exportar fragancias</button><button type="button" class="btn btn-gold" id="masterBackupAll">Descargar inventario completo</button><button type="button" class="btn btn-gold" id="masterPublishDirect">Publicar cambios</button></div></aside>
+  <aside id="masterStockBar" class="fito-master-stockbar hidden" aria-label="Visor de existencias Máster"><div class="fito-stock-counts" role="status"><span class="stock-green" id="masterAvailable">0 disponibles</span><span class="stock-red" id="masterReserved">0 no disponibles</span></div><div class="stock-last" id="masterStockLast" role="status">Cambios en borrador local · publica el JSON para tus clientes.</div><div class="fito-stock-actions"><a class="btn fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener">+ Promotor</a><a class="btn btn-gold" href="./admin-estadisticas.html" target="_blank" rel="noopener">📊 Estadísticas</a><button type="button" class="btn btn-secondary" id="masterViewToggle" aria-pressed="true">Vista detallada</button><button type="button" class="btn btn-secondary" id="masterSearchJump">Buscar / filtrar</button><a class="btn btn-gold" href="./admin-envases.html" target="_blank" rel="noopener">Frascos</a><button type="button" class="btn btn-secondary" id="masterQuickExport">Exportar fragancias</button><button type="button" class="btn btn-gold" id="masterBackupAll">Descargar inventario completo</button><button type="button" class="btn btn-gold" id="masterPublishDirect">Publicar cambios</button></div></aside>
   <div id="masterAuthModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="masterAuthTitle">
     <div class="modal-box">
       <div class="modal-top">
@@ -1135,7 +1135,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
       document.body.classList.toggle("fito-master", unlocked);
       document.body.classList.toggle("compact-stock", unlocked && compactMaster);
       document.getElementById("masterStockBar").classList.toggle("hidden",!unlocked);
-      const promoterLink=document.getElementById("masterNewPromoter");promoterLink.classList.toggle("hidden",!unlocked);promoterLink.setAttribute("aria-hidden",String(!unlocked));
+      const promoterLink=document.getElementById("masterNewPromoter");promoterLink.classList.toggle("hidden",!unlocked);promoterLink.setAttribute("aria-hidden",String(!unlocked));const analyticsLink=document.getElementById("masterAnalytics");analyticsLink.classList.toggle("hidden",!unlocked);analyticsLink.setAttribute("aria-hidden",String(!unlocked));
       updateMasterDockHeight();
       if(!unlocked){adminStockFilter="all";document.getElementById("adminFilterSelect").value="all";lastStockChange="";}
       items = unlocked ? loadItems() : publishedItems.map(x=>({...x}));
@@ -1387,5 +1387,5 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
   volume.addEventListener('input',()=>{player.volume=Number(volume.value)});
   player.addEventListener('error',()=>{if(!playing)return;pause();status.textContent='No se pudo cargar esta canción. Puedes elegir la otra.';status.hidden=false});
 })();
-</script><script defer src="./estadisticas.js?v=1" data-app="catalogo"></script></body>
+</script><script defer src="./estadisticas.js?v=2" data-app="catalogo"></script></body>
 </html>
