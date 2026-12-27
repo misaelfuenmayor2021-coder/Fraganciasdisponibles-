@@ -592,7 +592,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     </div>
 
     <section id="adminPanel" class="admin-panel hidden">
-      <nav class="master-nav" aria-label="Menú Máster"><button class="btn btn-gold" type="button" id="masterGoStock">🌿 Gestionar fragancias</button><a class="btn btn-secondary" href="./admin-envases.html" target="_blank" rel="noopener">🧴 Máster de frascos · todos los modelos</a><a class="btn fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener">+ Nuevo promotor / comisiones</a></nav>
+      <nav class="master-nav" aria-label="Menú Máster"><button class="btn btn-gold" type="button" id="masterGoStock">🌿 Gestionar fragancias</button><a class="btn btn-secondary" href="./admin-envases.html" target="_blank" rel="noopener">🧴 Máster de frascos · todos los modelos</a><a class="btn fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener">+ Nuevo promotor / comisiones</a><a class="btn btn-secondary" href="./admin-estadisticas.html" target="_blank" rel="noopener">📊 Estadísticas de visitas</a></nav>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
         <div>
           <h2 style="font-size:1.12rem;">Panel Máster — Gestión de Fragancias, Reserva y Nuevos Ingresos</h2>
@@ -1387,5 +1387,5 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
   volume.addEventListener('input',()=>{player.volume=Number(volume.value)});
   player.addEventListener('error',()=>{if(!playing)return;pause();status.textContent='No se pudo cargar esta canción. Puedes elegir la otra.';status.hidden=false});
 })();
-</script></body>
+</script><script defer src="./estadisticas.js?v=1" data-app="catalogo"></script></body>
 </html>
