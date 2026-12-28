@@ -811,7 +811,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
         corazon: (raw.corazon && raw.corazon.trim()) ? raw.corazon.trim() : p.corazon,
         fondo: (raw.fondo && raw.fondo.trim()) ? raw.fondo.trim() : p.fondo,
         historia: (raw.historia && raw.historia.trim()) ? raw.historia.trim() : p.historia,
-        idealPara: (raw.idealPara && raw.idealPara.trim()) ? raw.idealPara.trim() : p.idealPara, imagen: String(raw.imagen || ""), imagenGrande: String(raw.imagenGrande || "")
+        idealPara: (raw.idealPara && raw.idealPara.trim()) ? raw.idealPara.trim() : p.idealPara, imagen: String(raw.imagen || ""), imagenGrande: String(raw.imagenGrande || ""), notasRevision:String(raw.notasRevision||""), notasEstado:String(raw.notasEstado||""), notasFuente:String(raw.notasFuente||"")
       };
     }
 
@@ -839,14 +839,16 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            const byName = new Map();
-            baseCatalog.forEach((item) => byName.set(normalizeKey(item.nombre), item));
+            const byName = new Map(),byId=new Map();
+            baseCatalog.forEach((item) => {byName.set(normalizeKey(item.nombre), item);byId.set(String(item.id),item)});
             parsed.forEach((item) => {
               const key = normalizeKey(item.nombre);
-              if (byName.has(key)) {
-                const existing = byName.get(key);
+              if (byId.has(String(item.id))||byName.has(key)) {
+                const existing = byId.get(String(item.id))||byName.get(key);
                 existing.disponible = Boolean(item.disponible);
                 if (item.categoria) existing.categoria = item.categoria;
+                // Do not overwrite newly verified published profiles with an older local draft.
+                if(existing.notasRevision && existing.notasRevision!==item.notasRevision)return;
                 if (item.salida) existing.salida = item.salida;
                 if (item.corazon) existing.corazon = item.corazon;
                 if (item.fondo) existing.fondo = item.fondo;
@@ -1057,6 +1059,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
                     <div class="bar-track"><div class="bar-fill-base"></div></div>
                     <div class="note-row-text">${escapeHtml(item.fondo)}</div>
                   </div>
+                  ${item.notasEstado?`<p style="font-size:.80rem;margin:.6rem 0;color:inherit">${escapeHtml(item.notasEstado)}${item.notasFuente&&/^https:\/\//i.test(item.notasFuente)?` · <a href="${escapeHtml(item.notasFuente)}" target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a>`:""}</p>`:""}
                 </div>
 
                 <button type="button" class="accordion-toggle" aria-expanded="false">
@@ -1158,8 +1161,9 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
     if(typeof ResizeObserver!=="undefined"){const dockObserver=new ResizeObserver(updateMasterDockHeight);dockObserver.observe(document.getElementById("masterStockBar"))}window.addEventListener("resize",updateMasterDockHeight);
 
     const statsDialog=document.getElementById("fitoStatsDialog"),statsFrame=document.getElementById("fitoStatsFrame"),statsMessage=document.getElementById("fitoStatsMessage"),statsDeviceKey="fito_stats_device_v1";
+    const statsPendingClaimKey="fito_stats_pending_claim_v2",statsPendingDeviceKey="fito_stats_pending_device_v2";
     let statsClaim="",statsCredential="",statsBusy=false;
-    try{const hash=new URLSearchParams(location.hash.slice(1));const claim=hash.get("activar-estadisticas")||"";if(/^[a-f0-9]{64}$/.test(claim)){statsClaim=claim;const clean=new URL(location.href);clean.hash="";history.replaceState(null,"",clean.href);}}catch{}
+    try{const hash=new URLSearchParams(location.hash.slice(1));const claim=hash.get("activar-estadisticas")||"";if(/^[a-f0-9]{64}$/.test(claim)){if(localStorage.getItem(statsPendingClaimKey)!==claim)localStorage.removeItem(statsPendingDeviceKey);localStorage.setItem(statsPendingClaimKey,claim);const clean=new URL(location.href);clean.hash="";history.replaceState(null,"",clean.href);}statsClaim=localStorage.getItem(statsPendingClaimKey)||"";}catch{}
     function storedStatsCredential(){try{return localStorage.getItem(statsDeviceKey)||""}catch{return ""}}
     function statsNotice(msg){statsMessage.textContent=msg;statsMessage.hidden=!msg}
     function closeMasterStats(){if(statsDialog.open)statsDialog.close();statsFrame.removeAttribute("src");statsFrame.hidden=true;statsCredential="";statsNotice("")}
@@ -1173,17 +1177,17 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
       if(statsClaim){
         statsBusy=true;statsNotice("Activando estadísticas en este navegador…");
         try{
-          localStorage.setItem(statsDeviceKey+"_test","1");localStorage.removeItem(statsDeviceKey+"_test");
-          const response=await fetch("https://fitocosmetica-visitas.misaelfuenmayor2021.workers.dev/activate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:statsClaim}),cache:"no-store",credentials:"omit"});
+          let pendingDevice=localStorage.getItem(statsPendingDeviceKey)||"";if(!/^[a-f0-9]{64}$/.test(pendingDevice)){pendingDevice=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem(statsPendingDeviceKey,pendingDevice)}
+          const response=await fetch("https://fitocosmetica-visitas.misaelfuenmayor2021.workers.dev/activate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:statsClaim,device:pendingDevice}),cache:"no-store",credentials:"omit"});
           const result=await response.json();if(!response.ok||!/^[a-f0-9]{64}$/.test(result.token||""))throw Error(result.error||"No se pudo activar");
-          token=result.token;localStorage.setItem(statsDeviceKey,token);statsClaim="";
+          token=result.token;localStorage.setItem(statsDeviceKey,token);statsClaim="";localStorage.removeItem(statsPendingClaimKey);localStorage.removeItem(statsPendingDeviceKey);
           try{localStorage.setItem("fito_analytics_admin_v1","1")}catch{}
-        }catch(e){statsNotice(e.message+" · Si el enlace venció, solicita uno nuevo.");if(!token){statsBusy=false;return}}
+        }catch(e){statsNotice(e.message+" · La activación queda guardada para reintentar. Cierra y vuelve a abrir Estadísticas; si el enlace venció, solicita uno nuevo.");if(!token){statsBusy=false;return}}
         statsBusy=false;
       }
       if(!isMasterUnlocked||!statsDialog.open)return;
       if(!/^[a-f0-9]{64}$/.test(token)){statsNotice("Este navegador aún no está vinculado. Abre una vez el enlace de activación y entra con tu clave habitual del Máster. No tendrás que escribir una segunda clave.");return}
-      statsCredential=token;statsNotice("");statsFrame.hidden=false;statsFrame.src="./admin-estadisticas.html?master=1&v=3";
+      statsCredential=token;statsNotice("");statsFrame.hidden=false;statsFrame.src="./admin-estadisticas.html?master=1&v=4";
     }
     window.addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==statsFrame.contentWindow||!isMasterUnlocked||!statsDialog.open||!statsCredential)return;if(e.data?.type==="fito-stats-ready")statsFrame.contentWindow.postMessage({type:"fito-stats-auth",credential:statsCredential},location.origin);});
     document.querySelectorAll("[data-master-stats]").forEach(btn=>btn.addEventListener("click",openMasterStats));
