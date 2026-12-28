@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const script=document.currentScript,app=script?.dataset?.app;
 if(!['catalogo','calculadora'].includes(app))return;
+if(app==='catalogo'&&document.documentElement.classList.contains('fito-layer-picker'))return;
 const API='https://fitocosmetica-visitas.misaelfuenmayor2021.workers.dev';
 const params=new URLSearchParams(location.search),adminKey='fito_analytics_admin_v1';let disabled=false;const key='fito_analytics_optout',vkey='fito_analytics_visitor_v1';const store=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch{return null}};
 const excluded=()=>disabled||store(adminKey)==='1'||params.get('vista')==='master'||params.get('master')==='1'||store(key)==='1'||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||document.body.classList.contains('fito-master');

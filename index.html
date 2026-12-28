@@ -537,7 +537,13 @@
 :root{--fito-night:#152536;--fito-gold:#c9a56e}.topbar{background:linear-gradient(110deg,#101d2a,#223c48)!important}.topbar h1{font-family:Georgia,serif;color:#f6ddaa!important}.catalog-grid{gap:16px!important}.card{border-radius:16px!important;overflow:hidden;box-shadow:0 6px 22px #15253614}.fito-fragrance-photo{aspect-ratio:16/9;background:radial-gradient(ellipse at top,#405a63,#152536);color:#e9d0a1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden}.fito-fragrance-photo span{font-size:2.4rem}.fito-fragrance-photo img{width:100%;height:calc(100% - 20px);object-fit:contain;background:#f8f5ed}.fito-fragrance-photo small{font-size:.68rem}.fito-admin-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.fito-admin-tools p{width:100%;font-size:.85rem}#fitoSync{font-size:.8rem;margin:0}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #be8a29;outline-offset:3px}@media(min-width:1100px){.catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .fito-tv .container{max-width:1600px!important}.fito-tv .btn{min-height:44px;font-size:1.05rem}.fito-tv .card-title{font-size:1.2rem}.fito-tv .fito-fragrance-photo{aspect-ratio:16/10}</style><link rel="stylesheet" href="./visor.css"><link rel="stylesheet" href="./visual/cine.css"><style id="master-stock-style">
 body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bottom:0;left:0;right:0;z-index:70;background:#142431;color:#fff;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0004;border-top:1px solid #c9a56e;display:grid;gap:6px}.fito-stock-counts,.fito-stock-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}.fito-stock-counts span{border-radius:8px;padding:5px 9px;font-size:.82rem;font-weight:800}.stock-green{background:#e3f6ed;color:#126038}.stock-red{background:#fce6e4;color:#8c2626}.fito-stock-actions .btn{min-height:40px;font-size:.8rem;padding:7px 10px}.stock-last{font-size:.76rem;text-align:center;overflow-wrap:anywhere;line-height:1.25}.fito-master .toast{bottom:160px}.fito-master .card.stock-on{border:2px solid #238251;box-shadow:inset 5px 0 #238251}.fito-master .card.stock-off{border:2px solid #b84a44;box-shadow:inset 5px 0 #b84a44}.fito-master .stock-switch{min-height:46px;width:100%;font-size:.9rem!important;font-weight:800!important;white-space:normal;text-align:center;line-height:1.25}.fito-master .stock-switch.on{background:#d5f3e1!important;color:#0d5832!important;border:1px solid #238251!important}.fito-master .stock-switch.off{background:#ffe4e0!important;color:#8b2525!important;border:1px solid #b84a44!important}.stock-tools{padding:10px 14px;display:grid;gap:7px;background:#fff}.stock-photo-actions{display:flex;gap:6px;flex-wrap:wrap}.fito-master.compact-stock #catalogGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important;gap:8px!important}.fito-master.compact-stock .fito-fragrance-photo,.fito-master.compact-stock .card-body,.fito-master.compact-stock .card-footer,.fito-master.compact-stock .static-botanical-badge,.fito-master.compact-stock .stock-photo-actions{display:none!important}.fito-master.compact-stock .card-header-visual{padding:10px 14px}.fito-master.compact-stock .card-title{font-size:.98rem;overflow-wrap:anywhere}.fito-master.compact-stock .stock-tools{padding:7px 12px}.fito-master #adminPanel .master-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.fito-master #adminPanel .master-nav .btn{min-height:46px}.fito-master #searchInput{scroll-margin-top:160px}@media(min-width:760px){body.fito-master{padding-bottom:130px}.fito-master .toast{bottom:135px}}
-</style><link rel="stylesheet" href="./visual/promotores.css"><style>.fito-promoter-admin{background:#3dda8b!important;color:#0a2e1c!important;border:1px solid #87e8ac!important;font-weight:800!important;justify-content:center}.fito-promoter-admin.hidden{display:none!important}.fito-master{padding-bottom:var(--fito-master-dock-height,240px)!important}.fito-master .toast{bottom:var(--fito-master-dock-height,240px)!important}.fito-master .fito-affiliate{display:none!important}</style></head>
+</style><link rel="stylesheet" href="./visual/promotores.css"><style>.fito-promoter-admin{background:#3dda8b!important;color:#0a2e1c!important;border:1px solid #87e8ac!important;font-weight:800!important;justify-content:center}.fito-promoter-admin.hidden{display:none!important}.fito-master{padding-bottom:var(--fito-master-dock-height,240px)!important}.fito-master .toast{bottom:var(--fito-master-dock-height,240px)!important}.fito-master .fito-affiliate{display:none!important}</style><style id="layering-picker-style">
+html.fito-layer-picker .topbar,html.fito-layer-picker .fito-affiliate,html.fito-layer-picker .fito-cine-hero,html.fito-layer-picker #fitoCatalogMusic,html.fito-layer-picker .selected-bar,html.fito-layer-picker #adminPanel,html.fito-layer-picker #masterStockBar,html.fito-layer-picker #masterAuthModal,html.fito-layer-picker #fitoRefStatus{display:none!important}
+html.fito-layer-picker body{padding:0!important}
+html.fito-layer-picker .container{padding-top:4px}
+html.fito-layer-picker .layer-catalog-select{width:100%;min-height:44px}
+html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-allowed}
+</style></head>
 <body class="fito-cinecatalog">
   <header class="topbar">
     <div class="topbar-inner">
@@ -572,6 +578,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
       </div><button type="button" class="fito-motion-button" aria-pressed="false">Pausar movimiento</button>
     </section>
 <p id="fitoRefStatus" hidden role="status" style="margin:12px 0;padding:10px;border-radius:9px;background:#dff4e6;color:#174b33;font-weight:bold"></p>
+    <h2 id="layerCatalogTitle" hidden style="margin:16px 0 8px;color:inherit"></h2>
     <div class="status-banner"><p id="fitoSync" role="status">Consultando inventario…</p>
       <div id="statsSummary" style="font-size: 0.88rem; font-weight: 700; color: var(--ink-dark);"></div>
       <div class="client-tip">
@@ -716,6 +723,23 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
   <script>
     const CALCULATOR_URL = new URL("../Barrainteractivadeperfumes/",location.href).href;
     const CATALOG_SHARE_URL = new URL("./",location.href).href;
+    // Selector público embebido: reutiliza exactamente las tarjetas y el inventario publicado.
+    const layeringParams=new URLSearchParams(location.search);
+    const layeringSlot=Number(layeringParams.get("layerSlot")),layeringNonce=layeringParams.get("layerNonce")||"";
+    const layeringPicker=window.parent!==window&&layeringParams.get("layeringPick")==="1"&&[1,2,3].includes(layeringSlot)&&/^[a-f0-9-]{16,64}$/i.test(layeringNonce);
+    const layeringExcluded=new Set(layeringPicker?layeringParams.getAll("exclude"):[]);
+    if(layeringPicker){
+      document.documentElement.classList.add("fito-layer-picker");
+      document.getElementById("layerCatalogTitle").hidden=false;
+      document.getElementById("layerCatalogTitle").textContent=["","Elige la primera fragancia","Elige la segunda fragancia","Elige la tercera fragancia"][layeringSlot];
+      document.querySelector(".client-tip").textContent="Solo fragancias disponibles. Las ya elegidas no se pueden repetir.";
+    }
+    function sendLayeringSelection(id){
+      if(!layeringPicker||!inventoryConfirmed||layeringExcluded.has(String(id)))return;
+      const item=publishedItems.find(x=>String(x.id)===String(id)&&x.disponible===true);
+      if(!item){showToast("Esta fragancia ya no está disponible.");refreshInventory();return;}
+      window.parent.postMessage({type:"fito-layer-pick",nonce:layeringNonce,slot:layeringSlot,id:String(item.id)},location.origin);
+    }
     const DEFAULT_MASTER_KEYS = [];
     const STORAGE_KEY_ITEMS = "fito_catalogo_fragancias_v3";
     const STORAGE_KEY_SELECTED = "fito_fragancia_elegida_v3";
@@ -934,6 +958,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
 
     function getFilteredItems() {
       return items.filter((item) => {
+        if (layeringPicker && (!inventoryConfirmed || item.disponible!==true)) return false;
         if (!isMasterUnlocked && item.disponible!==true) return false;
         if (isMasterUnlocked) {
           if (adminStockFilter === "available" && !item.disponible) return false;
@@ -990,7 +1015,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
         </div>`;
       } else {
         pageItems.forEach((item) => {
-          const isSelected = selectedPerfume && normalizeKey(selectedPerfume) === normalizeKey(item.nombre);
+          const isSelected = layeringPicker ? layeringExcluded.has(String(item.id)) : selectedPerfume && normalizeKey(selectedPerfume) === normalizeKey(item.nombre);
           const card = document.createElement("article");
           card.className = "card" + (isSelected ? " is-selected" : "") + (isMasterUnlocked ? (item.disponible ? " stock-on" : " stock-off") : "");
           const masterControlsHtml = isMasterUnlocked
@@ -1044,12 +1069,12 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
               </div>
             </div>
             <div class="card-footer">
-              <button type="button" class="btn btn-whatsapp select-perfume-btn" data-name="${encodeURIComponent(item.nombre)}">
+              ${layeringPicker ? `<button type="button" class="btn btn-gold layer-catalog-select" data-layer-id="${escapeHtml(String(item.id))}" ${isSelected || !inventoryConfirmed || item.disponible!==true ? "disabled" : ""}>${isSelected?"Ya elegida ✓":"Elegir para Layering"}</button>` : `<button type="button" class="btn btn-whatsapp select-perfume-btn" data-name="${encodeURIComponent(item.nombre)}">
                 ${isSelected ? "Elegida ✓" : item.disponible ? "Elegir fragancia" : "Elegir para encargo"}
               </button>
               <a class="btn btn-gold" href="${escapeHtml(getCalculatorUrlWithPerfume(item.nombre))}">
                 Calculadora
-              </a>
+              </a>`}
             </div>
           `;
           grid.appendChild(card);
@@ -1065,6 +1090,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
         });
       });
 
+      if(layeringPicker)grid.querySelectorAll(".layer-catalog-select").forEach(btn=>btn.addEventListener("click",()=>sendLayeringSelection(btn.dataset.layerId)));
       grid.querySelectorAll(".select-perfume-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           selectPerfume(decodeURIComponent(btn.dataset.name));
@@ -1130,6 +1156,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     function updateMasterDockHeight(){const dock=document.getElementById("masterStockBar");if(isMasterUnlocked&&dock)document.body.style.setProperty("--fito-master-dock-height",(Math.ceil(dock.getBoundingClientRect().height)+16)+"px");else document.body.style.removeProperty("--fito-master-dock-height")}
     if(typeof ResizeObserver!=="undefined"){const dockObserver=new ResizeObserver(updateMasterDockHeight);dockObserver.observe(document.getElementById("masterStockBar"))}window.addEventListener("resize",updateMasterDockHeight);
     function setMasterState(unlocked) {
+      if(layeringPicker)return;
       isMasterUnlocked = unlocked;
       if(unlocked)masterEditBaseline=inventoryConfirmed?publishedItems.map(x=>({...x})):null;else{masterEditBaseline=null;window.FitoPublisher?.disconnect()}
       document.body.classList.toggle("fito-master", unlocked);
@@ -1175,7 +1202,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     let secretTapCount = 0;
     let secretTapTimer = null;
     const secretTapZone = document.querySelector(".brand-block");
-    if (secretTapZone) {
+    if (secretTapZone && !layeringPicker) {
       secretTapZone.style.cursor = "pointer";
       secretTapZone.style.userSelect = "none";
       secretTapZone.addEventListener("click", () => {
@@ -1328,7 +1355,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     const hashRaw = (window.location.hash || "").replace(/^#/, "");
     const hashParams = new URLSearchParams(hashRaw.includes("=") ? hashRaw : "");
     const incomingPerfume = urlParams.get("fragancia") || hashParams.get("fragancia");
-    if (incomingPerfume) {
+    if (incomingPerfume && !layeringPicker) {
       try {
         selectPerfume(decodeURIComponent(incomingPerfume));
       } catch (e) {
@@ -1339,7 +1366,7 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     function safeImage(v){if(!v)return "";try{const u=new URL(v,location.href);return u.protocol==="https:" || (u.origin===location.origin && u.protocol==="http:") ? u.href : ""}catch{return ""}}
     async function refreshInventory(){
       if(isMasterUnlocked&&Date.now()<masterPublishedHoldUntil)return;
-      try{const r=await fetch("./fragancias.json?v="+Math.floor(Date.now()/60000),{cache:"no-store"});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.fragancias)||!data.fragancias.every(x=>x.id&&typeof x.nombre==="string"&&typeof x.disponible==="boolean"))throw Error();
+      try{const r=await fetch("./fragancias.json?v="+(layeringPicker?Date.now():Math.floor(Date.now()/60000)),{cache:"no-store"});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.fragancias)||!data.fragancias.every(x=>x.id&&typeof x.nombre==="string"&&typeof x.disponible==="boolean"))throw Error();
       const firstLoad=!inventoryConfirmed;
       publishedItems=data.fragancias.map(enrichItem); inventoryConfirmed=true;
       if(isMasterUnlocked&&firstLoad&&!masterEditBaseline){masterEditBaseline=publishedItems.map(x=>({...x}));items=loadItems();renderCategoryPills();renderCatalog()}
@@ -1369,12 +1396,14 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
     document.getElementById("fitoCatalogTV").onclick=()=>{const on=document.body.classList.toggle("fito-tv");document.getElementById("fitoCatalogTV").textContent=on?"Salir modo TV":"Modo TV";if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
     document.getElementById("masterAccessBtn").classList.remove("hidden");document.getElementById("masterAccessBtn").removeAttribute("aria-hidden");document.getElementById("masterAccessBtn").onclick=()=>{if(isMasterUnlocked){setMasterState(false);refreshInventory()}else{document.getElementById("masterAuthModal").classList.add("open")}};if(new URLSearchParams(location.search).get("master")==="1"&&!isMasterUnlocked)document.getElementById("masterAccessBtn").click();
     updateSelectedUI();updateClearFiltersButton();renderCategoryPills();renderCatalog();refreshInventory();
+    if(layeringPicker)window.parent.postMessage({type:"fito-layer-ready",nonce:layeringNonce,slot:layeringSlot},location.origin);
     setInterval(()=>{if(!document.hidden)refreshInventory()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshInventory()});
   </script>
 <script src="./visor.js" defer></script><script src="./visual/cine.js" defer></script><script>
 (function(){
   'use strict';
   const player=document.getElementById('fitoCatalogMusicPlayer'),toggle=document.getElementById('fitoCatalogMusicToggle'),select=document.getElementById('fitoCatalogMusicTrack'),volume=document.getElementById('fitoCatalogMusicVolume'),status=document.getElementById('fitoCatalogMusicStatus');
+  if(document.documentElement.classList.contains("fito-layer-picker"))return;
   const tracks={salsa:'../Barrainteractivadeperfumes/el_aroma_de_tu_coraz_n.mp3',original:'../Barrainteractivadeperfumes/musica.mp3'};
   const key='fito_music_track_v3';let playing=false,serial=0;
   try{const saved=localStorage.getItem(key);if(Object.hasOwn(tracks,saved))select.value=saved}catch(e){}
@@ -1387,5 +1416,5 @@ body.fito-master{padding-bottom:160px} .fito-master-stockbar{position:fixed;bott
   volume.addEventListener('input',()=>{player.volume=Number(volume.value)});
   player.addEventListener('error',()=>{if(!playing)return;pause();status.textContent='No se pudo cargar esta canción. Puedes elegir la otra.';status.hidden=false});
 })();
-</script><script defer src="./estadisticas.js?v=2" data-app="catalogo"></script></body>
+</script><script defer src="./estadisticas.js?v=3" data-app="catalogo"></script></body>
 </html>
