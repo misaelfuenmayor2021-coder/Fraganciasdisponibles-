@@ -717,7 +717,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
     </div>
   </div>
 
-  <dialog id="fitoStatsDialog" aria-labelledby="fitoStatsTitle" style="width:min(96vw,980px);max-width:980px;height:min(92dvh,900px);max-height:92dvh;padding:0;background:#0d2025;color:#f5f3e8;border:1px solid #bc9a52;border-radius:18px;overflow:hidden;z-index:99999"><div style="height:100%;display:flex;flex-direction:column"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #44605d"><strong id="fitoStatsTitle" style="color:#eaca83">📊 Estadísticas Máster</strong><button id="fitoStatsClose" class="btn btn-gold" type="button">Cerrar</button></div><p id="fitoStatsMessage" role="status" style="color:#eaca83;padding:12px 16px;margin:0" hidden></p><iframe id="fitoStatsFrame" title="Estadísticas privadas de Fitocosmética" referrerpolicy="no-referrer" style="border:0;width:100%;flex:1;min-height:0" hidden></iframe></div></dialog>
+  <dialog id="fitoStatsDialog" aria-labelledby="fitoStatsTitle" style="width:min(96vw,980px);max-width:980px;height:min(92dvh,900px);max-height:92dvh;padding:0;background:#0d2025;color:#f5f3e8;border:1px solid #bc9a52;border-radius:18px;overflow:hidden;z-index:99999"><div style="height:100%;display:flex;flex-direction:column"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #44605d"><strong id="fitoStatsTitle" style="color:#eaca83">📊 Estadísticas Máster</strong><button id="fitoStatsClose" class="btn btn-gold" type="button">Cerrar</button></div><p id="fitoStatsMessage" role="status" style="color:#eaca83;padding:12px 16px;margin:0" hidden></p><a id="fitoStatsRecover" href="https://fitocosmetica-visitas.misaelfuenmayor2021.workers.dev/sesion" class="btn btn-gold" style="margin:12px 16px;text-align:center" hidden>Recuperar acceso de este navegador</a><iframe id="fitoStatsFrame" title="Estadísticas privadas de Fitocosmética" referrerpolicy="no-referrer" style="border:0;width:100%;flex:1;min-height:0" hidden></iframe></div></dialog>
   <div id="toastMsg" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./referidos.js"></script><script src="./inventario-publicar.js"></script>
@@ -1162,10 +1162,10 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
 
     const statsDialog=document.getElementById("fitoStatsDialog"),statsFrame=document.getElementById("fitoStatsFrame"),statsMessage=document.getElementById("fitoStatsMessage"),statsDeviceKey="fito_stats_device_v1";
     const statsPendingClaimKey="fito_stats_pending_claim_v2",statsPendingDeviceKey="fito_stats_pending_device_v2";
-    let statsClaim="",statsCredential="",statsBusy=false;
-    try{const hash=new URLSearchParams(location.hash.slice(1));const claim=hash.get("activar-estadisticas")||"";if(/^[a-f0-9]{64}$/.test(claim)){if(localStorage.getItem(statsPendingClaimKey)!==claim)localStorage.removeItem(statsPendingDeviceKey);localStorage.setItem(statsPendingClaimKey,claim);const clean=new URL(location.href);clean.hash="";history.replaceState(null,"",clean.href);}statsClaim=localStorage.getItem(statsPendingClaimKey)||"";}catch{}
+    let statsClaim="",statsCredential="",statsBusy=false,statsJustLinked=false;const statsRecover=document.getElementById("fitoStatsRecover");
+    try{const hash=new URLSearchParams(location.hash.slice(1));const device=hash.get("estadisticas-sesion")||"";if(/^[a-f0-9]{64}$/.test(device)){localStorage.setItem(statsDeviceKey,device);localStorage.setItem("fito_analytics_admin_v1","1");localStorage.removeItem(statsPendingClaimKey);localStorage.removeItem(statsPendingDeviceKey);statsJustLinked=true;const clean=new URL(location.href);clean.hash="";clean.searchParams.delete("estadisticas");history.replaceState(null,"",clean.href)}if(localStorage.getItem(statsDeviceKey))localStorage.setItem("fito_analytics_admin_v1","1");const claim=hash.get("activar-estadisticas")||"";if(/^[a-f0-9]{64}$/.test(claim)){if(localStorage.getItem(statsPendingClaimKey)!==claim)localStorage.removeItem(statsPendingDeviceKey);localStorage.setItem(statsPendingClaimKey,claim);const clean=new URL(location.href);clean.hash="";history.replaceState(null,"",clean.href);}statsClaim=localStorage.getItem(statsPendingClaimKey)||"";}catch{}
     function storedStatsCredential(){try{return localStorage.getItem(statsDeviceKey)||""}catch{return ""}}
-    function statsNotice(msg){statsMessage.textContent=msg;statsMessage.hidden=!msg}
+    function statsNotice(msg){statsMessage.textContent=msg;statsMessage.hidden=!msg;statsRecover.hidden=true}
     function closeMasterStats(){if(statsDialog.open)statsDialog.close();statsFrame.removeAttribute("src");statsFrame.hidden=true;statsCredential="";statsNotice("")}
     statsDialog.addEventListener("close",()=>{statsFrame.removeAttribute("src");statsFrame.hidden=true;statsCredential="";statsNotice("")});
     document.getElementById("fitoStatsClose").onclick=closeMasterStats;
@@ -1186,8 +1186,8 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
         statsBusy=false;
       }
       if(!isMasterUnlocked||!statsDialog.open)return;
-      if(!/^[a-f0-9]{64}$/.test(token)){statsNotice("Este navegador aún no está vinculado. Abre una vez el enlace de activación y entra con tu clave habitual del Máster. No tendrás que escribir una segunda clave.");return}
-      statsCredential=token;statsNotice("");statsFrame.hidden=false;statsFrame.src="./admin-estadisticas.html?master=1&v=4";
+      if(!/^[a-f0-9]{64}$/.test(token)){statsNotice("Tu navegador todavía no tiene la sesión privada. Si ya lo vinculaste, recupérala con el botón. Si nunca lo vinculaste, utiliza el enlace privado de vinculación una sola vez.");statsRecover.hidden=false;return}
+      statsCredential=token;statsNotice("");statsFrame.hidden=false;statsFrame.src="./admin-estadisticas.html?master=1&v=5";
     }
     window.addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==statsFrame.contentWindow||!isMasterUnlocked||!statsDialog.open||!statsCredential)return;if(e.data?.type==="fito-stats-ready")statsFrame.contentWindow.postMessage({type:"fito-stats-auth",credential:statsCredential},location.origin);});
     document.querySelectorAll("[data-master-stats]").forEach(btn=>btn.addEventListener("click",openMasterStats));
@@ -1195,7 +1195,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
     function setMasterState(unlocked) {
       if(layeringPicker)return;
       isMasterUnlocked = unlocked;
-      if(!unlocked)closeMasterStats();else if(statsClaim)setTimeout(openMasterStats,100);
+      if(!unlocked)closeMasterStats();else if(statsClaim||statsJustLinked){statsJustLinked=false;setTimeout(openMasterStats,100);}
       if(unlocked)masterEditBaseline=inventoryConfirmed?publishedItems.map(x=>({...x})):null;else{masterEditBaseline=null;window.FitoPublisher?.disconnect()}
       document.body.classList.toggle("fito-master", unlocked);
       document.body.classList.toggle("compact-stock", unlocked && compactMaster);
@@ -1433,6 +1433,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
     document.getElementById("restoreDraft").onclick=()=>{if(!inventoryConfirmed){showToast("Primero confirma los datos de GitHub.");return}if(confirm("¿Cargar la versión publicada en GitHub y reemplazar solo el borrador? Descarga un respaldo si hay cambios pendientes.")){localStorage.removeItem(STORAGE_KEY_ITEMS);items=publishedItems.map(x=>({...x}));masterEditBaseline=publishedItems.map(x=>({...x}));saveItems();renderCatalog()}};
     document.getElementById("fitoCatalogTV").onclick=()=>{const on=document.body.classList.toggle("fito-tv");document.getElementById("fitoCatalogTV").textContent=on?"Salir modo TV":"Modo TV";if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
     document.getElementById("masterAccessBtn").classList.remove("hidden");document.getElementById("masterAccessBtn").removeAttribute("aria-hidden");document.getElementById("masterAccessBtn").onclick=()=>{if(isMasterUnlocked){setMasterState(false);refreshInventory()}else{document.getElementById("masterAuthModal").classList.add("open")}};if(new URLSearchParams(location.search).get("master")==="1"&&!isMasterUnlocked)document.getElementById("masterAccessBtn").click();
+    if(statsJustLinked)setTimeout(()=>{showToast("Estadísticas vinculadas a este navegador");if(!isMasterUnlocked)document.getElementById("masterAccessBtn").click();else{statsJustLinked=false;openMasterStats()}},150);
     updateSelectedUI();updateClearFiltersButton();renderCategoryPills();renderCatalog();refreshInventory();
     if(layeringPicker)window.parent.postMessage({type:"fito-layer-ready",nonce:layeringNonce,slot:layeringSlot},location.origin);
     setInterval(()=>{if(!document.hidden)refreshInventory()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshInventory()});
@@ -1454,5 +1455,5 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
   volume.addEventListener('input',()=>{player.volume=Number(volume.value)});
   player.addEventListener('error',()=>{if(!playing)return;pause();status.textContent='No se pudo cargar esta canción. Puedes elegir la otra.';status.hidden=false});
 })();
-</script><script defer src="./estadisticas.js?v=3" data-app="catalogo"></script><script defer src="../fitocosmetica100-/lanzamiento.js"></script></body>
+</script><script defer src="./estadisticas.js?v=5" data-app="catalogo"></script><script defer src="../fitocosmetica100-/lanzamiento.js"></script></body>
 </html>
