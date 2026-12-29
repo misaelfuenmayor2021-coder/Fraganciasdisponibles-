@@ -1187,7 +1187,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
       }
       if(!isMasterUnlocked||!statsDialog.open)return;
       if(!/^[a-f0-9]{64}$/.test(token)){statsNotice("Tu navegador todavía no tiene la sesión privada. Si ya lo vinculaste, recupérala con el botón. Si nunca lo vinculaste, utiliza el enlace privado de vinculación una sola vez.");statsRecover.hidden=false;return}
-      statsCredential=token;statsNotice("");statsFrame.hidden=false;statsFrame.src="./admin-estadisticas.html?master=1&v=5";
+      statsCredential=token;statsNotice("");statsFrame.hidden=false;statsFrame.src="./admin-estadisticas.html?master=1&v=6";
     }
     window.addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==statsFrame.contentWindow||!isMasterUnlocked||!statsDialog.open||!statsCredential)return;if(e.data?.type==="fito-stats-ready")statsFrame.contentWindow.postMessage({type:"fito-stats-auth",credential:statsCredential},location.origin);});
     document.querySelectorAll("[data-master-stats]").forEach(btn=>btn.addEventListener("click",openMasterStats));
