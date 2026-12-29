@@ -547,7 +547,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
 <body class="fito-cinecatalog">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-block" title="Catálogo Fitocosmética, Perfumes, Productos y Servicios al 100%">
+      <div class="brand-block" title="Catálogo Fitocosmética, Perfumes, Productos y Servicios al 100%"><img src="../fitocosmetica100-/visual/logo-fitocosmetica-100.webp" alt="Fitocosmética al 100%" width="960" height="320" style="width:min(240px,100%);height:auto;display:block;margin:0 0 8px" decoding="async">
         <h1>Fitocosmética, Perfumes, Productos y Servicios al 100%</h1>
         <p>Catálogo Olfativo — Salida, Corazón, Fondo e Historia</p>
       </div>
@@ -555,7 +555,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
         <a class="btn btn-outline-light" href="../Barrainteractivadeperfumes/#installTip">Instalar app</a>
         <button id="shareCatalogBtn" class="btn btn-whatsapp" type="button">Compartir Catálogo</button>
         <a id="topCalculatorLink" class="btn btn-gold" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/">Ir a Calculadora</a>
-        <button id="masterAccessBtn" class="btn btn-outline-light hidden" type="button" aria-hidden="true">Acceso Máster</button><a id="masterNewPromoter" class="btn hidden fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener" aria-hidden="true">+ Nuevo promotor</a><button id="masterAnalytics" class="btn btn-gold hidden" type="button" data-master-stats aria-hidden="true">📊 Estadísticas</button>
+        <button id="masterAccessBtn" class="btn btn-outline-light hidden" type="button" aria-hidden="true" hidden>Acceso Máster</button><a id="masterNewPromoter" class="btn hidden fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener" aria-hidden="true">+ Nuevo promotor</a><button id="masterAnalytics" class="btn btn-gold hidden" type="button" data-master-stats aria-hidden="true">📊 Estadísticas</button>
       </div>
     </div>
   </header>
@@ -695,7 +695,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
     <div id="paginationBar" class="pagination"></div>
   </main>
 
-  <aside id="masterStockBar" class="fito-master-stockbar hidden" aria-label="Visor de existencias Máster"><div class="fito-stock-counts" role="status"><span class="stock-green" id="masterAvailable">0 disponibles</span><span class="stock-red" id="masterReserved">0 no disponibles</span></div><div class="stock-last" id="masterStockLast" role="status">Cambios en borrador local · publica el JSON para tus clientes.</div><div class="fito-stock-actions"><a class="btn fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener">+ Promotor</a><button class="btn btn-gold" type="button" data-master-stats>📊 Estadísticas</button><button type="button" class="btn btn-secondary" id="masterViewToggle" aria-pressed="true">Vista detallada</button><button type="button" class="btn btn-secondary" id="masterSearchJump">Buscar / filtrar</button><a class="btn btn-gold" href="./admin-envases.html" target="_blank" rel="noopener">Frascos</a><button type="button" class="btn btn-secondary" id="masterQuickExport">Exportar fragancias</button><button type="button" class="btn btn-gold" id="masterBackupAll">Descargar inventario completo</button><button type="button" class="btn btn-gold" id="masterPublishDirect">Publicar cambios</button></div></aside>
+  <aside id="masterStockBar" class="fito-master-stockbar hidden" aria-label="Visor de existencias Máster"><div class="fito-stock-counts" role="status"><span class="stock-green" id="masterAvailable">0 disponibles</span><span class="stock-red" id="masterReserved">0 no disponibles</span></div><div class="stock-last" id="masterStockLast" role="status">Cambios en borrador local · publica el JSON para tus clientes.</div><div class="fito-stock-actions"><button id="masterGeneralLink" class="btn btn-secondary" type="button">Cerebro Fito 100</button><a class="btn fito-promoter-admin" href="./admin-promotores.html#registro" target="_blank" rel="noopener">+ Promotor</a><button class="btn btn-gold" type="button" data-master-stats>📊 Estadísticas</button><button type="button" class="btn btn-secondary" id="masterViewToggle" aria-pressed="true">Vista detallada</button><button type="button" class="btn btn-secondary" id="masterSearchJump">Buscar / filtrar</button><a class="btn btn-gold" href="./admin-envases.html" target="_blank" rel="noopener">Frascos</a><button type="button" class="btn btn-secondary" id="masterQuickExport">Exportar fragancias</button><button type="button" class="btn btn-gold" id="masterBackupAll">Descargar inventario completo</button><button type="button" class="btn btn-gold" id="masterPublishDirect">Publicar cambios</button></div></aside>
   <div id="masterAuthModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="masterAuthTitle">
     <div class="modal-box">
       <div class="modal-top">
@@ -1195,6 +1195,8 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
     function setMasterState(unlocked) {
       if(layeringPicker)return;
       isMasterUnlocked = unlocked;
+      const access=document.getElementById("masterAccessBtn");access.hidden=!unlocked;access.classList.toggle("hidden",!unlocked);access.setAttribute("aria-hidden",String(!unlocked));
+      if(!unlocked){try{sessionStorage.removeItem("fito_general_master_gate_v1")}catch{}}else{try{sessionStorage.setItem("fito_general_master_gate_v1",String(Date.now()));localStorage.setItem("fito_analytics_admin_v1","1")}catch{}}
       if(!unlocked)closeMasterStats();else if(statsClaim||statsJustLinked){statsJustLinked=false;setTimeout(openMasterStats,100);}
       if(unlocked)masterEditBaseline=inventoryConfirmed?publishedItems.map(x=>({...x})):null;else{masterEditBaseline=null;window.FitoPublisher?.disconnect()}
       document.body.classList.toggle("fito-master", unlocked);
@@ -1240,6 +1242,9 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
     let secretTapCount = 0;
     let secretTapTimer = null;
     const secretTapZone = document.querySelector(".brand-block");
+    function goGeneralMaster(){try{sessionStorage.setItem("fito_general_master_gate_v1",String(Date.now()))}catch{}location.href="../fitocosmetica100-/master-general.html";}
+    function handleMasterPanel(){const panel=new URLSearchParams(location.search).get("panel");if(panel==="general"){goGeneralMaster();return true}if(panel==="stats"){setTimeout(openMasterStats,100);return true}return false}
+    document.getElementById("masterGeneralLink").onclick=()=>{if(isMasterUnlocked)goGeneralMaster()};
     if (secretTapZone && !layeringPicker) {
       secretTapZone.style.cursor = "pointer";
       secretTapZone.style.userSelect = "none";
@@ -1305,7 +1310,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
       if (validKeys.length ? validKeys.includes(pass) : (pass.length >= 6 && setNewMasterKey(pass))) {
         document.getElementById("masterAuthModal").classList.remove("open");
         setMasterState(true);
-        showToast("Acceso Máster concedido.");
+        if(!handleMasterPanel())showToast("Acceso Máster concedido.");
       } else {
         showToast("Clave incorrecta.");
       }
@@ -1432,7 +1437,7 @@ html.fito-layer-picker .layer-catalog-select:disabled{opacity:.65;cursor:not-all
     document.getElementById("exportInventory").onclick=()=>{if(!isMasterUnlocked)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,actualizado:new Date().toISOString(),fragancias:items},null,2)],{type:"application/json"}));a.download="fragancias.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
     document.getElementById("restoreDraft").onclick=()=>{if(!inventoryConfirmed){showToast("Primero confirma los datos de GitHub.");return}if(confirm("¿Cargar la versión publicada en GitHub y reemplazar solo el borrador? Descarga un respaldo si hay cambios pendientes.")){localStorage.removeItem(STORAGE_KEY_ITEMS);items=publishedItems.map(x=>({...x}));masterEditBaseline=publishedItems.map(x=>({...x}));saveItems();renderCatalog()}};
     document.getElementById("fitoCatalogTV").onclick=()=>{const on=document.body.classList.toggle("fito-tv");document.getElementById("fitoCatalogTV").textContent=on?"Salir modo TV":"Modo TV";if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
-    document.getElementById("masterAccessBtn").classList.remove("hidden");document.getElementById("masterAccessBtn").removeAttribute("aria-hidden");document.getElementById("masterAccessBtn").onclick=()=>{if(isMasterUnlocked){setMasterState(false);refreshInventory()}else{document.getElementById("masterAuthModal").classList.add("open")}};if(new URLSearchParams(location.search).get("master")==="1"&&!isMasterUnlocked)document.getElementById("masterAccessBtn").click();
+    document.getElementById("masterAccessBtn").onclick=()=>{if(isMasterUnlocked){setMasterState(false);refreshInventory()}else{document.getElementById("masterAuthModal").classList.add("open")}};if(new URLSearchParams(location.search).get("master")==="1"&&!isMasterUnlocked){let t=0;try{t=Number(sessionStorage.getItem("fito_general_master_gate_v1"))}catch{}if(t&&Date.now()>=t&&Date.now()-t<1800000){setMasterState(true);handleMasterPanel()}else document.getElementById("masterAccessBtn").click();}
     if(statsJustLinked)setTimeout(()=>{showToast("Estadísticas vinculadas a este navegador");if(!isMasterUnlocked)document.getElementById("masterAccessBtn").click();else{statsJustLinked=false;openMasterStats()}},150);
     updateSelectedUI();updateClearFiltersButton();renderCategoryPills();renderCatalog();refreshInventory();
     if(layeringPicker)window.parent.postMessage({type:"fito-layer-ready",nonce:layeringNonce,slot:layeringSlot},location.origin);
